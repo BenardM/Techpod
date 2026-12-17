@@ -22,8 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Installer Piper et ffmpeg
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q -U edge-tts piper-tts pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2
+          pip install -q -U edge-tts piper-tts pillow cairosvg
           python -m piper.download_voices fr_FR-siwis-medium
       - name: Récupérer les épisodes déjà générés
         run: |
