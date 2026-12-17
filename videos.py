@@ -1,4 +1,4 @@
-"""Une vidéo verticale pixel art par sujet, plus une page de validation (site/videos/)."""
+"""Une vidéo verticale pixel art minimaliste par sujet, plus une page de validation (site/videos/)."""
 import array, hashlib, html, io, json, math, random, re, subprocess, tempfile, wave
 from pathlib import Path
 
@@ -42,11 +42,13 @@ def wrap(draw, text, font, width):
 
 
 W, H, FPS = 270, 480, 12  # dessin en petit, agrandi x4 sans lissage
-THEMES = {  # rubrique : (clé, accent, ciel haut, ciel bas)
-    "Tech": ("tech", (70, 190, 255), (10, 14, 40), (30, 52, 100)),
-    "Développement": ("dev", (255, 150, 60), (24, 10, 32), (86, 34, 58)),
-    "Intelligence": ("ia", (186, 130, 255), (14, 8, 40), (54, 30, 104)),
+THEMES = {  # rubrique : (clé, accent) ; palette mauve / rose / rouge
+    "Tech": ("tech", (190, 150, 255)),
+    "Développement": ("dev", (255, 92, 108)),
+    "Intelligence": ("ia", (255, 130, 190)),
 }
+TOP, BOTTOM = (28, 14, 34), (48, 18, 44)  # fond prune
+TEXT, MUTED = (248, 238, 246), (170, 140, 166)
 BRANDS = {  # motif dans le texte : logo (fichiers officiels Simple Icons)
     r"Gemini": "googlegemini", r"Chrome": "googlechrome", r"Google": "google", r"Apple|iPhone": "apple",
     r"Samsung": "samsung", r"Meta\b|WhatsApp": "meta", r"Cisco": "cisco", r"Tomcat": "apachetomcat",
@@ -96,7 +98,7 @@ def sprite(kind: str, accent) -> Image.Image:
             d.rectangle((p, 2, p + 1, 29), fill=white); d.rectangle((2, p, 29, p + 1), fill=white)
         d.rectangle((6, 6, 25, 25), fill=ink, outline=accent); d.rectangle((11, 11, 20, 20), fill=accent)
     elif kind == "coin":
-        d.ellipse((3, 3, 28, 28), fill=(255, 200, 60), outline=ink); d.ellipse((7, 7, 24, 24), outline=(180, 120, 20))
+        d.ellipse((3, 3, 28, 28), fill=accent, outline=ink); d.ellipse((7, 7, 24, 24), outline=white)
         d.arc((11, 9, 23, 23), 50, 310, fill=ink, width=2)
         d.line((9, 14, 18, 14), fill=ink); d.line((9, 18, 17, 18), fill=ink)
     elif kind == "phone":
@@ -110,24 +112,6 @@ def sprite(kind: str, accent) -> Image.Image:
     else:
         d.ellipse((3, 3, 28, 28), fill=accent, outline=ink); d.ellipse((10, 3, 21, 28), outline=white)
         d.line((3, 15, 28, 15), fill=white); d.line((6, 8, 25, 8), fill=white); d.line((6, 23, 25, 23), fill=white)
-    return im
-
-
-def mascot(accent, mouth: int, blink: bool, anchor: bool) -> Image.Image:
-    """Présentateur robot : casque pour Rémy, antenne pour Vivienne ; la bouche suit la voix."""
-    im = Image.new("RGBA", (40, 44))
-    d = ImageDraw.Draw(im)
-    ink, body = (12, 12, 24, 255), (226, 230, 244, 255)
-    if anchor:
-        d.arc((5, 2, 34, 28), 180, 360, fill=accent, width=3)
-        d.rectangle((3, 14, 7, 23), fill=accent); d.rectangle((32, 14, 36, 23), fill=accent)
-    else:
-        d.line((20, 1, 20, 7), fill=body); d.rectangle((18, 0, 22, 3), fill=accent)
-    d.rectangle((7, 6, 32, 29), fill=body, outline=ink); d.rectangle((10, 10, 29, 26), fill=ink)
-    for x in (14, 23):
-        d.rectangle((x, 15 if blink else 13, x + 2, 15 if blink else 17), fill=accent)
-    d.rectangle((16, 21, 23, 21 + mouth), fill=accent)
-    d.rectangle((11, 31, 28, 43), fill=accent, outline=ink); d.rectangle((18, 33, 21, 40), fill=body)
     return im
 
 
@@ -146,7 +130,7 @@ def logos(text: str) -> list[Image.Image]:
         png = cairosvg.svg2png(bytestring=svg.encode(), output_width=36, output_height=36)
         light = 0.3 * r + 0.6 * g + 0.1 * b > 190
         tile = Image.new("RGBA", (46, 46))
-        ImageDraw.Draw(tile).rounded_rectangle((0, 0, 45, 45), 6, fill=(24, 24, 32) if light else (250, 250, 252))
+        ImageDraw.Draw(tile).rounded_rectangle((0, 0, 45, 45), 10, fill=(28, 14, 34) if light else (248, 238, 246))
         tile.alpha_composite(Image.open(io.BytesIO(png)).convert("RGBA"), (5, 5))
         tiles.append(tile)
     return tiles
@@ -166,52 +150,40 @@ def loop_frames(key: str, tmp: Path) -> list[Path]:
 class Scene:
     def __init__(self, topic: dict, date: str, tmp: Path):
         self.topic, self.date = topic, date
-        self.key, self.accent, top, bottom = next(
+        self.key, self.accent = next(
             (v for k, v in THEMES.items() if topic["section"].startswith(k)), THEMES["Tech"])
         rng = random.Random(topic["title"])
         self.sky = Image.new("RGB", (W, H))
         d = ImageDraw.Draw(self.sky)
-        for y in range(0, H, 6):  # dégradé en bandes, façon 16 bits
-            d.rectangle((0, y, W, y + 5), fill=tuple(int(a + (b - a) * y / H) for a, b in zip(top, bottom)))
-        self.stars = [(rng.randrange(W), rng.randrange(H // 2), rng.random() * 6) for _ in range(55)]
-        self.towers = [[(x, rng.randrange(20, hmax), rng.randrange(14, 30)) for x in range(0, 2 * W, 26)]
-                       for hmax in (80, 52)]
+        for y in range(H):
+            d.line((0, y, W, y), fill=tuple(int(a + (b - a) * y / H) for a, b in zip(TOP, BOTTOM)))
+        # Quelques pixels qui montent lentement : seul décor.
+        self.dots = [(rng.randrange(W), rng.randrange(H), rng.uniform(4, 11), rng.choice((1, 2, 2, 3)))
+                     for _ in range(14)]
         text = " ".join([topic["title"], *topic["sentences"]])
         kind = next(k for p, k in ICONS if re.search(p, topic["title"] + " " + text[:250], re.I))
-        self.icon = sprite(kind, self.accent).resize((64, 64), Image.NEAREST)
         self.tiles = logos(text)
+        # Une seule illustration : les logos cités, sinon une icône.
+        self.icon = None if self.tiles else sprite(kind, self.accent).resize((64, 64), Image.NEAREST)
         self.loop = loop_frames(self.key, tmp)
         probe = ImageDraw.Draw(self.sky.copy())
         size = 24
         while True:
             self.title_font = font(size, 700)
-            self.title = wrap(probe, topic["title"], self.title_font, 236)
-            if len(self.title) * (size + 3) <= 90 or size <= 14:
+            self.title = wrap(probe, topic["title"], self.title_font, 222)
+            if len(self.title) * (size + 4) <= 120 or size <= 14:
                 break
             size -= 1
 
     def background(self, n: int) -> Image.Image:
-        t = n / FPS
         if self.loop:
             return ImageEnhance.Brightness(Image.open(self.loop[n % len(self.loop)]).convert("RGB")).enhance(0.45)
         im = self.sky.copy()
         d = ImageDraw.Draw(im)
-        for x, y, phase in self.stars:
-            if math.sin(t * 2 + phase) > -0.4:
-                big = math.sin(t * 2 + phase) > 0.9
-                d.rectangle((x, y, x + big, y + big), fill=(220, 230, 255))
-        for layer, (speed, shade, base) in enumerate(((5, (24, 24, 52), 420), (11, (12, 12, 30), 436))):
-            for i, (x, height, width) in enumerate(self.towers[layer]):
-                px = int((x - t * speed) % (2 * W)) - 30
-                d.rectangle((px, base - height, px + width, H), fill=shade)
-                for wy in range(base - height + 4, base - 3, 8):
-                    for wx in range(px + 3, px + width - 2, 7):
-                        if (wx - px + wy * 3 + i * 5 + int(t * 1.5 + i) % 3) % 11 < 3:
-                            d.rectangle((wx, wy, wx + 1, wy + 2), fill=self.accent)
-        d.rectangle((0, 440, W, H), fill=(8, 8, 20))
-        for k in range(9):  # sol en perspective qui défile
-            y = 440 + ((k + t * 1.2) % 9) ** 1.7
-            d.line((0, y, W, y), fill=tuple(c // 3 for c in self.accent))
+        for x, y, speed, size in self.dots:
+            py = int((y - n / FPS * speed) % H)
+            d.rectangle((x, py, x + size - 1, py + size - 1),
+                        fill=tuple((c + 2 * b) // 3 for c, b in zip(self.accent, BOTTOM)))
         return im
 
     def frame(self, n: int, total: int, caption: str, progress: float, level: float, anchor: bool) -> Image.Image:
@@ -220,32 +192,21 @@ class Scene:
         d = ImageDraw.Draw(im)
         d.fontmode = "1"  # sans lissage : texte en pixels nets
 
-        def write(x, y, text, f, fill=(255, 255, 255)):
-            d.text((x + 1, y + 1), text, font=f, fill=(0, 0, 0))
-            d.text((x, y), text, font=f, fill=fill)
-
-        write(16, 26, "TECHPOD", font(22, 700), self.accent if int(t * 2) % 9 == 0 else (255, 255, 255))
-        write(W - 16 - int(d.textlength(self.date, font=font(14))), 31, self.date, font(14), (170, 176, 200))
-        label = self.topic["section"].upper()
-        slide = int(max(0, 1 - t * 3) * -200)
-        d.rectangle((16 + slide, 55, 28 + slide + d.textlength(label, font=font(14)), 73), fill=self.accent)
-        d.text((22 + slide, 56), label, font=font(14), fill=(10, 10, 20))
+        d.text((24, 30), "TECHPOD", font=font(14, 700), fill=TEXT)
+        d.text((W - 24 - d.textlength(self.date, font=font(13)), 31), self.date, font=font(13), fill=MUTED)
+        d.text((24, 74), self.topic["section"].upper(), font=font(13), fill=self.accent)
+        d.rectangle((24, 93, 24 + int(28 * min(1, t * 2)), 94), fill=self.accent)
         shown = int(t * 34)  # titre tapé lettre par lettre
         for i, line in enumerate(self.title):
-            write(16, 80 + i * (self.title_font.size + 3), line[:max(0, shown)], self.title_font)
+            d.text((24, 106 + i * (self.title_font.size + 4)), line[:max(0, shown)], font=self.title_font, fill=TEXT)
             shown -= len(line)
 
-        bob = round(math.sin(t * 2.4) * 4)
-        for k in range(10):  # particules autour de l'illustration
-            a = t * 0.9 + k * 0.628
-            x, y = 62 + math.cos(a) * 44, 212 + math.sin(a) * 34
-            d.rectangle((x, y, x + 1, y + 1), fill=self.accent)
-        im.alpha_composite(self.icon, (30, 180 + bob))
-        for i, tile in enumerate(self.tiles):  # logos qui rebondissent à l'arrivée
-            age = t - 0.6 - i * 0.35
-            if age > 0:
-                drop = int(-60 * math.exp(-5 * age) * abs(math.cos(9 * age)))
-                im.alpha_composite(tile, (118 + i * 48, 190 + drop + round(math.sin(t * 2 + i) * 2)))
+        rise = int(14 * math.exp(-4 * max(0, t - 0.4)))
+        if t > 0.4:
+            if self.icon:
+                im.alpha_composite(self.icon, (24, 238 + rise))
+            for i, tile in enumerate(self.tiles):
+                im.alpha_composite(tile, (24 + i * 54, 246 + rise))
 
         if caption:
             words = caption.split()
@@ -254,29 +215,24 @@ class Scene:
             while True:
                 f = font(size)
                 lines = wrap(d, caption, f, 222)
-                if len(lines) * (size + 3) <= 96 or size <= 11:
+                if len(lines) * (size + 4) <= 96 or size <= 11:
                     break
                 size -= 1
-            box = Image.new("RGBA", im.size)
-            ImageDraw.Draw(box).rectangle((10, 254, W - 10, 264 + len(lines) * (size + 3)), fill=(6, 6, 18, 205),
-                                          outline=self.accent)
-            im.alpha_composite(box)
             count = 0
             for i, line in enumerate(lines):
-                x = 20
+                x = 24
                 for word in line.split():
                     count += 1
                     if count <= visible:
-                        write(x, 258 + i * (size + 3), word, f, self.accent if count == visible else (232, 236, 250))
+                        d.text((x, 320 + i * (size + 4)), word, font=f,
+                               fill=self.accent if count == visible else TEXT)
                     x += d.textlength(word + " ", font=f)
 
-        face = mascot(self.accent, int(level * 4), n % 37 < 2, anchor).resize((60, 66), Image.NEAREST)
-        im.alpha_composite(face, (16, 366 + (round(math.sin(t * 5)) if level > 0.2 else 0)))
-        for i in range(14):  # égaliseur
-            height = 2 + int(level * 16 * abs(math.sin(i * 1.7 + t * 9)))
-            d.rectangle((86 + i * 6, 415 - height, 89 + i * 6, 415), fill=self.accent)
-        write(86, 419, "Voix de synthèse · résumé IA", font(13), (190, 196, 220))
-        d.rectangle((0, 0, int(W * n / max(1, total - 1)), 3), fill=self.accent)
+        for i in range(5):  # indicateur de voix
+            height = 2 + int(level * 12 * abs(math.sin(i * 1.7 + t * 9)))
+            d.rectangle((24 + i * 6, 436 - height // 2, 26 + i * 6, 436 + height // 2), fill=self.accent)
+        d.text((62, 429), "Voix de synthèse · résumé IA", font=font(13), fill=MUTED)
+        d.rectangle((0, H - 3, int(W * n / max(1, total - 1)), H), fill=self.accent)
         return im.convert("RGB")
 
 
