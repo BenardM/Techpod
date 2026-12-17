@@ -7,7 +7,7 @@ from pathlib import Path
 BASE_URL = "https://benardm.github.io/Techpod"
 VOICE = "fr-FR-VivienneMultilingualNeural"  # voix en ligne de Microsoft Edge (edge-tts)
 BACKUP_VOICE = "fr_FR-siwis-medium"  # Piper, hors ligne, licence CC BY 4.0
-SAMPLE_VOICES = {"vivienne": VOICE, "remy": "fr-FR-RemyMultilingualNeural"}
+ANCHOR = "fr-FR-RemyMultilingualNeural"  # titres et relances ; VOICE développe
 KEEP = 14
 SITE = Path("site")
 
@@ -37,39 +37,63 @@ def edge(text: str, voice: str, out: Path) -> bool:
     return False
 
 
-def encode(source: Path, mp3: Path) -> None:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(source),
-                    "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-b:a", "64k",
-                    str(mp3)], check=True)
+def script(markdown: str) -> list[tuple[str, str]]:
+    """Découpe façon journal radio : ANCHOR dit les titres, VOICE développe."""
+    body = re.split(r"(?im)^\W*liens\W*$", markdown)[0]
+    parts: list[tuple[str, str]] = []
+    in_summary = False
+    for block in re.split(r"\n\s*\n", body):
+        text = spoken_text(block)
+        if not text:
+            continue
+        if block.lstrip().startswith("#"):
+            in_summary = "sommaire" in text.lower()
+            parts.append((ANCHOR, text))
+        elif in_summary or block.lstrip().startswith("-") or text.startswith("C'est tout"):
+            parts.append((ANCHOR, text))
+        else:
+            title, *rest = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý])", text, maxsplit=1)
+            parts.append((ANCHOR, title))
+            if rest:
+                parts.append((VOICE, rest[0]))
+    merged: list[tuple[str, str]] = []
+    for voice, text in parts:
+        if merged and merged[-1][0] == voice:
+            merged[-1] = (voice, merged[-1][1] + "\n" + text)
+        else:
+            merged.append((voice, text))
+    return merged
 
 
-def synthesize(text: str, mp3: Path) -> bool:
+def encode(sources: list[Path], mp3: Path) -> None:
+    """Assemble les segments avec une courte pause, puis normalise le volume."""
+    inputs = [arg for source in sources for arg in ("-i", str(source))]
+    pads = "".join(f"[{i}:a]apad=pad_dur=0.25[a{i}];" for i in range(len(sources)))
+    chain = "".join(f"[a{i}]" for i in range(len(sources)))
+    graph = f"{pads}{chain}concat=n={len(sources)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[out]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
+                    "-map", "[out]", "-ar", "44100", "-b:a", "64k", str(mp3)], check=True)
+
+
+def synthesize(segments: list[tuple[str, str]], mp3: Path) -> bool:
     """Crée le MP3. Renvoie False si la voix de secours a été utilisée."""
     with tempfile.TemporaryDirectory() as tmp:
-        raw = Path(tmp, "a.mp3")
-        ok = edge(text, VOICE, raw)
+        sources = []
+        for i, (voice, text) in enumerate(segments):
+            raw = Path(tmp, f"{i:03}.mp3")
+            if not edge(text, voice, raw):
+                break
+            sources.append(raw)
+        ok = len(sources) == len(segments)
         if not ok:
             print("::warning::edge-tts indisponible, voix de secours Piper", flush=True)
-            raw, source = Path(tmp, "a.wav"), Path(tmp, "t.txt")
-            source.write_text(text, encoding="utf-8")
+            wav, source = Path(tmp, "a.wav"), Path(tmp, "t.txt")
+            source.write_text("\n".join(t for _, t in segments), encoding="utf-8")
             subprocess.run([sys.executable, "-m", "piper", "-m", BACKUP_VOICE, "-i", str(source),
-                            "-f", str(raw), "--sentence-silence", "0.35"], check=True)
-        encode(raw, mp3)
+                            "-f", str(wav), "--sentence-silence", "0.35"], check=True)
+            sources = [wav]
+        encode(sources, mp3)
         return ok
-
-
-def samples() -> None:
-    """Courts extraits pour comparer les voix."""
-    text = ("Au sommaire : Google et Gemini, une faille Cisco, des mises à jour pour Apache Tomcat, "
-            "GitLab et Chrome. GitHub Copilot accepte les applications MCP, et Replit rachète Cline, "
-            "un agent de code open source. Côté Java, on parle aussi de Spring Boot.")
-    for name, voice in SAMPLE_VOICES.items():
-        target = SITE / f"essai-{name}.mp3"
-        if not target.exists():
-            with tempfile.TemporaryDirectory() as tmp:
-                raw = Path(tmp, "a.mp3")
-                if edge(text, voice, raw):
-                    encode(raw, target)
 
 
 def duration(mp3: Path) -> int:
@@ -84,18 +108,17 @@ def main() -> None:
                       if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))[-KEEP:]
     files = {}
     for source in episodes:
-        text = spoken_text(source.read_text(encoding="utf-8"))
-        digest = hashlib.sha256((VOICE + text).encode()).hexdigest()
+        segments = script(source.read_text(encoding="utf-8"))
+        digest = hashlib.sha256(repr(segments).encode()).hexdigest()
         # Le nom change avec le texte ou la voix : l'application retélécharge l'épisode.
         mp3 = SITE / f"{source.stem}-{digest[:8]}.mp3"
         if not mp3.exists():
-            if not synthesize(text, mp3):
+            if not synthesize(segments, mp3):
                 mp3 = mp3.rename(mp3.with_name(f"{mp3.stem}-secours.mp3"))
         files[source.stem] = mp3
 
-    samples()
     for old in [*SITE.glob("*.mp3"), *SITE.glob("*.sha")]:
-        if old not in files.values() and not old.name.startswith("essai-"):
+        if old not in files.values():
             old.unlink()
 
     items = []
