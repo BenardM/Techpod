@@ -2,7 +2,7 @@ name: Podcast
 on:
   push:
     branches: [main]
-    paths: ['episodes/**', 'build.py', 'assets/**', '.github/workflows/podcast.yml']
+    paths: ['episodes/**', 'build.py', 'videos.py', 'assets/**', '.github/workflows/podcast.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,14 +22,17 @@ jobs:
           python-version: '3.12'
       - name: Installer Piper et ffmpeg
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -U edge-tts piper-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q -U edge-tts piper-tts pillow
           python -m piper.download_voices fr_FR-siwis-medium
       - name: Récupérer les épisodes déjà générés
         run: |
           mkdir site
           if git fetch -q --depth=1 origin media; then git archive FETCH_HEAD | tar -x -C site; fi
       - run: python build.py
+      - name: Vidéos verticales
+        run: python videos.py
+        continue-on-error: true
       - name: Sauvegarder les MP3 (branche media, sans historique)
         env:
           TOKEN: ${{ github.token }}
