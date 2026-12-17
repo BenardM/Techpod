@@ -9,6 +9,10 @@ VOICE = "fr-FR-VivienneMultilingualNeural"  # voix en ligne de Microsoft Edge (e
 BACKUP_VOICE = "fr_FR-siwis-medium"  # Piper, hors ligne, licence CC BY 4.0
 ANCHOR = "fr-FR-RemyMultilingualNeural"  # titres et relances ; VOICE développe
 KEEP = 14
+SPEED = 1.2  # vitesse de lecture
+MUSIC = Path("assets/fond.mp3")  # boucle lo-fi originale
+MUSIC_VOLUME = 0.13  # environ 18 dB sous la voix
+INTRO = 2.5  # secondes de musique seule au début et à la fin
 SITE = Path("site")
 
 
@@ -29,7 +33,7 @@ def edge(text: str, voice: str, out: Path) -> bool:
     source = out.with_suffix(".txt")
     source.write_text(text, encoding="utf-8")
     for attempt in range(3):
-        result = subprocess.run(["edge-tts", "--voice", voice, "-f", str(source),
+        result = subprocess.run(["edge-tts", "--voice", voice, f"--rate={round((SPEED - 1) * 100):+d}%", "-f", str(source),
                                  "--write-media", str(out)])
         if result.returncode == 0 and out.stat().st_size > 0:
             return True
@@ -66,13 +70,22 @@ def script(markdown: str) -> list[tuple[str, str]]:
 
 
 def encode(sources: list[Path], mp3: Path) -> None:
-    """Assemble les segments avec une courte pause, puis normalise le volume."""
-    inputs = [arg for source in sources for arg in ("-i", str(source))]
-    pads = "".join(f"[{i}:a]apad=pad_dur=0.25[a{i}];" for i in range(len(sources)))
-    chain = "".join(f"[a{i}]" for i in range(len(sources)))
-    graph = f"{pads}{chain}concat=n={len(sources)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[out]"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
-                    "-map", "[out]", "-ar", "44100", "-b:a", "64k", str(mp3)], check=True)
+    """Assemble les segments, normalise la voix puis ajoute la musique de fond."""
+    with tempfile.TemporaryDirectory() as tmp:
+        voice = Path(tmp, "voix.wav")
+        inputs = [arg for source in sources for arg in ("-i", str(source))]
+        pads = "".join(f"[{i}:a]apad=pad_dur=0.25[a{i}];" for i in range(len(sources)))
+        chain = "".join(f"[a{i}]" for i in range(len(sources)))
+        graph = f"{pads}{chain}concat=n={len(sources)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[out]"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
+                        "-map", "[out]", "-ar", "44100", str(voice)], check=True)
+        total = duration(voice) + 2 * INTRO
+        mix = (f"[0:a]adelay={int(INTRO * 1000)}:all=1,apad=pad_dur={INTRO}[v];"
+               f"[1:a]volume={MUSIC_VOLUME},afade=t=in:d=1,afade=t=out:st={total - 2.5}:d=2.5[m];"
+               "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(voice),
+                        "-stream_loop", "-1", "-i", str(MUSIC), "-filter_complex", mix,
+                        "-map", "[out]", "-ar", "44100", "-b:a", "96k", str(mp3)], check=True)
 
 
 def synthesize(segments: list[tuple[str, str]], mp3: Path) -> bool:
@@ -90,7 +103,7 @@ def synthesize(segments: list[tuple[str, str]], mp3: Path) -> bool:
             wav, source = Path(tmp, "a.wav"), Path(tmp, "t.txt")
             source.write_text("\n".join(t for _, t in segments), encoding="utf-8")
             subprocess.run([sys.executable, "-m", "piper", "-m", BACKUP_VOICE, "-i", str(source),
-                            "-f", str(wav), "--sentence-silence", "0.35"], check=True)
+                            "-f", str(wav), "--sentence-silence", "0.3", "--length-scale", str(round(1 / SPEED, 2))], check=True)
             sources = [wav]
         encode(sources, mp3)
         return ok
@@ -109,7 +122,7 @@ def main() -> None:
     files = {}
     for source in episodes:
         segments = script(source.read_text(encoding="utf-8"))
-        digest = hashlib.sha256(repr(segments).encode()).hexdigest()
+        digest = hashlib.sha256(repr((segments, SPEED, MUSIC_VOLUME, INTRO)).encode() + MUSIC.read_bytes()).hexdigest()
         # Le nom change avec le texte ou la voix : l'application retélécharge l'épisode.
         mp3 = SITE / f"{source.stem}-{digest[:8]}.mp3"
         if not mp3.exists():
