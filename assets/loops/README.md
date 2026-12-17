@@ -1,1 +1,1 @@
-`traits.mp4` : dessins au trait animés avec Higgsedit (Higgsfield), 3 s chacun : bug, bouclier, cadenas, balance, puce, pièce, téléphone, robot, réseau, globe.
+`scenes.mp4` : bibliothèque de scènes animées créée avec Higgsedit (Higgsfield), 6 s chacune ; l'ordre est la liste SCENES de videos.py.

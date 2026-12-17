@@ -1,5 +1,5 @@
 """Une vidéo verticale en traits minimalistes par sujet, plus une page de validation (site/videos/)."""
-import array, hashlib, html, io, json, math, re, subprocess, tempfile, wave
+import array, hashlib, html, io, json, math, random, re, subprocess, tempfile, wave
 from pathlib import Path
 
 import cairosvg
@@ -45,9 +45,11 @@ def wrap(draw, text, font, width):
 W, H, FPS = 1080, 1920, 24
 BG, TEXT, MUTED, RULE = (23, 13, 28), (247, 238, 245), (141, 115, 137), (61, 42, 66)
 THEMES = {"Tech": (195, 162, 255), "Développement": (255, 100, 114), "Intelligence": (255, 134, 192)}
-# Dessins animés créés avec Higgsedit (Higgsfield) : 3 s chacun, dans cet ordre.
-DRAWINGS = ["bug", "shield", "lock", "scales", "chip", "coin", "phone", "robot", "network", "globe"]
-DRAWING_SECONDS = 3
+# Scènes animées créées avec Higgsedit (Higgsfield) : 6 s chacune, dans cet ordre.
+SCENES = ["alerte", "faille", "attaque", "fuite", "verrou", "bouclier", "correctif", "tunnel", "calendrier",
+          "chiffre", "argent", "rachat", "justice", "lancement", "puce", "telephone", "reseau", "robot",
+          "code", "monde", "interdit", "hausse"]
+SCENE_FRAMES, SCENE_TOP = 6 * FPS, 730
 BRANDS = {  # motif dans le texte : logo (fichiers officiels Simple Icons)
     r"Gemini": "googlegemini", r"Chrome": "googlechrome", r"Google": "google", r"Apple|iPhone": "apple",
     r"Samsung": "samsung", r"Meta\b|WhatsApp": "meta", r"Cisco": "cisco", r"Tomcat": "apachetomcat",
@@ -59,21 +61,32 @@ BRANDS = {  # motif dans le texte : logo (fichiers officiels Simple Icons)
     r"Mistral": "mistralai", r"Hugging Face": "huggingface", r"DeepSeek": "deepseek",
     r"Alibaba": "alibabadotcom", r"YouTube": "youtube", r"Cloudflare": "cloudflare", r"Intel\b": "intel",
 }
-ICONS = [  # premier motif trouvé, dans le titre puis dans le texte
-    (r"fuite|données|mot de passe|chiffr", "lock"), (r"faille|vulnérab|malveil|pirat|attaqu", "bug"),
-    (r"justice|plainte|procur|amende|tribunal|attaquent|régulation|loi\b", "scales"),
-    (r"rachète|rachat|achat|milliard|investi|levée", "coin"), (r"puce|mémoire|processeur|GPU", "chip"),
-    (r"sécurité|pare-feu|cyber|alerte", "shield"), (r"lunettes|téléphone|iPhone|smartphone|montre", "phone"),
-    (r"agent|assistant|robot", "robot"), (r"modèle|intelligence|réseau", "network"),
+# Repli sans storyboard : premier motif trouvé dans la phrase.
+KEYWORDS = [
+    (r"fuite|données (volées|exposées)|exfiltr", "fuite"), (r"mot de passe|authentifi|chiffrement|identifiant", "verrou"),
+    (r"correct|mise à jour|patch|version corrigée", "correctif"), (r"VPN|accès à distance|connexion", "tunnel"),
+    (r"attaqu|pirat|malveil|hacker|exploit", "attaque"), (r"faille|vulnérab|bug", "faille"),
+    (r"justice|plainte|procur|amende|tribunal|loi\b|régulat", "justice"), (r"rachète|rachat|acqui", "rachat"),
+    (r"milliard|million|dollar|euro|levée|investi", "argent"), (r"interdi|bloqu|suspen|refus", "interdit"),
+    (r"hausse|croissance|record|progress|pour cent|%", "hausse"),
+    (r"depuis|janvier|février|mars|avril|mai\b|juin|juillet|août|septembre|octobre|novembre|décembre|semaine", "calendrier"),
+    (r"lance|annonce|dévoile|présente|disponible|sortie", "lancement"), (r"puce|mémoire|processeur|GPU", "puce"),
+    (r"téléphone|iPhone|smartphone|application|montre|lunettes", "telephone"), (r"code|développeur|open source|framework|Java", "code"),
+    (r"modèle|intelligence|réseau", "reseau"), (r"agent|assistant|robot", "robot"),
+    (r"sécurité|protège|protection", "bouclier"), (r"alerte|attention|urgent", "alerte"),
 ]
 
 
-def drawing_for(title: str, text: str) -> str:
-    for source in (title, text):
-        for pattern, kind in ICONS:
-            if re.search(pattern, source, re.I):
-                return kind
-    return "globe"
+def plan(text: str, storyboard: list[dict], previous: str) -> tuple[str, str]:
+    """Scène et texte affiché pour une phrase : storyboard du jour, sinon mots-clés."""
+    for entry in storyboard:
+        if entry.get("debut") and text.startswith(entry["debut"]) and entry.get("scene") in SCENES:
+            return entry["scene"], str(entry.get("texte", ""))[:28]
+    found = [kind for pattern, kind in KEYWORDS if re.search(pattern, text, re.I)]
+    fresh = [kind for kind in found if kind != previous]
+    neutral = ["monde", "reseau", "robot", "telephone"]
+    after = neutral[(neutral.index(previous) + 1) % len(neutral)] if previous in neutral else neutral[len(text) % len(neutral)]
+    return (fresh or found or [after])[0], ""
 
 
 def font(size: int, weight: int = 400):
@@ -95,15 +108,17 @@ def logos(text: str) -> list[Image.Image]:
     return images
 
 
-def drawing_frames(kind: str, tmp: Path) -> list[Image.Image]:
-    """Images du dessin, en niveaux de gris (servent de masque, colorées selon la rubrique)."""
-    source = Path("assets/loops/traits.mp4")
+def scene_frames(kind: str) -> list[Image.Image]:
+    """Images d'une scène, en niveaux de gris (servent de masque, colorées selon la rubrique)."""
+    source = Path("assets/loops/scenes.mp4")
     if not source.exists():
         return []
-    start = DRAWINGS.index(kind) * DRAWING_SECONDS
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-i", str(source), "-frames:v",
-                    str(DRAWING_SECONDS * FPS), "-vf", f"fps={FPS},format=gray", str(tmp / "d%04d.png")], check=True)
-    return [Image.open(p).copy() for p in sorted(tmp.glob("d*.png"))]
+    start = SCENES.index(kind) * SCENE_FRAMES / FPS
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-i", str(source), "-frames:v",
+                          str(SCENE_FRAMES), "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         check=True, capture_output=True).stdout
+    size = 1080 * 600
+    return [Image.frombytes("L", (1080, 600), raw[i:i + size]) for i in range(0, len(raw) - size + 1, size)]
 
 
 def fit(draw, text: str, width: int, height: int, size: int, smallest: int):
@@ -122,11 +137,15 @@ def spaced(draw, x: int, y: int, text: str, face, fill, spacing: int) -> None:
 
 
 class Scene:
-    def __init__(self, topic: dict, date: str, tmp: Path):
+    def __init__(self, topic: dict, date: str):
         self.accent = next((v for k, v in THEMES.items() if topic["section"].startswith(k)), THEMES["Tech"])
         text = " ".join(topic["sentences"])
-        self.drawing = drawing_frames(drawing_for(topic["title"], text), tmp)
-        self.fill = Image.new("RGB", (W, 640), self.accent)
+        self.loaded = (None, [])
+        self.fill = Image.new("RGB", (W, 600), self.accent)
+        self.dim = tuple((a * 3 + b) // 4 for a, b in zip(BG, self.accent))
+        rng = random.Random(topic["title"])
+        self.dots = [(rng.randrange(W), rng.randrange(210, 1750), rng.uniform(18, 50), rng.choice((3, 4, 6)))
+                     for _ in range(20)]
         self.blank = Image.new("RGB", (W, H), BG)
         base = self.blank.copy()
         d = ImageDraw.Draw(base)
@@ -175,7 +194,27 @@ class Scene:
         ImageDraw.Draw(strip).line(points, fill=self.accent, width=6, joint="curve")
         return strip.resize((888, 100), Image.LANCZOS)
 
-    def frame(self, n: int, total: int, caption: str, progress: float, level: float) -> Image.Image:
+    def illustrate(self, im: Image.Image, kind: str, label: str, local: int) -> None:
+        if self.loaded[0] != kind:
+            self.loaded = (kind, scene_frames(kind))
+        frames = self.loaded[1]
+        if frames:
+            # Après 6 s, on reboucle sur la seconde moitié (mouvements périodiques).
+            half = len(frames) // 2
+            mask = frames[local if local < len(frames) else half + (local - half) % half]
+            if local < 8:  # fondu entre deux scènes
+                mask = mask.point(lambda v: v * (local + 1) // 9)
+            im.paste(self.fill, (0, SCENE_TOP), mask)
+        if label and local >= 8:
+            d = ImageDraw.Draw(im)
+            size = 96 if kind == "chiffre" else 46
+            while d.textlength(label, font=font(size, 700)) > (340 if kind == "chiffre" else 888) and size > 26:
+                size -= 2
+            y = SCENE_TOP + 300 if kind == "chiffre" else SCENE_TOP + 635
+            d.text((W / 2, y), label, font=font(size, 700), fill=TEXT, anchor="mm")
+
+    def frame(self, n: int, total: int, caption: str, progress: float, level: float,
+              kind: str, label: str, local: int) -> Image.Image:
         t = n / FPS
         words = caption.split()
         visible = max(1, math.ceil(len(words) * min(1, progress * 1.12))) if words else 0
@@ -187,8 +226,12 @@ class Scene:
             im = Image.blend(self.base, moved, ease)
         else:
             im = layer.copy()
-        if self.drawing:
-            im.paste(self.fill, (0, 760), self.drawing[min(n, len(self.drawing) - 1)])
+        draw = ImageDraw.Draw(im)
+        for x, y, speed, size in self.dots:  # fond animé : points qui montent
+            py = 210 + int((y - 210 - t * speed) % 1540)
+            if not 320 < py < 720:  # pas derrière le titre
+                draw.ellipse((x, py, x + size, py + size), fill=self.dim)
+        self.illustrate(im, kind, label, local)
         im.paste(self.wave(t, level), (96, 1640))
         ImageDraw.Draw(im).rectangle((0, H - 6, int(W * n / max(1, total - 1)), H), fill=self.accent)
         return im
@@ -206,7 +249,7 @@ def levels(path: Path) -> list[float]:
     return [min(1.0, v / peak * 1.4) for v in values]
 
 
-def render(topic: dict, date: str, target: Path) -> bool:
+def render(topic: dict, date: str, target: Path, storyboard: list[dict]) -> bool:
     parts = [(ANCHOR, topic["title"], "")] + [(VOICE, s, s) for s in topic["sentences"]]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -223,13 +266,17 @@ def render(topic: dict, date: str, target: Path) -> bool:
         with wave.open(str(full), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
             w.writeframes(b"".join(pcm))
-        elapsed = 0.0
-        for (voice, _, caption), data in zip(parts, pcm):
+        elapsed, plans, previous = 0.0, [], ""
+        for _, text, _ in parts:
+            plans.append(plan(text, storyboard, previous))
+            previous = plans[-1][0]
+        for (voice, _, caption), data, (kind, label) in zip(parts, pcm, plans):
             start, elapsed = elapsed, elapsed + len(data) / 2 / 44100
-            for n in range(round(start * FPS), round(elapsed * FPS)):
-                timeline.append((caption, (n / FPS - start) / (elapsed - start)))
+            first = round(start * FPS)
+            for n in range(first, round(elapsed * FPS)):
+                timeline.append((caption, (n / FPS - start) / (elapsed - start), kind, label, n - first))
         volume = levels(full)
-        scene = Scene(topic, date, tmp)
+        scene = Scene(topic, date)
         mix = (f"[1:a]loudnorm=I=-14:TP=-1.5,apad=pad_dur=1[v];[2:a]volume={MUSIC_VOLUME}[m];"
                "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
         encoder = subprocess.Popen(
@@ -238,9 +285,9 @@ def render(topic: dict, date: str, target: Path) -> bool:
              "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-r", str(FPS), "-c:v", "libx264",
              "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
              "-ar", "44100", "-shortest", "-movflags", "+faststart", str(target)], stdin=subprocess.PIPE)
-        for n, (caption, progress) in enumerate(timeline):
+        for n, (caption, progress, kind, label, local) in enumerate(timeline):
             level = volume[n] if n < len(volume) else 0.0
-            encoder.stdin.write(scene.frame(n, len(timeline), caption, progress, level).tobytes())
+            encoder.stdin.write(scene.frame(n, len(timeline), caption, progress, level, kind, label, local).tobytes())
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("ffmpeg a échoué")
@@ -251,7 +298,14 @@ def main() -> None:
     source = sorted(Path("episodes").glob("????-??-??.md"))[-1]
     markdown = source.read_text(encoding="utf-8")
     date = "/".join(reversed(source.stem.split("-")))
-    digest = hashlib.sha256((markdown + Path(__file__).read_text() + str(SPEED) + "".join(str(p.stat().st_size) for p in sorted(Path("assets").rglob("*")) if p.is_file())).encode()).hexdigest()
+    board = source.with_suffix(".json")
+    try:
+        storyboard = json.loads(board.read_text(encoding="utf-8")) if board.exists() else []
+        storyboard = [e for e in storyboard if isinstance(e, dict)]
+    except (ValueError, TypeError):
+        print("::warning::storyboard illisible, scènes choisies par mots-clés", flush=True)
+        storyboard = []
+    digest = hashlib.sha256((markdown + json.dumps(storyboard) + Path(__file__).read_text() + str(SPEED) + "".join(str(p.stat().st_size) for p in sorted(Path("assets").rglob("*")) if p.is_file())).encode()).hexdigest()
     OUT.mkdir(parents=True, exist_ok=True)
     state = OUT / "state.json"
     if state.exists() and json.loads(state.read_text()) == digest:
@@ -261,7 +315,7 @@ def main() -> None:
     cards, complete = [], True
     for n, topic in enumerate(topics(markdown), 1):
         name = f"{source.stem}-{n:02}-{digest[:6]}.mp4"
-        if not render(topic, date, OUT / name):
+        if not render(topic, date, OUT / name, storyboard):
             print(f"::warning::vidéo {n} non générée (voix indisponible)", flush=True)
             complete = False
             continue

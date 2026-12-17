@@ -30,16 +30,16 @@ jobs:
         run: |
           mkdir site
           if git fetch -q --depth=1 origin media; then git archive FETCH_HEAD | tar -x -C site; fi
-      - name: Dessins animés Higgsfield (récupéré une seule fois)
+      - name: Scènes animées Higgsfield (récupéré une seule fois)
         continue-on-error: true
         run: |
-          [ -f assets/loops/traits.mp4 ] && exit 0
-          curl -fsSL -o /tmp/traits.mp4 https://d2ol7oe51mr4n9.cloudfront.net/user_3NMwBWGSzNDXJUP0sqsQ624KsTx/31dfb2cb-86fe-4360-8be0-25a5a548f72c.mp4
-          mv /tmp/traits.mp4 assets/loops/traits.mp4
+          [ -f assets/loops/scenes.mp4 ] && exit 0
+          curl -fsSL -o /tmp/scenes.mp4 https://d2ol7oe51mr4n9.cloudfront.net/user_3NMwBWGSzNDXJUP0sqsQ624KsTx/338a5789-0ac0-4e78-8d88-994b4c6d1f41.mp4
+          mv /tmp/scenes.mp4 assets/loops/scenes.mp4
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add assets/loops/traits.mp4
-          git commit -qm "Dessins animés Higgsfield"
+          git add assets/loops/scenes.mp4
+          git commit -qm "Scènes animées Higgsfield"
           git push -q
       - run: python build.py
       - name: Vidéos verticales

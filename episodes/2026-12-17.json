@@ -1,0 +1,62 @@
+[
+ {
+  "debut": "Google paie une amende",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Elle reproche à Google",
+  "scene": "telephone",
+  "texte": "Gemini"
+ },
+ {
+  "debut": "Alerte maximale",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Une faille notée",
+  "scene": "chiffre",
+  "texte": "10/10"
+ },
+ {
+  "debut": "Sans aucun mot de passe",
+  "scene": "verrou",
+  "texte": "Sans mot de passe"
+ },
+ {
+  "debut": "Elle concerne les appareils",
+  "scene": "tunnel",
+  "texte": "Accès VPN"
+ },
+ {
+  "debut": "Selon le site Rescana",
+  "scene": "attaque",
+  "texte": "Depuis novembre"
+ },
+ {
+  "debut": "Il faut installer",
+  "scene": "correctif",
+  "texte": "Mettre à jour"
+ },
+ {
+  "debut": "Attention : quatre",
+  "scene": "faille",
+  "texte": "+4 failles VPN"
+ },
+ {
+  "debut": "Replit rachète",
+  "scene": "rachat",
+  "texte": "Replit + Cline"
+ },
+ {
+  "debut": "L'annonce date",
+  "scene": "calendrier",
+  "texte": ""
+ },
+ {
+  "debut": "Replit parle",
+  "scene": "hausse",
+  "texte": "Record pour Replit"
+ }
+]
