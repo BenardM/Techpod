@@ -1,1 +1,1 @@
-`loops.mp4` : motion design créé avec Higgsedit (Higgsfield), 3 boucles de 8 s à la suite : tech, dev, IA.
+`traits.mp4` : dessins au trait animés avec Higgsedit (Higgsfield), 3 s chacun : bug, bouclier, cadenas, balance, puce, pièce, téléphone, robot, réseau, globe.
