@@ -30,6 +30,17 @@ jobs:
         run: |
           mkdir site
           if git fetch -q --depth=1 origin media; then git archive FETCH_HEAD | tar -x -C site; fi
+      - name: Fond animé Higgsfield (récupéré une seule fois)
+        continue-on-error: true
+        run: |
+          [ -f assets/loops/loops.mp4 ] && exit 0
+          curl -fsSL -o /tmp/loops.mp4 https://d2ol7oe51mr4n9.cloudfront.net/user_3NMwBWGSzNDXJUP0sqsQ624KsTx/eff79721-4e78-44c1-a524-cdb8531c8c78.mp4
+          mv /tmp/loops.mp4 assets/loops/loops.mp4
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add assets/loops/loops.mp4
+          git commit -qm "Fond animé Higgsfield"
+          git push -q
       - run: python build.py
       - name: Vidéos verticales
         run: python videos.py

@@ -3,7 +3,7 @@ import array, hashlib, html, io, json, math, random, re, subprocess, tempfile, w
 from pathlib import Path
 
 import cairosvg
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 from build import ANCHOR, MUSIC, MUSIC_VOLUME, SITE, SPEED, VOICE, edge, spoken_text
 
@@ -137,11 +137,12 @@ def logos(text: str) -> list[Image.Image]:
 
 
 def loop_frames(key: str, tmp: Path) -> list[Path]:
-    """Images d'une boucle fournie (Higgsfield par exemple), si elle existe."""
-    source = Path(f"assets/loops/{key}.mp4")
+    """Fond animé (motion design Higgsfield) : un seul fichier, 8 s par rubrique."""
+    source = Path("assets/loops/loops.mp4")
     if not source.exists():
         return []
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(source), "-t", "10", "-vf",
+    start = ["tech", "dev", "ia"].index(key) * 8
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-i", str(source), "-t", "8", "-vf",
                     f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
                     str(tmp / "loop%04d.png")], check=True)
     return sorted(tmp.glob("loop*.png"))
@@ -177,7 +178,7 @@ class Scene:
 
     def background(self, n: int) -> Image.Image:
         if self.loop:
-            return ImageEnhance.Brightness(Image.open(self.loop[n % len(self.loop)]).convert("RGB")).enhance(0.45)
+            return Image.open(self.loop[n % len(self.loop)]).convert("RGB")
         im = self.sky.copy()
         d = ImageDraw.Draw(im)
         for x, y, speed, size in self.dots:
