@@ -1,237 +1,532 @@
 [
  {
-  "debut": "Apple ferme son forum",
+  "debut": "TikTok prend une amende record",
+  "scene": "justice",
+  "texte": "Amende TikTok"
+ },
+ {
+  "debut": "La Commission européenne reproche à",
   "scene": "telephone",
-  "texte": "Forum Apple fermé"
+  "texte": "Design addictif"
  },
  {
-  "debut": "Le site Menow rapporte",
+  "debut": "C'est la plus lourde sanction",
+  "scene": "hausse",
+  "texte": "Sanction record"
+ },
+ {
+  "debut": "Bruxelles exige la fin du",
   "scene": "calendrier",
-  "texte": "18 décembre"
+  "texte": "Plan avant mai 2027"
  },
  {
-  "debut": "Le forum communautaire était",
+  "debut": "TikTok va faire appel et",
   "scene": "interdit",
-  "texte": "Lecture seule"
+  "texte": "Appel de TikTok"
  },
  {
-  "debut": "Le support officiel d'Apple",
-  "scene": "bouclier",
-  "texte": "Support officiel ouvert"
+  "debut": "Google demande de se connecter",
+  "scene": "verrou",
+  "texte": "Connexion requise"
  },
  {
-  "debut": "Menow conseille de sauvegarder",
-  "scene": "alerte",
-  "texte": "Sauvegarder les discussions"
- },
- {
-  "debut": "Pourquoi ça compte : beaucoup",
-  "scene": "telephone",
-  "texte": "Gardez une copie"
- },
- {
-  "debut": "Des promotions avant Noël",
-  "scene": "argent",
-  "texte": "Promos avant Noël"
- },
- {
-  "debut": "Le site Kulturegeek a",
-  "scene": "calendrier",
-  "texte": "Livraison avant Noël"
- },
- {
-  "debut": "Le Pixel 11 Pro XL",
-  "scene": "telephone",
-  "texte": "Pixel 11 Pro XL"
- },
- {
-  "debut": "Les AirPods Pro 3",
-  "scene": "chiffre",
-  "texte": "199 €"
- },
- {
-  "debut": "Le casque Sony WH-1000XM6",
+  "debut": "Sur ordinateur, sans compte, il",
   "scene": "puce",
-  "texte": "Sony WH-1000XM6"
+  "texte": "Sur PC seulement"
  },
  {
-  "debut": "Ces prix sont ceux",
+  "debut": "Google invoque la lutte contre",
+  "scene": "bouclier",
+  "texte": "Anti-robots"
+ },
+ {
+  "debut": "Les outils de suivi de",
   "scene": "alerte",
-  "texte": "Vérifiez avant d'acheter"
+  "texte": "Suivi SEO perturbé"
  },
  {
-  "debut": "Un ver exploite la",
-  "scene": "attaque",
-  "texte": "Ver NemesIIS"
+  "debut": "Sur Android, rien ne change,",
+  "scene": "telephone",
+  "texte": "Android épargné"
  },
  {
-  "debut": "Le CERT-FR, le centre",
-  "scene": "alerte",
-  "texte": "Alerte CERT-FR"
- },
- {
-  "debut": "Microsoft a confirmé qu'un",
-  "scene": "attaque",
-  "texte": "Ver en circulation"
- },
- {
-  "debut": "La faille touche ASP.NET,",
-  "scene": "chiffre",
-  "texte": "9,8/10"
- },
- {
-  "debut": "Une seconde faille, sur",
-  "scene": "faille",
-  "texte": "Seconde faille IIS"
- },
- {
-  "debut": "Il faut installer les",
+  "debut": "La mise à jour Windows",
   "scene": "correctif",
-  "texte": "Installer et redémarrer"
+  "texte": "KB5135566"
  },
  {
-  "debut": "Si vous soupçonnez une",
-  "scene": "verrou",
-  "texte": "Renouveler les clés"
- },
- {
-  "debut": "Sans cela, un attaquant",
-  "scene": "attaque",
-  "texte": "Retour possible"
- },
- {
-  "debut": "Pourquoi ça compte : avec",
-  "scene": "alerte",
-  "texte": "Cible automatique"
- },
- {
-  "debut": "FortiWeb : des comptes",
+  "debut": "Sur Windows 11, l'installation de",
   "scene": "faille",
-  "texte": "FortiWeb"
+  "texte": "Blocage à 99 %"
  },
  {
-  "debut": "Selon The Hacker News,",
-  "scene": "attaque",
-  "texte": "Faille exploitée"
+  "debut": "Microsoft a publié trois correctifs",
+  "scene": "alerte",
+  "texte": "Correctifs d'urgence"
  },
  {
-  "debut": "Elle permet, sans mot",
+  "debut": "Le conseil : pas de",
+  "scene": "bouclier",
+  "texte": "Pas de bidouille"
+ },
+ {
+  "debut": "Un PC non mis à",
   "scene": "verrou",
-  "texte": "Sans mot de passe"
+  "texte": "Failles ouvertes"
  },
  {
-  "debut": "Elle est notée neuf",
+  "debut": "Squadron 42 a enfin une",
+  "scene": "calendrier",
+  "texte": "30 juin 2027"
+ },
+ {
+  "debut": "Le jeu de Cloud Imperium",
+  "scene": "argent",
+  "texte": "Crowdfunding"
+ },
+ {
+  "debut": "La rédaction reste sceptique :",
+  "scene": "alerte",
+  "texte": "Report possible"
+ },
+ {
+  "debut": "Nintendo consacre un Direct à",
+  "scene": "lancement",
+  "texte": "Direct 7 janvier"
+ },
+ {
+  "debut": "Ce rendez-vous de quinze minutes",
+  "scene": "calendrier",
+  "texte": "Sortie 28 janvier"
+ },
+ {
+  "debut": "Samus pourra absorber l'énergie des",
+  "scene": "hausse",
+  "texte": "Mécanique de prédation"
+ },
+ {
+  "debut": "Des jeux indépendants quittent le",
+  "scene": "interdit",
+  "texte": "Retraits Xbox"
+ },
+ {
+  "debut": "Celeste, Untitled Goose Game et",
+  "scene": "justice",
+  "texte": "Boycott"
+ },
+ {
+  "debut": "Les acheteurs gardent leurs jeux",
+  "scene": "bouclier",
+  "texte": "Acquis conservés"
+ },
+ {
+  "debut": "Photoshop permet enfin de couper",
+  "scene": "interdit",
+  "texte": "IA désactivable"
+ },
+ {
+  "debut": "Photoshop 28.1 et les versions",
+  "scene": "correctif",
+  "texte": "Photoshop 28.1"
+ },
+ {
+  "debut": "Des fonctions comme la sélection",
+  "scene": "telephone",
+  "texte": "Sélection du sujet"
+ },
+ {
+  "debut": "En revanche, le réglage ne",
+  "scene": "alerte",
+  "texte": "Plugins hors contrôle"
+ },
+ {
+  "debut": "VirtualBox serait en perte de",
+  "scene": "code",
+  "texte": "VirtualBox"
+ },
+ {
+  "debut": "Selon Phoronix, relayé par Génération",
+  "scene": "alerte",
+  "texte": "Départs en série"
+ },
+ {
+  "debut": "Rien n'est confirmé : Oracle",
+  "scene": "interdit",
+  "texte": "Rien de confirmé"
+ },
+ {
+  "debut": "Si vous en dépendez, gardez",
+  "scene": "bouclier",
+  "texte": "Plan B : KVM"
+ },
+ {
+  "debut": "Un assistant IA de six",
+  "scene": "robot",
+  "texte": "Loyal 6GB"
+ },
+ {
+  "debut": "Loyal annonce un modèle dérivé",
+  "scene": "puce",
+  "texte": "8,7× plus léger"
+ },
+ {
+  "debut": "Il s'exécute en local, donc",
+  "scene": "verrou",
+  "texte": "En local"
+ },
+ {
+  "debut": "Les performances annoncées viennent de",
+  "scene": "alerte",
+  "texte": "À confirmer"
+ },
+ {
+  "debut": "Opensky, l'agent de bureau libre,",
+  "scene": "hausse",
+  "texte": "Opensky"
+ },
+ {
+  "debut": "Ce clone open source d'un",
+  "scene": "code",
+  "texte": "Licence MIT"
+ },
+ {
+  "debut": "Il a récolté environ deux",
   "scene": "chiffre",
-  "texte": "9,8/10"
+  "texte": "2 500"
  },
  {
-  "debut": "La société Lava Security",
+  "debut": "À tester avec prudence :",
+  "scene": "bouclier",
+  "texte": "Compte séparé"
+ },
+ {
+  "debut": "Le Royaume-Uni veut déconseiller le",
+  "scene": "interdit",
+  "texte": "Moins de 11 ans"
+ },
+ {
+  "debut": "Selon Génération NT, une consultation",
+  "scene": "calendrier",
+  "texte": "Guide en janvier"
+ },
+ {
+  "debut": "Il ne s'agit pas d'une",
+  "scene": "justice",
+  "texte": "Pas d'interdiction"
+ },
+ {
+  "debut": "En parallèle, un blocage des",
+  "scene": "monde",
+  "texte": "Réseaux avant 16 ans"
+ },
+ {
+  "debut": "Quatre-vingt-trois pour cent des enfants",
+  "scene": "chiffre",
+  "texte": "83 %"
+ },
+ {
+  "debut": "Une faille notée dix sur",
+  "scene": "faille",
+  "texte": "10/10"
+ },
+ {
+  "debut": "Elle vise le VPN des",
+  "scene": "attaque",
+  "texte": "Prise de contrôle"
+ },
+ {
+  "debut": "Elle est activement exploitée :",
+  "scene": "alerte",
+  "texte": "Exploitée depuis novembre"
+ },
+ {
+  "debut": "Environ quatre-vingt-huit mille appareils exposés",
+  "scene": "reseau",
+  "texte": "88 000 exposés"
+ },
+ {
+  "debut": "À faire : installer la",
+  "scene": "correctif",
+  "texte": "Mettre à jour"
+ },
+ {
+  "debut": "FortiWeb : des pirates créent",
+  "scene": "attaque",
+  "texte": "Comptes pirates"
+ },
+ {
+  "debut": "Le pare-feu applicatif de Fortinet",
+  "scene": "faille",
+  "texte": "CVSS 9,8"
+ },
+ {
+  "debut": "Les premières attaques ont été",
   "scene": "calendrier",
   "texte": "15 décembre"
  },
  {
-  "debut": "Les attaquants ont créé",
-  "scene": "attaque",
-  "texte": "Comptes cachés"
+  "debut": "Un attaquant a même volé",
+  "scene": "fuite",
+  "texte": "Config volée"
  },
  {
-  "debut": "Les versions corrigées sont",
+  "debut": "Il faut passer en 8.0.6,",
   "scene": "correctif",
-  "texte": "Versions corrigées"
+  "texte": "Mettre à jour"
  },
  {
-  "debut": "L'agence américaine CISA l'a",
-  "scene": "calendrier",
-  "texte": "Échéance 19 décembre"
- },
- {
-  "debut": "Après la mise à jour,",
-  "scene": "bouclier",
-  "texte": "Vérifier les comptes"
- },
- {
-  "debut": "Côté Java, Spring et",
-  "scene": "code",
-  "texte": "Calme"
- },
- {
-  "debut": "Je n'ai trouvé aucune",
-  "scene": "calendrier",
-  "texte": "Rien d'hier"
- },
- {
-  "debut": "Les blogs officiels de",
-  "scene": "interdit",
-  "texte": "Blogs inaccessibles"
- },
- {
-  "debut": "Google impose MCP aux",
-  "scene": "robot",
-  "texte": "MCP obligatoire"
- },
- {
-  "debut": "Selon Android Authority, repris",
-  "scene": "calendrier",
-  "texte": "1er février 2027"
- },
- {
-  "debut": "MCP est le protocole",
-  "scene": "reseau",
-  "texte": "MCP"
- },
- {
-  "debut": "Les appels directs aux",
-  "scene": "interdit",
-  "texte": "Plus d'API directe"
- },
- {
-  "debut": "Google plafonne aussi à",
-  "scene": "chiffre",
-  "texte": "30 jours"
- },
- {
-  "debut": "À partir du premier",
-  "scene": "argent",
-  "texte": "Appels MCP facturés"
- },
- {
-  "debut": "Je n'ai pas lu",
+  "debut": "Deux failles Microsoft IIS sont",
   "scene": "alerte",
-  "texte": "À vérifier"
+  "texte": "Serveurs IIS visés"
  },
  {
-  "debut": "Pourquoi ça compte : si",
+  "debut": "La première, surnommée NemesIIS, permettrait",
+  "scene": "attaque",
+  "texte": "NemesIIS"
+ },
+ {
+  "debut": "La seconde, IIS2Bleed, vise le",
+  "scene": "faille",
+  "texte": "IIS2Bleed"
+ },
+ {
+  "debut": "Le correctif de décembre les",
+  "scene": "verrou",
+  "texte": "Changer les clés"
+ },
+ {
+  "debut": "Si vous gérez un serveur",
+  "scene": "correctif",
+  "texte": "Patch de décembre"
+ },
+ {
+  "debut": "PHP corrige quinze failles, dont",
+  "scene": "bouclier",
+  "texte": "15 failles"
+ },
+ {
+  "debut": "Les nouvelles versions sont 8.2.37,",
+  "scene": "lancement",
+  "texte": "Nouvelles versions"
+ },
+ {
+  "debut": "Aucune exploitation n'est signalée à",
+  "scene": "interdit",
+  "texte": "Pas d'exploitation"
+ },
+ {
+  "debut": "Certaines failles ne concernent que",
   "scene": "code",
-  "texte": "Migration avant février"
+  "texte": "Cas particuliers"
  },
  {
-  "debut": "D'anciens chercheurs accusent OpenAI",
-  "scene": "justice",
-  "texte": "Témoignages sous serment"
+  "debut": "Si votre site tourne sous",
+  "scene": "telephone",
+  "texte": "Santé du site"
  },
  {
-  "debut": "Selon TechCrunch, relayé par",
-  "scene": "reseau",
-  "texte": "Plainte de quatre États"
- },
- {
-  "debut": "Mrinank Sharma, ancien d'Anthropic,",
+  "debut": "Et PHP 8.2 ne recevra",
   "scene": "calendrier",
-  "texte": "8 jours avant Opus 4"
+  "texte": "31 décembre"
  },
  {
-  "debut": "Jasmine Wang, ancienne d'OpenAI,",
+  "debut": "Booking.com : des pièces d'identité",
+  "scene": "fuite",
+  "texte": "Pièces d'identité"
+ },
+ {
+  "debut": "Un tiers non autorisé a",
+  "scene": "attaque",
+  "texte": "Prestataire piraté"
+ },
+ {
+  "debut": "Booking assure que ses propres",
   "scene": "bouclier",
-  "texte": "Sans revue indépendante"
+  "texte": "Serveurs épargnés"
  },
  {
-  "debut": "Ce sont des accusations",
+  "debut": "Le site relie l'incident à",
+  "scene": "alerte",
+  "texte": "Piste AU10TIX"
+ },
+ {
+  "debut": "Le risque, c'est l'hameçonnage ciblé",
+  "scene": "verrou",
+  "texte": "Méfiance"
+ },
+ {
+  "debut": "Govee : une faille aurait",
+  "scene": "chiffre",
+  "texte": "37 M"
+ },
+ {
+  "debut": "Le chercheur Sammy Azdoufal a",
+  "scene": "faille",
+  "texte": "Clé commune"
+ },
+ {
+  "debut": "Il a même localisé des",
+  "scene": "telephone",
+  "texte": "Bouilloire à vide"
+ },
+ {
+  "debut": "Govee dit avoir corrigé la",
+  "scene": "correctif",
+  "texte": "Corrigée en 3 jours"
+ },
+ {
+  "debut": "Les derniers correctifs d'authentification sont",
+  "scene": "calendrier",
+  "texte": "Fin mars 2027"
+ },
+ {
+  "debut": "Mistral dévoile deux modèles ouverts,",
+  "scene": "lancement",
+  "texte": "Mistral 5"
+ },
+ {
+  "debut": "Mistral 5 Nano compte quatre-vingt-quinze",
+  "scene": "reseau",
+  "texte": "95 milliards"
+ },
+ {
+  "debut": "Mistral 5 Flash en compte",
+  "scene": "chiffre",
+  "texte": "422 Md"
+ },
+ {
+  "debut": "Les poids sont ouverts, avec",
+  "scene": "code",
+  "texte": "Poids ouverts"
+ },
+ {
+  "debut": "Google ferme la porte directe",
+  "scene": "interdit",
+  "texte": "Fin accès direct"
+ },
+ {
+  "debut": "À partir du 1er février,",
+  "scene": "calendrier",
+  "texte": "1er février"
+ },
+ {
+  "debut": "Ils devront passer par les",
+  "scene": "robot",
+  "texte": "Agents IA"
+ },
+ {
+  "debut": "Et ils ne pourront pas",
+  "scene": "verrou",
+  "texte": "30 jours max"
+ },
+ {
+  "debut": "Si vous utilisez un assistant",
+  "scene": "telephone",
+  "texte": "Vérifier l'assistant"
+ },
+ {
+  "debut": "Quatre États américains attaquent en",
   "scene": "justice",
-  "texte": "Accusations"
+  "texte": "Plainte de 4 États"
  },
  {
-  "debut": "Pourquoi ça compte : la",
+  "debut": "Une coalition de procureurs généraux,",
   "scene": "bouclier",
-  "texte": "Contrôles indépendants"
+  "texte": "Audit indépendant"
+ },
+ {
+  "debut": "Les sources divergent sur la",
+  "scene": "alerte",
+  "texte": "Listes divergentes"
+ },
+ {
+  "debut": "D'anciens chercheurs d'OpenAI et d'Anthropic",
+  "scene": "justice",
+  "texte": "Témoignages"
+ },
+ {
+  "debut": "Anthropic accepte le principe d'une",
+  "scene": "reseau",
+  "texte": "Supervision"
+ },
+ {
+  "debut": "Google lance un modèle vocal",
+  "scene": "robot",
+  "texte": "Gemini Live Duplex"
+ },
+ {
+  "debut": "Gemini Live Duplex 1 serait",
+  "scene": "telephone",
+  "texte": "Conversation naturelle"
+ },
+ {
+  "debut": "Il est surtout optimisé pour",
+  "scene": "monde",
+  "texte": "Plus de 70 langues"
+ },
+ {
+  "debut": "Pour l'instant, c'est surtout destiné",
+  "scene": "code",
+  "texte": "Google AI Studio"
+ },
+ {
+  "debut": "Google présente Gemini Titanium, une",
+  "scene": "faille",
+  "texte": "Gemini Titanium"
+ },
+ {
+  "debut": "Elle cherche des vulnérabilités, propose",
+  "scene": "verrou",
+  "texte": "Accès restreint"
+ },
+ {
+  "debut": "Google dit que son équipe",
+  "scene": "chiffre",
+  "texte": "140"
+ },
+ {
+  "debut": "Meta sort Muse Video 2,",
+  "scene": "lancement",
+  "texte": "Muse Video 2"
+ },
+ {
+  "debut": "Le modèle crée des vidéos",
+  "scene": "telephone",
+  "texte": "Clips 30 secondes"
+ },
+ {
+  "debut": "Il arrive dans les applications",
+  "scene": "monde",
+  "texte": "Bêta aux États-Unis"
+ },
+ {
+  "debut": "Spring durcit la gestion des",
+  "scene": "faille",
+  "texte": "En-têtes de proxy"
+ },
+ {
+  "debut": "Selon le blog de Spring,",
+  "scene": "alerte",
+  "texte": "Usurpation d'adresse"
+ },
+ {
+  "debut": "Spring Framework 7.1 ajoute un",
+  "scene": "correctif",
+  "texte": "Spring Framework 7.1"
+ },
+ {
+  "debut": "Dans Spring Boot 4.2, les",
+  "scene": "code",
+  "texte": "Spring Boot 4.2"
+ },
+ {
+  "debut": "Le conseil : que votre",
+  "scene": "bouclier",
+  "texte": "Proxy de bordure"
+ },
+ {
+  "debut": "Sortie aussi hier : Spring",
+  "scene": "lancement",
+  "texte": "Spring Batch 6.1.1"
  }
 ]
