@@ -1,0 +1,237 @@
+[
+ {
+  "debut": "Apple ferme son forum",
+  "scene": "telephone",
+  "texte": "Forum Apple fermé"
+ },
+ {
+  "debut": "Le site Menow rapporte",
+  "scene": "calendrier",
+  "texte": "18 décembre"
+ },
+ {
+  "debut": "Le forum communautaire était",
+  "scene": "interdit",
+  "texte": "Lecture seule"
+ },
+ {
+  "debut": "Le support officiel d'Apple",
+  "scene": "bouclier",
+  "texte": "Support officiel ouvert"
+ },
+ {
+  "debut": "Menow conseille de sauvegarder",
+  "scene": "alerte",
+  "texte": "Sauvegarder les discussions"
+ },
+ {
+  "debut": "Pourquoi ça compte : beaucoup",
+  "scene": "telephone",
+  "texte": "Gardez une copie"
+ },
+ {
+  "debut": "Des promotions avant Noël",
+  "scene": "argent",
+  "texte": "Promos avant Noël"
+ },
+ {
+  "debut": "Le site Kulturegeek a",
+  "scene": "calendrier",
+  "texte": "Livraison avant Noël"
+ },
+ {
+  "debut": "Le Pixel 11 Pro XL",
+  "scene": "telephone",
+  "texte": "Pixel 11 Pro XL"
+ },
+ {
+  "debut": "Les AirPods Pro 3",
+  "scene": "chiffre",
+  "texte": "199 €"
+ },
+ {
+  "debut": "Le casque Sony WH-1000XM6",
+  "scene": "puce",
+  "texte": "Sony WH-1000XM6"
+ },
+ {
+  "debut": "Ces prix sont ceux",
+  "scene": "alerte",
+  "texte": "Vérifiez avant d'acheter"
+ },
+ {
+  "debut": "Un ver exploite la",
+  "scene": "attaque",
+  "texte": "Ver NemesIIS"
+ },
+ {
+  "debut": "Le CERT-FR, le centre",
+  "scene": "alerte",
+  "texte": "Alerte CERT-FR"
+ },
+ {
+  "debut": "Microsoft a confirmé qu'un",
+  "scene": "attaque",
+  "texte": "Ver en circulation"
+ },
+ {
+  "debut": "La faille touche ASP.NET,",
+  "scene": "chiffre",
+  "texte": "9,8/10"
+ },
+ {
+  "debut": "Une seconde faille, sur",
+  "scene": "faille",
+  "texte": "Seconde faille IIS"
+ },
+ {
+  "debut": "Il faut installer les",
+  "scene": "correctif",
+  "texte": "Installer et redémarrer"
+ },
+ {
+  "debut": "Si vous soupçonnez une",
+  "scene": "verrou",
+  "texte": "Renouveler les clés"
+ },
+ {
+  "debut": "Sans cela, un attaquant",
+  "scene": "attaque",
+  "texte": "Retour possible"
+ },
+ {
+  "debut": "Pourquoi ça compte : avec",
+  "scene": "alerte",
+  "texte": "Cible automatique"
+ },
+ {
+  "debut": "FortiWeb : des comptes",
+  "scene": "faille",
+  "texte": "FortiWeb"
+ },
+ {
+  "debut": "Selon The Hacker News,",
+  "scene": "attaque",
+  "texte": "Faille exploitée"
+ },
+ {
+  "debut": "Elle permet, sans mot",
+  "scene": "verrou",
+  "texte": "Sans mot de passe"
+ },
+ {
+  "debut": "Elle est notée neuf",
+  "scene": "chiffre",
+  "texte": "9,8/10"
+ },
+ {
+  "debut": "La société Lava Security",
+  "scene": "calendrier",
+  "texte": "15 décembre"
+ },
+ {
+  "debut": "Les attaquants ont créé",
+  "scene": "attaque",
+  "texte": "Comptes cachés"
+ },
+ {
+  "debut": "Les versions corrigées sont",
+  "scene": "correctif",
+  "texte": "Versions corrigées"
+ },
+ {
+  "debut": "L'agence américaine CISA l'a",
+  "scene": "calendrier",
+  "texte": "Échéance 19 décembre"
+ },
+ {
+  "debut": "Après la mise à jour,",
+  "scene": "bouclier",
+  "texte": "Vérifier les comptes"
+ },
+ {
+  "debut": "Côté Java, Spring et",
+  "scene": "code",
+  "texte": "Calme"
+ },
+ {
+  "debut": "Je n'ai trouvé aucune",
+  "scene": "calendrier",
+  "texte": "Rien d'hier"
+ },
+ {
+  "debut": "Les blogs officiels de",
+  "scene": "interdit",
+  "texte": "Blogs inaccessibles"
+ },
+ {
+  "debut": "Google impose MCP aux",
+  "scene": "robot",
+  "texte": "MCP obligatoire"
+ },
+ {
+  "debut": "Selon Android Authority, repris",
+  "scene": "calendrier",
+  "texte": "1er février 2027"
+ },
+ {
+  "debut": "MCP est le protocole",
+  "scene": "reseau",
+  "texte": "MCP"
+ },
+ {
+  "debut": "Les appels directs aux",
+  "scene": "interdit",
+  "texte": "Plus d'API directe"
+ },
+ {
+  "debut": "Google plafonne aussi à",
+  "scene": "chiffre",
+  "texte": "30 jours"
+ },
+ {
+  "debut": "À partir du premier",
+  "scene": "argent",
+  "texte": "Appels MCP facturés"
+ },
+ {
+  "debut": "Je n'ai pas lu",
+  "scene": "alerte",
+  "texte": "À vérifier"
+ },
+ {
+  "debut": "Pourquoi ça compte : si",
+  "scene": "code",
+  "texte": "Migration avant février"
+ },
+ {
+  "debut": "D'anciens chercheurs accusent OpenAI",
+  "scene": "justice",
+  "texte": "Témoignages sous serment"
+ },
+ {
+  "debut": "Selon TechCrunch, relayé par",
+  "scene": "reseau",
+  "texte": "Plainte de quatre États"
+ },
+ {
+  "debut": "Mrinank Sharma, ancien d'Anthropic,",
+  "scene": "calendrier",
+  "texte": "8 jours avant Opus 4"
+ },
+ {
+  "debut": "Jasmine Wang, ancienne d'OpenAI,",
+  "scene": "bouclier",
+  "texte": "Sans revue indépendante"
+ },
+ {
+  "debut": "Ce sont des accusations",
+  "scene": "justice",
+  "texte": "Accusations"
+ },
+ {
+  "debut": "Pourquoi ça compte : la",
+  "scene": "bouclier",
+  "texte": "Contrôles indépendants"
+ }
+]
