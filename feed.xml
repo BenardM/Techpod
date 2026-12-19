@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>Techpod</title>
+<link>https://benardm.github.io/Techpod/</link>
+<language>fr</language>
+<description>Veille quotidienne : tech, développement, cybersécurité et IA.</description>
+<itunes:author>Techpod</itunes:author>
+<itunes:block>Yes</itunes:block>
+<item>
+<title>Veille du 19/12/2026</title>
+<guid isPermaLink="false">techpod-2026-12-19-90b846ef</guid>
+<pubDate>Sat, 19 Dec 2026 05:00:00 +0000</pubDate>
+<description># Veille du samedi 19 décembre 2026
+
+## Au sommaire
+
+- L&#x27;Oppo Find X9 Ultra sacré meilleur smartphone de l&#x27;année par Frandroid.
+- Realme promet jusqu&#x27;à 185 images par seconde sur son futur Realme 17 Ultra.
+- Ce week-end, plusieurs démos et essais gratuits de jeux à ne pas rater.
+- ChatGPT peut maintenant voir ce que vous filmez, en direct.
+- Google lance Gemini Helium, son nouveau modèle d&#x27;IA de tous les jours.
+- Le SPF Finances belge piraté : 600 000 personnes concernées.
+- AU10TIX, spécialiste de la vérification d&#x27;identité, confirme une cyberattaque.
+
+## Tech grand public
+
+L&#x27;Oppo Find X9 Ultra est élu meilleur smartphone de 2026. Les Frandroid Awards lui ont décerné ce titre vendredi, avec une note de 9 sur 10. Le prix est salé : 1 699,90 euros. Frandroid souligne d&#x27;ailleurs que la crise des composants a fait grimper les tarifs cette année, ce qui rend les téléphones haut de gamme encore plus chers qu&#x27;avant.
+
+Realme promet jusqu&#x27;à 185 images par seconde sur son futur Realme 17 Ultra. Selon Frandroid, la marque s&#x27;appuie sur un système maison baptisé AceFPS. Il combine du matériel, du logiciel et des réglages faits avec des studios de jeux. Il agit sur trois points : la gestion des performances, la chaleur et le réseau. L&#x27;objectif serait surtout de stabiliser le jeu sur les téléphones d&#x27;entrée et de milieu de gamme. Aucun prix ni date de sortie n&#x27;ont été donnés.
+
+Ce week-end, c&#x27;est démos et essais gratuits côté jeux vidéo. D&#x27;après SpiritGamer, la démo de Fate/EXTRA Record est disponible depuis vendredi sur Steam, avant une sortie prévue le 28 janvier 2027. Celle d&#x27;Ace Combat 8 est aussi en ligne, sur PlayStation 5, Xbox Series et PC. Sur Xbox, un essai de Modern Warfare 4 court de vendredi 19 heures à dimanche 19 heures. Et les soldes Steam durent jusqu&#x27;au 4 janvier, de quoi vider le porte-monnaie ou, au contraire, tester avant d&#x27;acheter.
+
+## Logiciels et nouveaux usages
+
+Les dépôts de « skills » pour agents IA cartonnent sur GitHub. Sur la page des tendances du 18 décembre, relevée par GitStock, on retrouve plusieurs projets de ce genre. Le dépôt « skills » de Matt Pocock a gagné plus de 1 200 étoiles en une journée. Les dépôts « plugins » d&#x27;OpenAI et « gemini-skills » de Google suivent, sans oublier un guide de bonnes pratiques pour Claude Code. L&#x27;idée : donner à son assistant IA des consignes toutes prêtes. Une nouvelle manière de bricoler, qui ressemble de plus en plus à de la configuration d&#x27;outils.
+
+Linux : NTFS-3G publie un correctif. D&#x27;après la lettre L&#x27;Éveil Tech, la version 2026.12.17 corrige deux bugs présents dans les versions 2026.11.23 et 2026.11.30. NTFS-3G, c&#x27;est le petit logiciel qui permet à Linux de lire et d&#x27;écrire sur les disques formatés par Windows. Si vous partagez un disque externe entre les deux systèmes, cette mise à jour est donc recommandée.
+
+## Cybersécurité
+
+Le SPF Finances belge est piraté et 600 000 personnes sont concernées. Selon le communiqué du service public, relayé par Tinynews, des noms et des codes postaux ont été volés. Pour environ 27 000 personnes, l&#x27;adresse et le numéro de compte bancaire sont aussi touchés. Les transferts de données ont été interrompus et la police fédérale a été prévenue. Les personnes concernées seront averties individuellement à partir du 21 décembre. Rappel utile : les agents ne demandent jamais de données par téléphone ou par e-mail, donc méfiance si quelqu&#x27;un le fait.
+
+AU10TIX, spécialiste de la vérification d&#x27;identité, confirme une cyberattaque. Selon FrenchBreaches, un accès non autorisé a été repéré le 25 novembre, puis la faille a été corrigée. Les données concernées : noms, dates de naissance, nationalités et numéros de documents. Payoneer et Saxo Bank sont cités comme touchés, Coinbase a mis fin à sa collaboration. Booking.com serait aussi concerné, mais ce n&#x27;est pas confirmé. Deux recours collectifs ont été déposés aux États-Unis vendredi. Aucune diffusion publique des données n&#x27;est confirmée à ce stade. Si une plateforme vous redemande soudain de vérifier votre identité, passez par son site officiel, jamais par un lien reçu.
+
+## IA
+
+ChatGPT peut maintenant voir ce que vous filmez, en direct. OpenAI a présenté vendredi GPT-Live-1.2, un modèle qui écoute, parle et regarde en même temps. Vidéo en direct et partage d&#x27;écran arrivent sur iOS et Android pour les abonnés Plus, Pro, Business et Enterprise. Les comptes gratuits reçoivent une version vocale seulement. OpenAI assure que la caméra reste éteinte tant que vous n&#x27;activez pas la vidéo. L&#x27;entreprise reconnaît aussi des limites : le modèle peut rater un geste rapide, mal lire un petit texte, ou dire qu&#x27;une étape est faite alors qu&#x27;elle a été sautée.
+
+Google lance Gemini Helium, son nouveau modèle d&#x27;IA « de tous les jours ». Selon Rotek, il remplace Hydrogen, lancé cinq semaines plus tôt. Google annonce la même qualité avec plus de 40 % de texte produit en moins, donc des réponses plus économes. Les tarifs ne bougent pas : 1,50 dollar le million de jetons en entrée, 7,50 dollars en sortie. Il arrive dans l&#x27;application Gemini, Workspace et l&#x27;API. Les utilisateurs gratuits n&#x27;y accèdent que via la sélection automatique du modèle. Ces chiffres sont ceux de Google, pas encore ceux de tests indépendants.
+
+C&#x27;est tout pour ce samedi. Une édition calme, week-end oblige. Bon week-end, et si un service vous demande de revérifier votre identité, prenez une minute avant de cliquer.
+
+## Liens
+
+- [Frandroid Awards, meilleur smartphone](https://fr.headtopics.com/news/voici-le-meilleur-smartphone-de-l-annee-frandroid-awards-90850298)
+- [Frandroid, Realme AceFPS](https://fr.headtopics.com/news/realme-aurait-un-plan-pour-sauver-le-gaming-sur-les-90851649)
+- [SpiritGamer, démos du week-end](https://spiritgamer.fr/que-jouer-ce-week-end-18-decembre-2026/)
+- [GitStock, tendances GitHub du 18 décembre](https://gitstock.org/trending/2026-12-18)
+- [L&#x27;Éveil Tech n°14](https://b.al1h.net/2026/12/18/leveil-tech-n14-semaine-du-11-au-18-decembre-2026/)
+- [Tinynews, SPF Finances](https://www.tinynews.be/spf-finances-piratage-600000-belges/)
+- [FrenchBreaches, AU10TIX](https://frenchbreaches.com/blog/au10tix-cyberattaque-fuite-donnees-kyc-clients)
+- [OpenAI, GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)
+- [The Decoder, GPT-Live-1.2](https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/)
+- [Rotek, Gemini Helium](https://rotek.fr/gemini-helium-voici-le-nouveau-modele-dia-de-google-qui-est-deja-disponible-partout-et-gratuit/)
+</description>
+<enclosure url="https://benardm.github.io/Techpod/2026-12-19-90b846ef.mp3" length="3788321" type="audio/mpeg"/>
+<itunes:duration>316</itunes:duration>
+</item>
+<item>
+<title>Veille du 18/12/2026</title>
+<guid isPermaLink="false">techpod-2026-12-18-a9395bcd</guid>
+<pubDate>Fri, 18 Dec 2026 05:00:00 +0000</pubDate>
+<description># Veille du vendredi 18 décembre 2026
+
+## Au sommaire
+
+- Une faille notée dix sur dix menace les pare-feux Cisco, déjà exploités.
+- FortiWeb : des pirates créent des comptes administrateur en quelques heures.
+- TikTok écope d&#x27;une amende record de 1,91 milliard d&#x27;euros.
+- Google exige une connexion pour dépasser la troisième page de résultats.
+- Google ferme l&#x27;accès direct des agents IA à Gmail et Drive.
+- Quatre États américains attaquent les grands laboratoires d&#x27;IA en justice.
+- Mistral dévoile deux modèles ouverts, dont un tourne sur un seul GPU.
+- Spring durcit la gestion des en-têtes de proxy.
+
+## Tech grand public
+
+TikTok prend une amende record de 1,91 milliard d&#x27;euros. La Commission européenne reproche à l&#x27;appli son design addictif, avec défilement infini, lecture automatique et flux sur mesure, d&#x27;après Génération NT. C&#x27;est la plus lourde sanction jamais prononcée au titre du règlement européen sur les services numériques. Bruxelles exige la fin du défilement infini, de vraies pauses et un accès de nuit interdit aux mineurs, avec un plan d&#x27;action avant fin mai 2027. TikTok va faire appel et dénonce une décision fondée sur des motifs politiques.
+
+Google demande de se connecter pour dépasser la troisième page de résultats. Sur ordinateur, sans compte, il faut s&#x27;identifier pour voir au-delà de la troisième page, et une trentaine de liens seulement restent accessibles, selon Génération NT. Google invoque la lutte contre les robots et le spam, notamment ceux liés à l&#x27;IA. Les outils de suivi de référencement ne voient plus au-delà de la trentième position, ce qui secoue les spécialistes du SEO. Sur Android, rien ne change, et DuckDuckGo, Ecosia ou Qwant restent des alternatives sans compte.
+
+La mise à jour Windows de décembre se bloque à 99 pour cent chez certains. Sur Windows 11, l&#x27;installation de la KB5135566 plante parfois à la toute fin avec l&#x27;erreur 0x800f081f, d&#x27;après Génération NT. Microsoft a publié trois correctifs d&#x27;urgence le 11 décembre, mais ils cassent à leur tour Autodesk Desktop Connector. Le conseil : pas de script trouvé en ligne ni de bidouille du registre, passez plutôt par Paramètres, Système, Récupération, puis Réinstaller maintenant. Un PC non mis à jour reste exposé aux failles corrigées en décembre, donc ne laissez pas tomber.
+
+Squadron 42 a enfin une date de sortie : le 30 juin 2027. Le jeu de Cloud Imperium a été annoncé en 2012 et s&#x27;appuie sur plus d&#x27;un milliard de dollars de financement participatif, rappelle le Journal du Geek. La rédaction reste sceptique : un nouveau report n&#x27;est pas exclu.
+
+Nintendo consacre un Direct à Metroid Ravenous le 7 janvier. Ce rendez-vous de quinze minutes aura lieu à 15 heures en France, pour un jeu Switch 2 attendu le 28 janvier, selon Génération NT. Samus pourra absorber l&#x27;énergie des créatures vaincues, avec un rythme plus agressif que dans Metroid Dread.
+
+Des jeux indépendants quittent le Xbox Store. Celeste, Untitled Goose Game et Boomerang Fu sont retirés par leurs studios, qui protestent contre les contrats de Microsoft avec l&#x27;armée israélienne, d&#x27;après Génération NT. Les acheteurs gardent leurs jeux : seuls les nouveaux achats sur Xbox sont bloqués.
+
+## Logiciels et nouveaux usages
+
+Photoshop permet enfin de couper toute l&#x27;IA générative. Photoshop 28.1 et les versions correspondantes de Lightroom ajoutent une option pour désactiver les outils génératifs, selon MacRumors et Adobe. Des fonctions comme la sélection automatique du sujet restent disponibles. En revanche, le réglage ne contrôle pas les modules externes.
+
+VirtualBox serait en perte de vitesse chez Oracle. Selon Phoronix, relayé par Génération NT, des licenciements en septembre et le départ de l&#x27;architecte en chef après vingt-quatre ans alimentent les craintes. Rien n&#x27;est confirmé : Oracle n&#x27;a pas annoncé d&#x27;abandon, mais le dépôt officiel semble en panne de mises à jour. Si vous en dépendez, gardez un plan B, comme KVM sous Linux.
+
+Un assistant IA de six gigaoctets à faire tourner chez soi. Loyal annonce un modèle dérivé de Qwen, compressé à environ six gigaoctets, soit près de neuf fois moins que l&#x27;original, sous licence libre Apache 2.0. Il s&#x27;exécute en local, donc sans envoyer vos données dans le nuage, mais il faudra de la mémoire vive en plus du téléchargement. Les performances annoncées viennent de Loyal et restent à confirmer.
+
+Opensky, l&#x27;agent de bureau libre, cartonne sur GitHub. Ce clone open source d&#x27;un agent d&#x27;OpenAI, sous licence MIT, tourne sur macOS, Windows et Linux et comprend soixante-quatorze langues à l&#x27;oral comme à l&#x27;écrit. Il a récolté environ deux mille cinq cents étoiles en quelques jours, selon AI Weekly. À tester avec prudence : un agent qui pilote votre ordinateur mérite un compte utilisateur séparé.
+
+Le Royaume-Uni veut déconseiller le smartphone avant onze ans. Selon Génération NT, une consultation nationale est lancée, et un guide officiel pour les parents doit sortir dès janvier. Il ne s&#x27;agit pas d&#x27;une interdiction pénale, mais d&#x27;une recommandation officielle. En parallèle, un blocage des réseaux sociaux avant seize ans est prévu au printemps, avec des amendes jusqu&#x27;à dix pour cent du chiffre d&#x27;affaires mondial. Quatre-vingt-trois pour cent des enfants possèdent déjà un appareil connecté à onze ans.
+
+## Cybersécurité
+
+Une faille notée dix sur dix touche les pare-feux Cisco. Elle vise le VPN des Cisco ASA et FTD, deux gammes de pare-feux, et permet de prendre le contrôle de l&#x27;appareil sans identifiant, selon Clubic et le CERT-FR. Elle est activement exploitée : Cisco connaît des attaques depuis novembre, alors que le correctif existe depuis septembre. Environ quatre-vingt-huit mille appareils exposés sur Internet répondent encore, d&#x27;après le moteur Censys. À faire : installer la dernière version, et si vous avez tardé, chercher une intrusion, car la mise à jour ne chasse pas un pirate déjà entré.
+
+FortiWeb : des pirates créent des comptes administrateur en quelques heures. Le pare-feu applicatif de Fortinet souffre d&#x27;une faille d&#x27;authentification notée 9,8 sur 10, d&#x27;après IT-Connect. Les premières attaques ont été vues le 15 décembre, moins de deux heures après la publication d&#x27;un code d&#x27;exploitation. Un attaquant a même volé la sauvegarde de configuration d&#x27;un serveur piège, avec mots de passe et clés privées. Il faut passer en 8.0.6, 7.6.10, 7.4.14 ou 7.2.13 au minimum, vérifier la liste des administrateurs, changer les mots de passe et ne jamais exposer l&#x27;interface d&#x27;administration sur Internet.
+
+Deux failles Microsoft IIS sont exploitées sur des serveurs Windows. La première, surnommée NemesIIS, permettrait d&#x27;exécuter du code à distance sans compte, selon un résumé relayé par 1001RSS, et Huntress parle de plus de trois mille deux cents serveurs touchés. La seconde, IIS2Bleed, vise le composant HTTP.sys de Windows, et Microsoft confirme son exploitation depuis le 16 décembre. Le correctif de décembre les corrige, mais les clés ASP.NET déjà dévoilées restent valides tant qu&#x27;on ne les remplace pas. Si vous gérez un serveur web Windows, installez les mises à jour de décembre, puis renouvelez ces clés.
+
+PHP corrige quinze failles, dont cinq critiques. Les nouvelles versions sont 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1, publiées hier, d&#x27;après DPO Partage. Aucune exploitation n&#x27;est signalée à ce stade. Certaines failles ne concernent que des cas précis, comme l&#x27;injection SQL avec un jeu de caractères ancien ou le module Apache mod_php. Si votre site tourne sous WordPress, regardez la version de PHP dans Santé du site, et demandez-la par écrit à votre hébergeur. Et PHP 8.2 ne recevra plus de correctif de sécurité après le 31 décembre.
+
+Booking.com : des pièces d&#x27;identité de clients exposées chez un prestataire. Un tiers non autorisé a pu accéder, chez un sous-traitant chargé de vérifier les voyageurs, à des pièces d&#x27;identité et des selfies de clients européens. Booking assure que ses propres serveurs n&#x27;ont pas été touchés, et des clients français et allemands ont été prévenus, rapporte Génération NT. Le site relie l&#x27;incident à AU10TIX, sans confirmation officielle. Le risque, c&#x27;est l&#x27;hameçonnage ciblé et l&#x27;usurpation d&#x27;identité, alors surveillez vos relevés et méfiez-vous des messages qui parlent de votre réservation.
+
+Govee : une faille aurait exposé trente-sept millions d&#x27;appareils connectés. Le chercheur Sammy Azdoufal a montré qu&#x27;une clé identique dans l&#x27;appli permettait de s&#x27;approprier n&#x27;importe quel appareil, selon Génération NT. Il a même localisé des foyers au mètre près et activé une bouilloire à vide. Govee dit avoir corrigé la faille principale en trois jours et ne détecte aucune exploitation malveillante. Les derniers correctifs d&#x27;authentification sont promis pour fin mars, donc gardez l&#x27;appli à jour.
+
+## Intelligence artificielle
+
+Mistral dévoile deux modèles ouverts, avec Nvidia. Mistral 5 Nano compte quatre-vingt-quinze milliards de paramètres, ces réglages internes qui font la taille d&#x27;un modèle, dont sept milliards actifs, et tournerait sur un seul processeur graphique Nvidia, selon l&#x27;entreprise. Mistral 5 Flash en compte quatre cent vingt-deux milliards, pour vingt-quatre milliards actifs. Les poids sont ouverts, avec des conditions d&#x27;usage particulières, et les performances annoncées n&#x27;ont pas été vérifiées par des tiers, d&#x27;après PandIA.
+
+Google ferme la porte directe aux agents IA qui lisent Gmail et Drive. À partir du 1er février, les outils tiers ne pourront plus appeler directement les API de Gmail, Drive et Workspace, rapporte AI Weekly d&#x27;après Android Authority. Ils devront passer par les serveurs MCP de Google, ce protocole qui sert de prise standard entre une IA et des outils, ou par sa ligne de commande. Et ils ne pourront pas garder de mémoire issue du compte au-delà de trente jours. Si vous utilisez un assistant IA branché sur votre messagerie, vérifiez qu&#x27;il sera compatible.
+
+Quatre États américains attaquent en justice les grands laboratoires d&#x27;IA. Une coalition de procureurs généraux, des deux bords politiques, demande un audit indépendant des modèles avancés avant leur publication, selon The Neuron et AI Weekly. Les sources divergent sur la liste des entreprises visées : OpenAI et Anthropic partout, Google, Meta et SpaceX selon certaines. D&#x27;anciens chercheurs d&#x27;OpenAI et d&#x27;Anthropic affirment sous serment que la sécurité a été assouplie avant des lancements, d&#x27;après TechCrunch. Anthropic accepte le principe d&#x27;une supervision mais conteste les accusations.
+
+Google lance un modèle vocal qui écoute et parle en même temps. Gemini Live Duplex 1 serait le premier modèle vocal dit full-duplex : on peut l&#x27;interrompre, comme dans une vraie conversation, selon Google. Il est surtout optimisé pour l&#x27;anglais, tandis qu&#x27;un second modèle, Gemini Live 1, couvre plus de soixante-dix langues. Pour l&#x27;instant, c&#x27;est surtout destiné aux développeurs, via Google AI Studio.
+
+Google présente Gemini Titanium, une IA qui traque les failles logicielles. Elle cherche des vulnérabilités, propose des correctifs et simule des attaques, mais l&#x27;accès reste réservé à un programme restreint. Google dit que son équipe Chrome a ainsi trouvé cent quarante failles inconnues, alors que The Neuron parle de plus de cent en quarante-huit heures : les chiffres ne concordent pas.
+
+Meta sort Muse Video 2, des clips de trente secondes avec son. Le modèle crée des vidéos jusqu&#x27;à trente secondes, avec audio synchronisé, et peut enchaîner plusieurs scènes, selon Meta. Il arrive dans les applications Meta, et un assistant Muse débarque aussi sur les lunettes Ray-Ban, en bêta limitée aux États-Unis.
+
+## Développement
+
+Spring durcit la gestion des en-têtes de proxy. Selon le blog de Spring, un client malin peut envoyer ses propres en-têtes pour tromper l&#x27;application sur l&#x27;adresse, l&#x27;hôte ou le port, car la plupart des proxys ignorent l&#x27;en-tête standard Forwarded. Spring Framework 7.1 ajoute un constructeur qui choisit explicitement le format, avec un rétroportage en 7.0.9. Dans Spring Boot 4.2, les réglages sont regroupés sous une même propriété, et le préfixe est désactivé par défaut. Le conseil : que votre proxy de bordure supprime ou écrase ces en-têtes venant des clients. Sortie aussi hier : Spring Batch 6.1.1 et 6.0.7, des versions de corrections.
+
+C&#x27;est tout pour ce vendredi. Avant le week-end, mettez à jour vos pare-feux Cisco et FortiWeb ainsi que vos serveurs Windows, et bonne route.
+
+## Liens
+
+- [Génération NT, TikTok et le DSA](https://www.generation-nt.com/actualites/tiktok-europe-design-addictif-amende-2086350)
+- [Génération NT, Google et la troisième page](https://www.generation-nt.com/actualites/resultats-google-connecter-passer-3e-page-pc-2086338)
+- [Génération NT, Windows 11 KB5135566](https://www.generation-nt.com/actualites/windows-11-mise-jour-kb5135566-decembre-2026-bloque-99-reparer-2086323)
+- [Journal du Geek, Squadron 42](https://www.journaldugeek.com/2026/12/17/squadron-42-a-une-date-de-sortie-officielle-fin-de-la-blague/)
+- [Génération NT, Metroid Ravenous](https://www.generation-nt.com/actualites/metroid-ravenous-nintendo-direct-15-minutes-7-janvier-2027-2086245)
+- [Génération NT, Xbox Store](https://www.generation-nt.com/actualites/celeste-untitled-goose-game-boomerang-fu-quittent-xbox-store-2086251)
+- [MacRumors, Adobe et l&#x27;IA générative](https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/)
+- [Génération NT, VirtualBox](https://www.generation-nt.com/actualites/oracle-virtualbox-abandon-depart-developpeurs-2086353)
+- [Loyal 6GB sur Hugging Face](https://huggingface.co/LoyalAI/loyal-6gb)
+- [AI Weekly, Opensky](https://aiweekly.co/alerts/open-source-opensky-clone-of-openais-skydive-hits-25k-stars-days-after-launch)
+- [Génération NT, Royaume-Uni et smartphones](https://www.generation-nt.com/actualites/royaume-uni-interdiction-smartphones-enfants-2086345)
+- [CERT-FR, alerte Cisco ASA et FTD](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/)
+- [Clubic, faille Cisco](https://www.clubic.com/actualite-644938-cisco-devoile-une-faille-notee-10-sur-10-dans-le-vpn-de-ses-pare-feu-activement-exploitee-par-des-pirates.html)
+- [IT-Connect, FortiWeb](https://www.it-connect.fr/fortiweb-cve-2026-142383-faille-exploitee/)
+- [1001RSS, NemesIIS](https://1001rss.com/article/4566934-meet-your-nemesiis-cve-2026-142748-resolving-the-microsoft-iis-vulnerability)
+- [DPO Partage, failles PHP](https://www.dpo-partage.fr/failles-php-decembre-2026-responsable-de-traitement-hebergeur/)
+- [Génération NT, Booking.com](https://www.generation-nt.com/actualites/cyberattaque-booking-fuite-pieces-identite-2086354)
+- [Génération NT, Govee](https://www.generation-nt.com/actualites/govee-faille-critique-37-millions-appareils-14-7-millions-adresses-2086341)
+- [PandIA, Mistral 5](https://pandia.pro/actualite/mistral-5-nano-tourne-sur-un-seul-gpu-nvidia-malgre-ses-95-milliards-de-parametres/)
+- [AI Weekly, Google et MCP](https://aiweekly.co/alerts/google-ai-agents-must-use-mcp-for-gmail-drive-from-feb-1)
+- [TechCrunch, anciens chercheurs](https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/)
+- [AI Weekly, plainte des quatre États](https://aiweekly.co/alerts/four-us-states-sue-openai-anthropic-google-meta-and-spacex-as-ultrahazardous-ai)
+- [Google, Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+- [Google, Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+- [Meta, Muse Video 2](https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/)
+- [Spring, en-têtes Forwarded](https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults)
+- [Spring, Batch 6.1.1](https://spring.io/blog/2026/12/17/spring-batch-6)
+</description>
+<enclosure url="https://benardm.github.io/Techpod/2026-12-18-a9395bcd.mp3" length="8006992" type="audio/mpeg"/>
+<itunes:duration>667</itunes:duration>
+</item>
+<item>
+<title>Veille du 17/12/2026</title>
+<guid isPermaLink="false">techpod-2026-12-17-096b7f9c</guid>
+<pubDate>Thu, 17 Dec 2026 05:00:00 +0000</pubDate>
+<description># Veille du jeudi 17 décembre 2026
+
+## Au sommaire
+
+- Google paie un milliard de dollars pour avoir activé Gemini chez les enfants.
+- Vingt-deux failles exploitées ajoutées à la liste de la CISA.
+- Une faille critique dans les pare-feu Cisco.
+- Des mises à jour à faire sur Tomcat, GitLab et Chrome.
+- Fuites de données chez Cdiscount et Scalingo.
+- Google lance Gemini Titanium, dédié à la cybersécurité.
+- Replit rachète l&#x27;agent de code Cline.
+
+## Tech grand public
+
+Google paie une amende record pour les enfants. La FTC, le gendarme américain de la consommation, a annoncé mercredi un accord d&#x27;un milliard de dollars. Elle reproche à Google d&#x27;avoir activé Gemini par défaut pour les moins de treize ans, sans information ni consentement suffisants des parents. C&#x27;est, selon la FTC, la plus grosse pénalité jamais obtenue au titre de la loi américaine sur la vie privée des enfants en ligne. Google devra aussi proposer un contrôle parental sur Gemini, une version de la recherche sans robot conversationnel pour les plus jeunes, et supprimer des données collectées. Le magazine Fortune précise que Google promet aux écoles du monde entier, dans les prochains mois, une recherche sans les résumés générés par l&#x27;intelligence artificielle. Pourquoi ça compte : activer une IA par défaut chez des mineurs peut désormais coûter très cher. Et le signal vaut pour tout éditeur qui ajoute un assistant à un service utilisé par des enfants : l&#x27;option désactivable et le consentement parental doivent être pensés dès la conception.
+
+Outlook classique obtient un long sursis. Selon Génération NT, qui cite un message envoyé par Microsoft aux administrateurs, l&#x27;ancienne version d&#x27;Outlook pour Windows sera prise en charge jusqu&#x27;en 2035 au moins, au lieu de 2029. La bascule automatique et forcée vers le nouvel Outlook, prévue à partir de mars 2027, serait abandonnée dans les faits. À partir de janvier, un bouton permettra d&#x27;ouvrir le nouveau à côté de l&#x27;ancien, si l&#x27;administrateur l&#x27;active. Pour les entreprises qui dépendent d&#x27;extensions ou d&#x27;habitudes liées à l&#x27;Outlook historique, la pression retombe. C&#x27;est aussi cohérent avec le calendrier d&#x27;Exchange Server Subscription Edition, dont le support va également jusqu&#x27;à fin 2035. Microsoft indique que les deux versions continueront à évoluer en parallèle.
+
+Apple commande sa mémoire aux États-Unis. Le site MacRumors rapporte un contrat de huit milliards et demi de dollars avec le fabricant Micron. Il porte sur de la mémoire basse consommation destinée aux futurs modems cinq G conçus par Apple. La production doit commencer en 2028 dans une usine de Virginie. C&#x27;est à la fois une sécurisation de l&#x27;approvisionnement et un geste politique, dans le cadre des engagements d&#x27;Apple à investir aux États-Unis. Micron, de son côté, ajoute plus d&#x27;un milliard de dollars dans cette usine.
+
+Samsung voit encore plus grand au Texas. D&#x27;après le Korea Times, le groupe coréen porte son investissement prévu dans cet État à cent trente-trois milliards de dollars. Trois usines supplémentaires doivent produire des puces gravées en deux nanomètres ou moins. La première usine du site vise une production en série en 2027. Le contexte est la pression américaine sur les importations de puces. Pour mémoire, Samsung s&#x27;était jusqu&#x27;ici engagé sur un peu plus de trente-sept milliards. La deuxième usine, en construction, est attendue pour 2030. Ces puces serviront en particulier à la base des mémoires à très haut débit, très demandées pour l&#x27;intelligence artificielle.
+
+Les lunettes à écran de Meta évoluent. Le site Fredzone annonce une mise à jour des Ray-Ban Display, déployée progressivement à partir de cette semaine. La nouveauté qui nous concerne en France : les sous-titres en direct. Les appels WhatsApp avec avatar en hologramme restent en accès anticipé et réservés aux États-Unis. La navigation à pied arrive au Royaume-Uni et en Allemagne.
+
+## Développement et cybersécurité
+
+Vingt-deux failles rejoignent la liste des failles exploitées. L&#x27;agence américaine de cybersécurité, la CISA, les a ajoutées mercredi à son catalogue, ce qui signifie qu&#x27;elle a des preuves d&#x27;attaques réelles. Selon le site spécialisé MLQ, dix-huit doivent être corrigées par les administrations américaines avant le 19 décembre, et quatre avant le 30. La liste mêle du récent et de l&#x27;ancien. On y trouve une faille du composant web de Windows, utilisé par le serveur IIS, corrigée par les mises à jour de décembre. On y trouve aussi une faille de Next.js qui date de 2025, ainsi que d&#x27;anciennes failles d&#x27;Apache Tomcat et du serveur web Apache. Des produits de Fortinet, F5, SAP et Veeam sont également concernés. La leçon est simple : les attaquants exploitent toujours les correctifs oubliés. Si vous avez une application Next.js ou un vieux Tomcat exposé sur Internet, vérifiez les versions aujourd&#x27;hui, sans attendre le prochain cycle de maintenance.
+
+Alerte maximale sur les pare-feu Cisco. Une faille notée dix sur dix touche les gammes ASA et Firepower Threat Defense. Sans aucun mot de passe, un attaquant peut faire planter l&#x27;équipement ou en prendre le contrôle complet. Elle concerne les appareils où l&#x27;accès à distance par VPN, le réseau privé virtuel, est activé. Selon le site Rescana, qui relaie Cisco, des attaques sont observées depuis novembre et il n&#x27;existe aucun contournement. Il faut installer une version corrigée, et vérifier l&#x27;équipement, car il a pu être compromis avant la mise à jour. Attention : quatre autres failles VPN ont été publiées en même temps, et les premières versions corrigées de la faille principale ne les couvrent pas toutes.
+
+Tomcat : une mise à jour à planifier, surtout si vous faites du Spring Boot. La fondation Apache a publié mardi plusieurs failles. Des titres les ont qualifiées de critiques, mais les deux failles de contournement d&#x27;accès via WebDAV, un protocole de gestion de fichiers, sont classées de gravité faible. Les plus sérieuses, classées importantes, touchent notamment le protocole HTTP deux, le traitement asynchrone et le mode cluster. Aucune exploitation n&#x27;est signalée à ce stade. Les versions corrigées sont Tomcat 11.0.30 et 10.1.63. Pour la branche 9, la version 9.0.125 est annoncée, mais elle était encore indiquée comme non disponible au moment des articles de Cybersecurity News. Comme Spring Boot embarque souvent Tomcat, vérifiez la version réellement présente dans vos applications.
+
+GitLab et Chrome : à mettre à jour aussi. Le site GBHackers signale une faille critique dans GitLab auto-hébergé. Elle vient d&#x27;un outil tiers qui lit les métadonnées des images : une image piégée peut lui faire exécuter du code. Les versions corrigées sont 19.6.4, 19.5.11 et 19.4.13. Le service en ligne GitLab point com est déjà protégé, et aucune exploitation n&#x27;est confirmée. De son côté, selon Malwarebytes, Google a diffusé mardi une version de Chrome 159 qui corrige deux cent trente-six failles, dont vingt-deux critiques. Redémarrez votre navigateur pour l&#x27;appliquer.
+
+Deux fuites de données en France. Cdiscount a prévenu des clients que des noms, dates de naissance, adresses et mots de passe ont pu être captés au moment de la saisie sur le site. D&#x27;après le Journal du Geek et Ouest-France, les données bancaires ne seraient pas touchées, et les mots de passe concernés ont été réinitialisés. L&#x27;enseigne affirme qu&#x27;il n&#x27;y a pas eu d&#x27;intrusion dans son système d&#x27;information. Le nombre de clients touchés n&#x27;est pas précisé. Ce type de vol à la saisie rappelle qu&#x27;un script tiers sur une page de connexion ou de paiement mérite la même surveillance que votre propre code. Si vous réutilisiez ce mot de passe ailleurs, changez-le. Plus gênant pour les développeurs : l&#x27;hébergeur d&#x27;applications Scalingo a révélé lundi un accès non autorisé à son infrastructure. Des variables d&#x27;environnement, dont des clés d&#x27;accès à des services d&#x27;intelligence artificielle, ont été copiées. Du code contenant des secrets écrits en dur a aussi été fouillé. Selon l&#x27;entreprise, environ mille cinq cents personnes sont concernées par une exportation de données personnelles, et la région qualifiée SecNumCloud ne montre pas de trace d&#x27;accès. Scalingo recommande de regarder l&#x27;activité depuis le 30 novembre, d&#x27;activer la double authentification et de fixer des plafonds de dépense sur les clés d&#x27;IA. Si vous y hébergez quelque chose, renouvelez vos secrets et surveillez vos factures.
+
+Pour le reste de notre pile, c&#x27;est calme. Je n&#x27;ai pas trouvé d&#x27;annonce Spring, Angular ou TypeScript datée d&#x27;hier. Le blog officiel d&#x27;Angular n&#x27;était toutefois pas consultable ce matin, tout comme la liste des alertes récentes du CERT-FR, le centre français de réponse aux attaques informatiques.
+
+## Intelligence artificielle
+
+Google lance Gemini Titanium, un modèle spécialisé en cybersécurité. Il n&#x27;est pas ouvert à tous. Il est réservé à des partenaires approuvés : opérateurs d&#x27;infrastructures critiques, gouvernements alliés et équipes de tests d&#x27;intrusion autorisées. Sur son blog, Google affirme qu&#x27;il a permis de découvrir cent quarante vulnérabilités jusque-là inconnues dans le cadre du travail sur Chrome. Ces chiffres viennent de l&#x27;éditeur, il faut les prendre comme tels. Google raconte aussi qu&#x27;avec l&#x27;entreprise Wiz, le modèle est passé d&#x27;un premier indice à un contournement complet en quinze minutes. Le tarif annoncé est de six dollars par million de jetons en entrée et trente dollars en sortie. Ce qui compte : la recherche de failles s&#x27;automatise vite. Les défenseurs en profitent, mais le rythme des correctifs à installer risque aussi de s&#x27;accélérer.
+
+Quatre États américains attaquent les laboratoires d&#x27;IA. Selon Axios, le Rhode Island, le Nouveau-Mexique, le Kentucky et le New Hampshire ont saisi la justice fédérale. La plainte vise notamment OpenAI, Anthropic, Google, Meta et SpaceX, ainsi que des entreprises chinoises comme DeepSeek et Alibaba. Les procureurs demandent en urgence l&#x27;arrêt de l&#x27;entraînement de nouveaux modèles de pointe tant que leur sécurité n&#x27;est pas démontrée. Ils veulent aussi des contrôleurs indépendants et la déclaration obligatoire des incidents. Aucune amende n&#x27;est réclamée. Les demandes incluent également une protection des lanceurs d&#x27;alerte et au moins dix pour cent de la puissance de calcul consacrée à la recherche sur la sécurité. Le groupe est bipartisan, avec deux procureurs républicains et deux démocrates. Une plainte n&#x27;est pas un jugement, mais c&#x27;est une nouvelle étape : la régulation passe désormais aussi par les tribunaux.
+
+Replit rachète Cline, l&#x27;agent de code open source. L&#x27;annonce date de mercredi, et le montant n&#x27;est pas communiqué. Replit parle de sa plus grosse acquisition à ce jour. Cline revendique plus de quinze millions de téléchargements. Selon le site Unite point AI, l&#x27;extension reste open source sous licence Apache. En revanche, les services payants de Cline s&#x27;arrêtent : les inscriptions sont fermées, et les crédits comme l&#x27;abonnement ClinePass restent utilisables jusqu&#x27;au 15 janvier 2027. Si votre équipe s&#x27;en sert, préparez la suite, par exemple en branchant directement votre propre fournisseur de modèle. C&#x27;est aussi un signe que le marché des assistants de code se concentre.
+
+GitHub rend les outils connectés plus visuels. L&#x27;application GitHub Copilot accepte désormais, en préversion publique, les applications MCP. Le MCP, ou Model Context Protocol, est le standard qui relie un agent à des outils externes. Un serveur peut maintenant renvoyer une interface interactive, comme un graphique, un tableau de bord ou un formulaire, directement dans la conversation. On peut aussi l&#x27;ouvrir dans un panneau latéral, qui reste visible pendant que l&#x27;échange continue. Les outils sans interface fonctionnent comme avant. Les exemples cités sont Datadog et l&#x27;outil de schémas Excalidraw. Si vous écrivez des serveurs MCP, avec Spring AI par exemple, c&#x27;est une piste à suivre.
+
+Le New York Times signe avec Google. D&#x27;après Génération NT, le journal élargit un partenariat de plusieurs années qui autorise l&#x27;usage de ses contenus, y compris pour entraîner les modèles de Google. Le montant n&#x27;est pas public. Dans le même temps, le journal reste en procès contre OpenAI. La stratégie des éditeurs se dessine : négocier avec les uns, attaquer les autres.
+
+C&#x27;est tout pour aujourd&#x27;hui. Vos priorités de développeur : la version de Tomcat, vos instances GitLab, et vos secrets si vous passez par Scalingo. Bonne route.
+
+## Liens
+
+- [FTC, accord avec Google](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law)
+- [Fortune, Google et les écoles](https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/)
+- [Génération NT, Outlook classique](https://www.generation-nt.com/actualites/outlook-classique-microsoft-support-2035-2086250)
+- [MacRumors, Apple et Micron](https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/)
+- [Korea Times, Samsung au Texas](https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil)
+- [Fredzone, Ray-Ban Display](https://www.fredzone.org/meta-deploie-la-mise-a-jour-v131-des-fameuses-ray-ban-display-et-les-hologrammes-whatsapp-sy-invitent/)
+- [MLQ, les 22 failles de la CISA](https://mlq.ai/news/cisa-adds-22-exploited-flaws-in-one-day-giving-agencies-until-dec-19/)
+- [WindowsForum, détail de la liste](https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/)
+- [Rescana, faille Cisco](https://www.rescana.com/post/cisco-secure-firewall-asa-ftd-cve-2026-131524-vpn-flaw-exploited-to-run-code-as-root-upgrade-now)
+- [Cybersecurity News, Tomcat](https://cybersecuritynews.com/apache-tomcat-17-vulnerabilities/)
+- [Cyber Press, Tomcat](https://cyberpress.org/critical-apache-tomcat-flaw-2/)
+- [GBHackers, GitLab](https://gbhackers.com/critical-gitlab-vulnerability-3/)
+- [Malwarebytes, Chrome](https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical)
+- [Journal du Geek, Cdiscount](https://www.journaldugeek.com/2026/12/16/cyberattaque-chez-cdiscount-des-mots-de-passe-de-clients-ont-pu-etre-voles/)
+- [Ouest-France, Cdiscount](https://www.ouest-france.fr/societe/cyberattaque/le-site-de-commerce-en-ligne-cdiscount-victime-dune-cyberattaque-les-donnees-bancaires-des-clients-nont-pas-ete-compromises-aa7ea89e-f943-11f1-bc35-f5b0b2963f67)
+- [Scalingo, bulletin de sécurité](https://doc.scalingo.com/security/bulletins/ssb-2026-009-fr)
+- [Google, Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+- [Axios, plainte des quatre États](https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai)
+- [Unite.AI, Replit et Cline](https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/)
+- [GitHub, applications MCP](https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/)
+- [Génération NT, New York Times et Google](https://www.generation-nt.com/actualites/new-york-times-google-ia-accord-licence-2086260)
+</description>
+<enclosure url="https://benardm.github.io/Techpod/2026-12-17-096b7f9c.mp3" length="7827688" type="audio/mpeg"/>
+<itunes:duration>652</itunes:duration>
+</item>
+</channel>
+</rss>
