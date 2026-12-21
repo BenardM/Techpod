@@ -1,0 +1,27 @@
+name: Sources
+on:
+  schedule:
+    - cron: '0 3 * * *'   # 3 h UTC : avant la veille de 5 h 53 (Paris) en hiver comme en été
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sources
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/fetch_sources.py
+      - name: Enregistrer
+        run: |
+          git config user.name "Techpod bot"
+          git config user.email "techpod-bot@users.noreply.github.com"
+          git add sources
+          git diff --cached --quiet && exit 0
+          git commit -m "Flux RSS du jour"
+          git pull --rebase -q || true
+          git push

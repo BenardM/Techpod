@@ -1,6 +1,6 @@
 """Transforme episodes/AAAA-MM-JJ.md en MP3 (edge-tts, Piper en secours) et régénère le flux podcast dans site/."""
 import hashlib, html, re, subprocess, sys, tempfile, time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -12,6 +12,17 @@ KEEP = 14
 SPEED = 1.2  # vitesse de lecture
 MUSIC = Path("assets/fond.mp3")  # boucle lo-fi originale
 MUSIC_VOLUME = 0.13  # environ 18 dB sous la voix
+MUSIC_DIR = Path("assets/music")  # boucles lo-fi synthétisées (tools/make_music.py)
+NEW_MUSIC_FROM = "2026-12-22"  # les épisodes précédents gardent assets/fond.mp3
+
+
+def music_files(day: str) -> list[Path]:
+    """Playlist du jour : toutes les boucles, dans un ordre qui change chaque jour."""
+    tracks = sorted(MUSIC_DIR.glob("*.mp3"))
+    if day < NEW_MUSIC_FROM or not tracks:
+        return [MUSIC]
+    start = date.fromisoformat(day).toordinal() % len(tracks)
+    return tracks[start:] + tracks[:start]
 INTRO = 2.5  # secondes de musique seule au début et à la fin
 SITE = Path("site")
 
@@ -69,7 +80,7 @@ def script(markdown: str) -> list[tuple[str, str]]:
     return merged
 
 
-def encode(sources: list[Path], mp3: Path) -> None:
+def encode(sources: list[Path], mp3: Path, music: list[Path]) -> None:
     """Assemble les segments, normalise la voix puis ajoute la musique de fond."""
     with tempfile.TemporaryDirectory() as tmp:
         voice = Path(tmp, "voix.wav")
@@ -80,15 +91,22 @@ def encode(sources: list[Path], mp3: Path) -> None:
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
                         "-map", "[out]", "-ar", "44100", str(voice)], check=True)
         total = duration(voice) + 2 * INTRO
+        bed = music[0]
+        if len(music) > 1:  # enchaîne les boucles : le fond change au fil de l'épisode
+            bed = Path(tmp, "fond.mp3")
+            listing = Path(tmp, "fond.txt")
+            listing.write_text("".join(f"file '{m.resolve()}'\n" for m in music), encoding="utf-8")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+                            "-c:a", "libmp3lame", "-b:a", "96k", str(bed)], check=True)
         mix = (f"[0:a]adelay={int(INTRO * 1000)}:all=1,apad=pad_dur={INTRO}[v];"
                f"[1:a]volume={MUSIC_VOLUME},afade=t=in:d=1,afade=t=out:st={total - 2.5}:d=2.5[m];"
                "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(voice),
-                        "-stream_loop", "-1", "-i", str(MUSIC), "-filter_complex", mix,
+                        "-stream_loop", "-1", "-i", str(bed), "-filter_complex", mix,
                         "-map", "[out]", "-ar", "44100", "-b:a", "96k", str(mp3)], check=True)
 
 
-def synthesize(segments: list[tuple[str, str]], mp3: Path) -> bool:
+def synthesize(segments: list[tuple[str, str]], mp3: Path, music: list[Path]) -> bool:
     """Crée le MP3. Renvoie False si la voix de secours a été utilisée."""
     with tempfile.TemporaryDirectory() as tmp:
         sources = []
@@ -105,7 +123,7 @@ def synthesize(segments: list[tuple[str, str]], mp3: Path) -> bool:
             subprocess.run([sys.executable, "-m", "piper", "-m", BACKUP_VOICE, "-i", str(source),
                             "-f", str(wav), "--sentence-silence", "0.3", "--length-scale", str(round(1 / SPEED, 2))], check=True)
             sources = [wav]
-        encode(sources, mp3)
+        encode(sources, mp3, music)
         return ok
 
 
@@ -122,11 +140,12 @@ def main() -> None:
     files = {}
     for source in episodes:
         segments = script(source.read_text(encoding="utf-8"))
-        digest = hashlib.sha256(repr((segments, SPEED, MUSIC_VOLUME, INTRO)).encode() + MUSIC.read_bytes()).hexdigest()
+        music = music_files(source.stem)
+        digest = hashlib.sha256(repr((segments, SPEED, MUSIC_VOLUME, INTRO)).encode() + b"".join(m.read_bytes() for m in music)).hexdigest()
         # Le nom change avec le texte ou la voix : l'application retélécharge l'épisode.
         mp3 = SITE / f"{source.stem}-{digest[:8]}.mp3"
         if not mp3.exists():
-            if not synthesize(segments, mp3):
+            if not synthesize(segments, mp3, music):
                 mp3 = mp3.rename(mp3.with_name(f"{mp3.stem}-secours.mp3"))
         files[source.stem] = mp3
 
