@@ -154,7 +154,7 @@ def main() -> None:
         modern = source.stem >= NEW_MUSIC_FROM
         extra = b""
         if modern:
-            extra = b"".join(p.read_bytes() for p in sorted(SFX_DIR.glob("*.mp3"))) + (b"gemini" if gemini_key() else b"edge")
+            extra = b"".join(p.read_bytes() for p in sorted(SFX_DIR.glob("*.mp3"))) + (b"gemini" if gemini_key() else b"edge") + b"sans-transition"
         digest = hashlib.sha256(repr((segments, SPEED, MUSIC_VOLUME, INTRO)).encode() + b"".join(m.read_bytes() for m in music) + extra).hexdigest()
         # Le nom change avec le texte ou la voix : l'application retélécharge l'épisode.
         mp3 = SITE / f"{source.stem}-{digest[:8]}.mp3"
@@ -277,9 +277,6 @@ def synthesize_modern(segments: list[tuple[str, str]], mp3: Path, music: list[Pa
         for i, ((voice, text), path) in enumerate(zip(segments, files)):
             following = segments[i + 1][0] if i + 1 < len(segments) else None
             title = chapter_title(voice, text, following, i)
-            if voice == ANCHOR and following == VOICE and i > 0:
-                clips.append((SFX_DIR / "transition.mp3", title))
-                title = None
             clips.append((path, title))
         encode_modern(clips, mp3, music)
         return True
