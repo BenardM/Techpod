@@ -13,7 +13,7 @@ SPEED = 1.2  # vitesse de lecture
 MUSIC = Path("assets/fond.mp3")  # boucle lo-fi originale
 MUSIC_VOLUME = 0.13  # environ 18 dB sous la voix
 MUSIC_DIR = Path("assets/music")  # boucles lo-fi synthétisées (tools/make_music.py)
-NEW_MUSIC_FROM = "2026-12-22"  # les épisodes précédents gardent assets/fond.mp3
+NEW_MUSIC_FROM = "2026-12-21"  # les épisodes précédents gardent assets/fond.mp3
 
 
 def music_files(day: str) -> list[Path]:
