@@ -196,8 +196,6 @@ def main() -> None:
 """, encoding="utf-8")
 
 
-if __name__ == "__main__":
-    main()
 
 
 # --- Épisodes à partir de NEW_MUSIC_FROM : Gemini TTS (si clé), jingle, transitions, ducking, chapitres ---
@@ -326,3 +324,7 @@ def encode_modern(clips: list[tuple[Path, str | None]], mp3: Path, music: list[P
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(voice), "-stream_loop", "-1", "-i", str(bed),
                         "-i", str(SFX_DIR / "jingle.mp3"), "-f", "ffmetadata", "-i", str(meta), "-filter_complex", mix,
                         "-map", "[out]", "-map_chapters", "3", "-ar", "44100", "-ac", "2", "-b:a", "96k", str(mp3)], check=True)
+
+
+if __name__ == "__main__":
+    main()
