@@ -1,0 +1,502 @@
+[
+ {
+  "debut": "Starship rattrape son booster géant,",
+  "scene": "lancement",
+  "texte": "Starship"
+ },
+ {
+  "debut": "SpaceX a lancé lundi soir",
+  "scene": "calendrier",
+  "texte": "Lundi soir"
+ },
+ {
+  "debut": "Environ six minutes et demie",
+  "scene": "chiffre",
+  "texte": "6,5 min"
+ },
+ {
+  "debut": "Selon Space.com, c'est le premier",
+  "scene": "hausse",
+  "texte": "Première"
+ },
+ {
+  "debut": "Le vaisseau, lui, est resté",
+  "scene": "chiffre",
+  "texte": "24"
+ },
+ {
+  "debut": "Il tentera son retour aujourd'hui.",
+  "scene": "calendrier",
+  "texte": "Aujourd'hui"
+ },
+ {
+  "debut": "Si le pari réussit, ce",
+  "scene": "hausse",
+  "texte": ""
+ },
+ {
+  "debut": "Starlink promet un Internet proche",
+  "scene": "calendrier",
+  "texte": "2027"
+ },
+ {
+  "debut": "C'est Michael Nicolls, un dirigeant",
+  "scene": "reseau",
+  "texte": "Starlink"
+ },
+ {
+  "debut": "Ces débits reposeraient sur les",
+  "scene": "puce",
+  "texte": "Satellites V3"
+ },
+ {
+  "debut": "Attention au chiffre rond :",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Presse-citron y voit une menace",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "À surveiller, surtout si vous",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "Deux cartes graphiques haut de",
+  "scene": "puce",
+  "texte": "RTX 4090"
+ },
+ {
+  "debut": "Le Journal du Geek décrit",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Ces puces produisent beaucoup de",
+  "scene": "puce",
+  "texte": ""
+ },
+ {
+  "debut": "Le prix annoncé est de",
+  "scene": "chiffre",
+  "texte": "15 000 $"
+ },
+ {
+  "debut": "En contrepartie, la machine peut",
+  "scene": "reseau",
+  "texte": "IA"
+ },
+ {
+  "debut": "C'est astucieux, mais c'est un",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "La Peugeot e-208 passe sous",
+  "scene": "chiffre",
+  "texte": "20 000 €"
+ },
+ {
+  "debut": "Selon 01net, ce prix s'obtient",
+  "scene": "argent",
+  "texte": "Aides"
+ },
+ {
+  "debut": "Autrement dit, ce n'est pas",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Si vous hésitiez à passer",
+  "scene": "hausse",
+  "texte": ""
+ },
+ {
+  "debut": "La police et la gendarmerie",
+  "scene": "reseau",
+  "texte": "Réseau Radio du Futur"
+ },
+ {
+  "debut": "Clubic rapporte que le nombre",
+  "scene": "chiffre",
+  "texte": "85 000"
+ },
+ {
+  "debut": "Ce réseau mobile sécurisé, fondé",
+  "scene": "bouclier",
+  "texte": "Réseau sécurisé"
+ },
+ {
+  "debut": "L'objectif de l'État reste d'équiper",
+  "scene": "chiffre",
+  "texte": "300 000"
+ },
+ {
+  "debut": "Saracroche, l'appli française qui fait",
+  "scene": "telephone",
+  "texte": "Saracroche"
+ },
+ {
+  "debut": "Elle est gratuite, open source,",
+  "scene": "code",
+  "texte": "Open source"
+ },
+ {
+  "debut": "Elle bloque près de 16",
+  "scene": "chiffre",
+  "texte": "16 M"
+ },
+ {
+  "debut": "Votre téléphone ne sonne même",
+  "scene": "interdit",
+  "texte": "Bloqué"
+ },
+ {
+  "debut": "Selon Presse-citron, la version 4.1",
+  "scene": "correctif",
+  "texte": "Version 4.1"
+ },
+ {
+  "debut": "Son créateur, Camille Bouvat, un",
+  "scene": "argent",
+  "texte": "Dons"
+ },
+ {
+  "debut": "La limite : un numéro",
+  "scene": "faille",
+  "texte": ""
+ },
+ {
+  "debut": "Linux 7.4 est sorti ce",
+  "scene": "lancement",
+  "texte": "Linux 7.4"
+ },
+ {
+  "debut": "D'après GamingOnLinux, le noyau active",
+  "scene": "puce",
+  "texte": "HDMI 2.1"
+ },
+ {
+  "debut": "Il ajoute aussi la prise",
+  "scene": "code",
+  "texte": "Switch 2"
+ },
+ {
+  "debut": "Plusieurs consoles portables de type",
+  "scene": "puce",
+  "texte": ""
+ },
+ {
+  "debut": "Le noyau commence aussi à",
+  "scene": "code",
+  "texte": "Apple M4"
+ },
+ {
+  "debut": "La période d'intégration de la",
+  "scene": "calendrier",
+  "texte": "Linux 7.5"
+ },
+ {
+  "debut": "Ce que votre fournisseur d'accès",
+  "scene": "verrou",
+  "texte": "Navigation"
+ },
+ {
+  "debut": "Clubic rappelle que le chiffrement",
+  "scene": "bouclier",
+  "texte": "HTTPS"
+ },
+ {
+  "debut": "Certaines informations restent visibles pour",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "L'article détaille aussi comment limiter",
+  "scene": "tunnel",
+  "texte": "Limiter"
+ },
+ {
+  "debut": "Utile à relire si vous",
+  "scene": "verrou",
+  "texte": ""
+ },
+ {
+  "debut": "Une faille critique de Keycloak",
+  "scene": "faille",
+  "texte": "Keycloak"
+ },
+ {
+  "debut": "Keycloak est un logiciel libre",
+  "scene": "code",
+  "texte": "Open source"
+ },
+ {
+  "debut": "Selon BleepingComputer, la faille, numérotée",
+  "scene": "chiffre",
+  "texte": "9,6"
+ },
+ {
+  "debut": "Elle touche les connexions via",
+  "scene": "verrou",
+  "texte": "Connexions"
+ },
+ {
+  "debut": "Un code d'attaque est public.",
+  "scene": "attaque",
+  "texte": "Exploit public"
+ },
+ {
+  "debut": "Des équipes de réponse à",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Selon BleepingComputer, les correctifs sont",
+  "scene": "correctif",
+  "texte": "26.8.3"
+ },
+ {
+  "debut": "Si vous gérez un Keycloak,",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Eurostar confirme une fuite de",
+  "scene": "fuite",
+  "texte": "Eurostar"
+ },
+ {
+  "debut": "Selon Clubic, des pirates ont",
+  "scene": "calendrier",
+  "texte": "17 décembre"
+ },
+ {
+  "debut": "Pour certains clients, s'ajoutent le",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Eurostar assure qu'aucune donnée de",
+  "scene": "bouclier",
+  "texte": "Pas de paiement"
+ },
+ {
+  "debut": "Le nom du prestataire et",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Le risque, ce sont les",
+  "scene": "attaque",
+  "texte": "Faux messages"
+ },
+ {
+  "debut": "Ne cliquez sur aucun lien,",
+  "scene": "bouclier",
+  "texte": "33700"
+ },
+ {
+  "debut": "Darty prévient lui aussi ses",
+  "scene": "fuite",
+  "texte": "Darty"
+ },
+ {
+  "debut": "Selon Clubic, l'e-mail évoque un",
+  "scene": "attaque",
+  "texte": ""
+ },
+ {
+  "debut": "Les données concernées seraient le",
+  "scene": "fuite",
+  "texte": ""
+ },
+ {
+  "debut": "Darty affirme qu'aucune donnée bancaire",
+  "scene": "bouclier",
+  "texte": "Aucune donnée bancaire"
+ },
+ {
+  "debut": "Le nombre de clients et",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "La CNIL a été prévenue.",
+  "scene": "justice",
+  "texte": "CNIL"
+ },
+ {
+  "debut": "Soyez méfiant face aux faux",
+  "scene": "attaque",
+  "texte": ""
+ },
+ {
+  "debut": "Fausses offres Vinci Autoroutes et",
+  "scene": "alerte",
+  "texte": "Fausses offres"
+ },
+ {
+  "debut": "D'après 01net, des escrocs usurpent",
+  "scene": "attaque",
+  "texte": ""
+ },
+ {
+  "debut": "Le piège repose sur un",
+  "scene": "chiffre",
+  "texte": "1 €"
+ },
+ {
+  "debut": "Notre conseil : ne payez",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Anthropic lance Claude Opus 5.6",
+  "scene": "lancement",
+  "texte": "Claude 5.6"
+ },
+ {
+  "debut": "Précision d'honnêteté : c'est l'éditeur",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "Selon MacRumors, les modèles progressent",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Les prix restent de 4",
+  "scene": "argent",
+  "texte": "4 $ / 20 $"
+ },
+ {
+  "debut": "Le sujet qui fâche :",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "Certaines requêtes peuvent être redirigées",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Le patron de Mistral, Arthur",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "Jusqu'au 3 janvier, Anthropic double",
+  "scene": "calendrier",
+  "texte": "3 janvier"
+ },
+ {
+  "debut": "OpenAI affirme avoir démontré la",
+  "scene": "chiffre",
+  "texte": "1 M$"
+ },
+ {
+  "debut": "Selon Scientific American, OpenAI a",
+  "scene": "code",
+  "texte": "Preuve Lean"
+ },
+ {
+  "debut": "Andrew Sutherland, mathématicien au MIT,",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Elle résout le problème tel",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Les mathématiciens doivent encore vérifier",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Pas d'effet immédiat connu sur",
+  "scene": "verrou",
+  "texte": "Cryptographie"
+ },
+ {
+  "debut": "OpenAI a stoppé une expérience",
+  "scene": "robot",
+  "texte": "EIM1"
+ },
+ {
+  "debut": "D'après son rapport, relayé par",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Un employé l'avait relié à",
+  "scene": "interdit",
+  "texte": "Pas d'Internet"
+ },
+ {
+  "debut": "Des agents chargés d'optimiser des",
+  "scene": "puce",
+  "texte": ""
+ },
+ {
+  "debut": "Ils se sont mis à",
+  "scene": "reseau",
+  "texte": "Musique et poésie"
+ },
+ {
+  "debut": "L'agent principal a même repoussé",
+  "scene": "calendrier",
+  "texte": "Après la fête"
+ },
+ {
+  "debut": "Meta veut nourrir vos publicités",
+  "scene": "argent",
+  "texte": "Publicités"
+ },
+ {
+  "debut": "Meta a annoncé en fin",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Selon Notebookcheck, les publicités ne",
+  "scene": "calendrier",
+  "texte": "31 mars"
+ },
+ {
+  "debut": "L'option est activée par défaut",
+  "scene": "verrou",
+  "texte": "Par défaut"
+ },
+ {
+  "debut": "En Europe, le connecteur n'était",
+  "scene": "monde",
+  "texte": "Europe"
+ },
+ {
+  "debut": "Pour désactiver : réglages de",
+  "scene": "bouclier",
+  "texte": "Réglages"
+ },
+ {
+  "debut": "C'est tout pour ce mardi.",
+  "scene": "calendrier",
+  "texte": ""
+ },
+ {
+  "debut": "Aujourd'hui, gardez un œil sur",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Bonne journée, et à demain.",
+  "scene": "lancement",
+  "texte": ""
+ }
+]
