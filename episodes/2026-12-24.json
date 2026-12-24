@@ -1,0 +1,547 @@
+[
+ {
+  "debut": "Tesla lance la prise de",
+  "scene": "lancement",
+  "texte": "Powershare"
+ },
+ {
+  "debut": "Tesla a annoncé mardi 22",
+  "scene": "calendrier",
+  "texte": "22 décembre"
+ },
+ {
+  "debut": "Son nom technique est V2L,",
+  "scene": "puce",
+  "texte": "V2L"
+ },
+ {
+  "debut": "Hyundai et Kia le proposent",
+  "scene": "hausse",
+  "texte": ""
+ },
+ {
+  "debut": "Il faut acheter un adaptateur",
+  "scene": "argent",
+  "texte": "115 €"
+ },
+ {
+  "debut": "C'est assez, explique Numerama, pour",
+  "scene": "chiffre",
+  "texte": "3,7 kW"
+ },
+ {
+  "debut": "Mais la fonction vise les",
+  "scene": "interdit",
+  "texte": "Voitures neuves"
+ },
+ {
+  "debut": "L'Automobiliste précise que l'adaptateur n'est",
+  "scene": "calendrier",
+  "texte": "Janvier"
+ },
+ {
+  "debut": "Quant à alimenter toute la",
+  "scene": "monde",
+  "texte": "États-Unis"
+ },
+ {
+  "debut": "GTA 6 sur PC :",
+  "scene": "justice",
+  "texte": "2 441 dépôts"
+ },
+ {
+  "debut": "GTA 6 n'existe officiellement que",
+  "scene": "telephone",
+  "texte": "PS5 et Xbox"
+ },
+ {
+  "debut": "Des fans bricolent pourtant des",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "À la demande de Take-Two,",
+  "scene": "chiffre",
+  "texte": "2 441"
+ },
+ {
+  "debut": "Le chiffre impressionne, mais il",
+  "scene": "rachat",
+  "texte": "Vodka"
+ },
+ {
+  "debut": "Son auteur promet de continuer",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Prudence si vous cherchez ces",
+  "scene": "attaque",
+  "texte": "3 campagnes"
+ },
+ {
+  "debut": "En cas de doute, Huntress",
+  "scene": "verrou",
+  "texte": "Mots de passe"
+ },
+ {
+  "debut": "Linux arrive sur les Mac",
+  "scene": "code",
+  "texte": "Linux sur Mac"
+ },
+ {
+  "debut": "Le projet Aurora Silicon a",
+  "scene": "lancement",
+  "texte": "Bêta publique"
+ },
+ {
+  "debut": "Frandroid y voit des Mac",
+  "scene": "puce",
+  "texte": "Mac M6"
+ },
+ {
+  "debut": "Sur ce petit portable, l'équipe",
+  "scene": "telephone",
+  "texte": ""
+ },
+ {
+  "debut": "Un développeur annonce même 120",
+  "scene": "hausse",
+  "texte": "120-150 i/s"
+ },
+ {
+  "debut": "Attention aux petites lignes :",
+  "scene": "alerte",
+  "texte": "À tester"
+ },
+ {
+  "debut": "Et le sujet fâche :",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Panne des contrôles aux frontières",
+  "scene": "alerte",
+  "texte": "90 minutes"
+ },
+ {
+  "debut": "Mercredi matin, le système de",
+  "scene": "calendrier",
+  "texte": "Mercredi matin"
+ },
+ {
+  "debut": "À Roissy, l'attente a atteint",
+  "scene": "chiffre",
+  "texte": "90 min"
+ },
+ {
+  "debut": "La cause n'a pas été",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "Si vous voyagez cette semaine,",
+  "scene": "bouclier",
+  "texte": "Gardez vos justificatifs"
+ },
+ {
+  "debut": "Android prépare le Bluetooth pour",
+  "scene": "telephone",
+  "texte": "Bluetooth en vol"
+ },
+ {
+  "debut": "La note de version 26.50",
+  "scene": "correctif",
+  "texte": "Play 26.50"
+ },
+ {
+  "debut": "La fonction s'appelle Transitive Pairing,",
+  "scene": "tunnel",
+  "texte": "Transitive Pairing"
+ },
+ {
+  "debut": "L'idée, selon 01net : votre",
+  "scene": "verrou",
+  "texte": ""
+ },
+ {
+  "debut": "Mais Google ne donne ni",
+  "scene": "calendrier",
+  "texte": "Pas de date"
+ },
+ {
+  "debut": "Et il faut que l'écran",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "Un chatbot grognon tient dans",
+  "scene": "reseau",
+  "texte": "USTM-1"
+ },
+ {
+  "debut": "USTM-1 ne pèse que 155",
+  "scene": "chiffre",
+  "texte": "155 472"
+ },
+ {
+  "debut": "Il tourne sur une Casio",
+  "scene": "puce",
+  "texte": "1,1 jeton/s"
+ },
+ {
+  "debut": "Korben l'a testé sur ordinateur",
+  "scene": "robot",
+  "texte": "0 bonne réponse"
+ },
+ {
+  "debut": "Sa personnalité est volontairement grincheuse,",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Il n'invente rien, il esquive",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "Sa mémoire tient dans 128",
+  "scene": "calendrier",
+  "texte": "128 jetons"
+ },
+ {
+  "debut": "Inutile pour le bac, mais",
+  "scene": "hausse",
+  "texte": ""
+ },
+ {
+  "debut": "M5Stack transforme l'Arduino UNO Q",
+  "scene": "puce",
+  "texte": "Cardputer"
+ },
+ {
+  "debut": "Le kit s'appelle Cardputer x",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Selon le Journal du Geek,",
+  "scene": "telephone",
+  "texte": "46 touches"
+ },
+ {
+  "debut": "Dedans, une carte Arduino sous",
+  "scene": "code",
+  "texte": "Linux"
+ },
+ {
+  "debut": "Une version sans carte sera",
+  "scene": "rachat",
+  "texte": ""
+ },
+ {
+  "debut": "Les bricoleurs ajoutent des capteurs",
+  "scene": "correctif",
+  "texte": ""
+ },
+ {
+  "debut": "Les précommandes sont prévues au",
+  "scene": "argent",
+  "texte": "Prix inconnu"
+ },
+ {
+  "debut": "WhatsApp ajoute une protection post-quantique",
+  "scene": "bouclier",
+  "texte": "Post-quantique"
+ },
+ {
+  "debut": "Meta l'a annoncé lundi 21",
+  "scene": "calendrier",
+  "texte": "21 décembre"
+ },
+ {
+  "debut": "Elle vise d'abord les conversations",
+  "scene": "telephone",
+  "texte": ""
+ },
+ {
+  "debut": "Pourquoi maintenant ? Des espions",
+  "scene": "fuite",
+  "texte": "Stocker, déchiffrer"
+ },
+ {
+  "debut": "WhatsApp garde son chiffrement actuel",
+  "scene": "verrou",
+  "texte": "Double verrou"
+ },
+ {
+  "debut": "Meta cite deux standards validés",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Selon Clubic, vous n'avez rien",
+  "scene": "calendrier",
+  "texte": "Fin 2027"
+ },
+ {
+  "debut": "Ivanti : les pirates ajoutent",
+  "scene": "attaque",
+  "texte": "Ivanti"
+ },
+ {
+  "debut": "Lundi, Ivanti a suspendu tous",
+  "scene": "interdit",
+  "texte": "Services suspendus"
+ },
+ {
+  "debut": "Microsoft a détaillé la suite,",
+  "scene": "rachat",
+  "texte": ""
+ },
+ {
+  "debut": "Le groupe, baptisé Storm-3429, a",
+  "scene": "verrou",
+  "texte": "Storm-3429"
+ },
+ {
+  "debut": "Conséquence : changer les identifiants",
+  "scene": "faille",
+  "texte": "Porte dérobée"
+ },
+ {
+  "debut": "Les pirates ont aussi fouillé",
+  "scene": "fuite",
+  "texte": ""
+ },
+ {
+  "debut": "Ivanti parle de centaines de",
+  "scene": "chiffre",
+  "texte": "100+"
+ },
+ {
+  "debut": "Selon CyberScoop, l'attaque aurait été",
+  "scene": "robot",
+  "texte": "Artex"
+ },
+ {
+  "debut": "Si vous administrez Microsoft 365",
+  "scene": "correctif",
+  "texte": "7 jours de journaux"
+ },
+ {
+  "debut": "Proxmox : une simple console",
+  "scene": "faille",
+  "texte": "Proxmox"
+ },
+ {
+  "debut": "Proxmox VE est un logiciel",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Le chercheur John Jean, présenté",
+  "scene": "code",
+  "texte": "5 failles"
+ },
+ {
+  "debut": "Un compte qui n'avait que",
+  "scene": "alerte",
+  "texte": "Accès root"
+ },
+ {
+  "debut": "L'une des failles est notée",
+  "scene": "chiffre",
+  "texte": "9,9"
+ },
+ {
+  "debut": "Les correctifs sont sortis le",
+  "scene": "correctif",
+  "texte": "22 décembre"
+ },
+ {
+  "debut": "Lancez la mise à jour",
+  "scene": "verrou",
+  "texte": ""
+ },
+ {
+  "debut": "Si vous êtes encore en",
+  "scene": "calendrier",
+  "texte": "Proxmox 9"
+ },
+ {
+  "debut": "En attendant, réservez le droit",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "L'État français alerte sur les",
+  "scene": "monde",
+  "texte": "C4"
+ },
+ {
+  "debut": "L'ANSSI, la DGSI, la DGSE,",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Ils pointent des outils d'attaque",
+  "scene": "robot",
+  "texte": "Agents offensifs"
+ },
+ {
+  "debut": "Ces outils abaissent le niveau",
+  "scene": "hausse",
+  "texte": "Quelques heures"
+ },
+ {
+  "debut": "Exemple cité : une faille",
+  "scene": "attaque",
+  "texte": "13 h 30"
+ },
+ {
+  "debut": "La première recommandation surprend :",
+  "scene": "interdit",
+  "texte": "Couper internet"
+ },
+ {
+  "debut": "Les autres : réduire ce",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Pour vous : mettez à",
+  "scene": "correctif",
+  "texte": "Mettez à jour"
+ },
+ {
+  "debut": "Google retire un billet qui",
+  "scene": "reseau",
+  "texte": "Google"
+ },
+ {
+  "debut": "Un billet du 15 décembre,",
+  "scene": "hausse",
+  "texte": "Moins de clics"
+ },
+ {
+  "debut": "Il ajoutait que si les",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "Google l'a retiré, en disant",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Press Gazette rapporte que Google",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "Phonandroid rappelle que la position",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "Son patron, Sundar Pichai, rejette",
+  "scene": "alerte",
+  "texte": "Google Zéro"
+ },
+ {
+  "debut": "Plus de 14 000 projets",
+  "scene": "interdit",
+  "texte": "NO CLAUDE"
+ },
+ {
+  "debut": "La licence « MIT +",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Frandroid compte 14 364 dépôts",
+  "scene": "chiffre",
+  "texte": "14 364"
+ },
+ {
+  "debut": "Le déclencheur : l'annonce d'Anthropic",
+  "scene": "lancement",
+  "texte": "18 décembre"
+ },
+ {
+  "debut": "Claude Opus 5.6 est sorti",
+  "scene": "calendrier",
+  "texte": "21 décembre"
+ },
+ {
+  "debut": "Les auteurs de la licence",
+  "scene": "rachat",
+  "texte": ""
+ },
+ {
+  "debut": "Une telle exclusion sort le",
+  "scene": "code",
+  "texte": "Plus open source"
+ },
+ {
+  "debut": "Précision d'honnêteté : l'assistant qui",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "NVIDIA veut ses propres modèles",
+  "scene": "rachat",
+  "texte": "NVIDIA + Mistral"
+ },
+ {
+  "debut": "Dans le podcast No Priors,",
+  "scene": "reseau",
+  "texte": "IA sur mesure"
+ },
+ {
+  "debut": "Exemples cités : Ford, Walmart",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "NVIDIA fournirait un modèle de",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "Premiers résultats : Mistral 5",
+  "scene": "lancement",
+  "texte": "Mistral 5"
+ },
+ {
+  "debut": "Nano, avec 95 milliards de",
+  "scene": "puce",
+  "texte": "95 Md"
+ },
+ {
+  "debut": "Attention au mot « ouvert",
+  "scene": "justice",
+  "texte": "1 Md $"
+ },
+ {
+  "debut": "NVIDIA, de son côté, annonce",
+  "scene": "calendrier",
+  "texte": "Début 2027"
+ },
+ {
+  "debut": "C'est tout pour ce jeudi",
+  "scene": "hausse",
+  "texte": ""
+ },
+ {
+  "debut": "Retenez deux réflexes : mettez",
+  "scene": "correctif",
+  "texte": "Mises à jour"
+ },
+ {
+  "debut": "Joyeux réveillon de Noël, et",
+  "scene": "lancement",
+  "texte": ""
+ }
+]
