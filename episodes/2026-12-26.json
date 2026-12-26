@@ -1,0 +1,377 @@
+[
+ {
+  "debut": "La station spatiale tourne sur",
+  "scene": "alerte",
+  "texte": "ISS"
+ },
+ {
+  "debut": "Depuis lundi 21 décembre, l'un",
+  "scene": "calendrier",
+  "texte": "21 décembre"
+ },
+ {
+  "debut": "Jeudi, deux astronautes, Anil Menon",
+  "scene": "puce",
+  "texte": "Pompe de 350 kg"
+ },
+ {
+  "debut": "Une des quatre conduites d'ammoniac",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "L'équipage est en sécurité, assure",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Toujours selon Les Numériques, la",
+  "scene": "calendrier",
+  "texte": "27 décembre"
+ },
+ {
+  "debut": "La série Harry Potter de",
+  "scene": "lancement",
+  "texte": "Harry Potter"
+ },
+ {
+  "debut": "Selon Numerama, les deux premiers",
+  "scene": "calendrier",
+  "texte": "25 décembre"
+ },
+ {
+  "debut": "Un bon prétexte pour un",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Une nouvelle manette DualSense est",
+  "scene": "puce",
+  "texte": "DualSense"
+ },
+ {
+  "debut": "Clubic a repéré la référence",
+  "scene": "lancement",
+  "texte": "CFI-ZCT3"
+ },
+ {
+  "debut": "Ce serait une troisième version,",
+  "scene": "chiffre",
+  "texte": "3"
+ },
+ {
+  "debut": "L'espoir des joueurs : une",
+  "scene": "faille",
+  "texte": "stick drift"
+ },
+ {
+  "debut": "Mais les documents ne disent",
+  "scene": "alerte",
+  "texte": "Rumeur"
+ },
+ {
+  "debut": "Un appareil neuf pour un",
+  "scene": "verrou",
+  "texte": "Compte enfant"
+ },
+ {
+  "debut": "C'est la règle d'or de",
+  "scene": "telephone",
+  "texte": ""
+ },
+ {
+  "debut": "Chez Apple, le Partage familial",
+  "scene": "chiffre",
+  "texte": "6"
+ },
+ {
+  "debut": "Avec iOS 27, chaque nouveau",
+  "scene": "bouclier",
+  "texte": "Sites validés"
+ },
+ {
+  "debut": "Côté Android, Google Family Link",
+  "scene": "telephone",
+  "texte": "Family Link"
+ },
+ {
+  "debut": "Et si l'appareil est un",
+  "scene": "verrou",
+  "texte": "Réinitialiser"
+ },
+ {
+  "debut": "Un smartphone neuf sous le",
+  "scene": "telephone",
+  "texte": "Réglages"
+ },
+ {
+  "debut": "Numerama liste la localisation, l'antivol,",
+  "scene": "bouclier",
+  "texte": "Antivol"
+ },
+ {
+  "debut": "Quelques minutes de réglages maintenant,",
+  "scene": "correctif",
+  "texte": ""
+ },
+ {
+  "debut": "Une porte dérobée est restée",
+  "scene": "faille",
+  "texte": "Anacron"
+ },
+ {
+  "debut": "Des chercheurs de Google l'ont",
+  "scene": "calendrier",
+  "texte": "24 décembre"
+ },
+ {
+  "debut": "Anacron est l'utilitaire qui lance",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "La porte dérobée permet à",
+  "scene": "verrou",
+  "texte": "Accès root"
+ },
+ {
+  "debut": "Elle touche les versions 2.3-46",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Debian a corrigé avec la",
+  "scene": "correctif",
+  "texte": "2.3-53.1"
+ },
+ {
+  "debut": "On ignore pour l'instant si",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Une faille iPhone permettait de",
+  "scene": "faille",
+  "texte": "AirDrop"
+ },
+ {
+  "debut": "La société Calif, qui l'a",
+  "scene": "attaque",
+  "texte": ""
+ },
+ {
+  "debut": "Apple a corrigé le défaut",
+  "scene": "correctif",
+  "texte": "iOS 27.3.1"
+ },
+ {
+  "debut": "Calif affirme aussi avoir enchaîné",
+  "scene": "alerte",
+  "texte": "Non vérifié"
+ },
+ {
+  "debut": "Aucune attaque réelle n'a été",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Le conseil : mettez à",
+  "scene": "correctif",
+  "texte": "Mise à jour"
+ },
+ {
+  "debut": "Le ministère de l'Intérieur suspend",
+  "scene": "attaque",
+  "texte": "Hesperis"
+ },
+ {
+  "debut": "Le système s'appelle Hesperis, et",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Selon Clubic, moins d'une vingtaine",
+  "scene": "chiffre",
+  "texte": "< 20"
+ },
+ {
+  "debut": "Le parquet de Paris a",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "C'est la qualification de l'enquête,",
+  "scene": "monde",
+  "texte": "Aucun pays cité"
+ },
+ {
+  "debut": "En attendant, les agents sont",
+  "scene": "telephone",
+  "texte": ""
+ },
+ {
+  "debut": "Le site de paiement des",
+  "scene": "fuite",
+  "texte": "2,7 M d'amendes"
+ },
+ {
+  "debut": "Un pirate a revendiqué jeudi,",
+  "scene": "attaque",
+  "texte": ""
+ },
+ {
+  "debut": "D'après le ministère de l'Intérieur,",
+  "scene": "fuite",
+  "texte": "Prestataire"
+ },
+ {
+  "debut": "Seraient concernés des références d'amende,",
+  "scene": "argent",
+  "texte": ""
+ },
+ {
+  "debut": "Ces informations incomplètes ne permettraient",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "L'accès aux services de télépaiement",
+  "scene": "interdit",
+  "texte": ""
+ },
+ {
+  "debut": "ZeroTier a été piraté, et",
+  "scene": "attaque",
+  "texte": "ZeroTier"
+ },
+ {
+  "debut": "ZeroTier est un service qui",
+  "scene": "tunnel",
+  "texte": ""
+ },
+ {
+  "debut": "Une intrusion a eu lieu",
+  "scene": "calendrier",
+  "texte": "18-22 décembre"
+ },
+ {
+  "debut": "L'entreprise ne peut pas confirmer",
+  "scene": "verrou",
+  "texte": "Clés"
+ },
+ {
+  "debut": "Elle recommande de créer de",
+  "scene": "correctif",
+  "texte": "Recréer les réseaux"
+ },
+ {
+  "debut": "Les contrôleurs que vous hébergez",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Le principal portail de services",
+  "scene": "monde",
+  "texte": "Japon"
+ },
+ {
+  "debut": "Environ 300 000 personnes pourraient",
+  "scene": "chiffre",
+  "texte": "300 000"
+ },
+ {
+  "debut": "On n'en sait pas plus",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Même les meilleurs agents IA",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "C'est ce que montre MultiVerse,",
+  "scene": "reseau",
+  "texte": "MultiVerse"
+ },
+ {
+  "debut": "Douze modèles y sont testés",
+  "scene": "chiffre",
+  "texte": "12"
+ },
+ {
+  "debut": "Le meilleur, GPT-6 Astra, réussit",
+  "scene": "hausse",
+  "texte": "70 %"
+ },
+ {
+  "debut": "Et près de 30 %",
+  "scene": "chiffre",
+  "texte": "30 %"
+ },
+ {
+  "debut": "Exemple : reprogrammer un dîner",
+  "scene": "robot",
+  "texte": ""
+ },
+ {
+  "debut": "Une banque espagnole interdit de",
+  "scene": "interdit",
+  "texte": "BBVA"
+ },
+ {
+  "debut": "Selon des médias spécialisés, BBVA",
+  "scene": "justice",
+  "texte": ""
+ },
+ {
+  "debut": "Le réflexe à garder :",
+  "scene": "verrou",
+  "texte": ""
+ },
+ {
+  "debut": "Le JDK Temurin 17 est",
+  "scene": "faille",
+  "texte": "Temurin 17"
+ },
+ {
+  "debut": "Adoptium est le projet derrière",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "Selon The Hacker News, des",
+  "scene": "attaque",
+  "texte": "4 minutes"
+ },
+ {
+  "debut": "L'empreinte de contrôle de l'archive",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Adoptium a confirmé l'incident, fait",
+  "scene": "interdit",
+  "texte": "API hors ligne"
+ },
+ {
+  "debut": "Un message de commit évoquait",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Conséquence pratique : des builds",
+  "scene": "code",
+  "texte": "setup-java"
+ },
+ {
+  "debut": "Si vous avez téléchargé Temurin",
+  "scene": "correctif",
+  "texte": "Vérifier"
+ },
+ {
+  "debut": "C'est tout pour ce samedi",
+  "scene": "calendrier",
+  "texte": ""
+ }
+]
