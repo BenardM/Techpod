@@ -1,0 +1,482 @@
+[
+ {
+  "debut": "Alpine demande à ses propriétaires",
+  "scene": "alerte",
+  "texte": "Alpine"
+ },
+ {
+  "debut": "La marque a lancé un",
+  "scene": "chiffre",
+  "texte": "1 783"
+ },
+ {
+  "debut": "En cause, l'onduleur arrière, le",
+  "scene": "puce",
+  "texte": "onduleur arrière"
+ },
+ {
+  "debut": "Alpine ne peut pas exclure",
+  "scene": "faille",
+  "texte": "incendie"
+ },
+ {
+  "debut": "Les signes à connaître :",
+  "scene": "alerte",
+  "texte": "voyant rouge STOP"
+ },
+ {
+  "debut": "La vérification est gratuite, et",
+  "scene": "correctif",
+  "texte": "gratuite"
+ },
+ {
+  "debut": "Le constructeur assure que personne",
+  "scene": "bouclier",
+  "texte": "personne n'a été blessé"
+ },
+ {
+  "debut": "Le Microverdi veut offrir un",
+  "scene": "lancement",
+  "texte": "Microverdi"
+ },
+ {
+  "debut": "C'est l'idée des créateurs de",
+  "scene": "puce",
+  "texte": "Microlino"
+ },
+ {
+  "debut": "Dans sa version deux places,",
+  "scene": "chiffre",
+  "texte": "2,93"
+ },
+ {
+  "debut": "La plus grosse batterie vise",
+  "scene": "hausse",
+  "texte": "200 kilomètres"
+ },
+ {
+  "debut": "Une version bridée à 45",
+  "scene": "chiffre",
+  "texte": "45"
+ },
+ {
+  "debut": "Le prix est lui aussi",
+  "scene": "argent",
+  "texte": ""
+ },
+ {
+  "debut": "La production est annoncée fin",
+  "scene": "calendrier",
+  "texte": "fin 2027"
+ },
+ {
+  "debut": "La France étend son réseau",
+  "scene": "lancement",
+  "texte": "réseau mobile sécurisé"
+ },
+ {
+  "debut": "Il s'appelle Réseau Radio du",
+  "scene": "telephone",
+  "texte": "4G et 5G"
+ },
+ {
+  "debut": "Il devrait compter près de",
+  "scene": "chiffre",
+  "texte": "85 000"
+ },
+ {
+  "debut": "Une application nommée Syrius permet",
+  "scene": "telephone",
+  "texte": "Syrius"
+ },
+ {
+  "debut": "En cas de danger, un",
+  "scene": "alerte",
+  "texte": "appel de détresse"
+ },
+ {
+  "debut": "L'objectif de 300 000 utilisateurs",
+  "scene": "calendrier",
+  "texte": "2028"
+ },
+ {
+  "debut": "Netflix lâchera la saison 5",
+  "scene": "lancement",
+  "texte": "Bridgerton"
+ },
+ {
+  "debut": "Les huit épisodes arriveront d'un",
+  "scene": "calendrier",
+  "texte": "13 mai 2027"
+ },
+ {
+  "debut": "Les deux saisons précédentes avaient",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Cette saison suivra Francesca et",
+  "scene": "monde",
+  "texte": ""
+ },
+ {
+  "debut": "Netflix a publié un premier",
+  "scene": "lancement",
+  "texte": "teaser"
+ },
+ {
+  "debut": "WinRust remplace l'interface de Windows",
+  "scene": "code",
+  "texte": "WinRust"
+ },
+ {
+  "debut": "C'est un projet libre et",
+  "scene": "lancement",
+  "texte": "libre et gratuit"
+ },
+ {
+  "debut": "Il remplace la barre des",
+  "scene": "code",
+  "texte": "barre des tâches"
+ },
+ {
+  "debut": "Selon les tests de son",
+  "scene": "chiffre",
+  "texte": "87 %"
+ },
+ {
+  "debut": "Un dossier s'ouvre en 60",
+  "scene": "hausse",
+  "texte": "60 millisecondes"
+ },
+ {
+  "debut": "Mais la recherche de fichiers,",
+  "scene": "chiffre",
+  "texte": "185 fois"
+ },
+ {
+  "debut": "Un mode d'essai de 15",
+  "scene": "calendrier",
+  "texte": "15 minutes"
+ },
+ {
+  "debut": "L'installateur n'est pas signé :",
+  "scene": "verrou",
+  "texte": "pas signé"
+ },
+ {
+  "debut": "Slax, la distribution Linux qui",
+  "scene": "robot",
+  "texte": "Slax"
+ },
+ {
+  "debut": "Son développeur, Tomas Matejicek, l'explique",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "Le projet dormait depuis des",
+  "scene": "calendrier",
+  "texte": "novembre"
+ },
+ {
+  "debut": "Selon lui, l'IA fait la",
+  "scene": "robot",
+  "texte": "Codex"
+ },
+ {
+  "debut": "Un assistant IA optionnel est",
+  "scene": "reseau",
+  "texte": "assistant IA"
+ },
+ {
+  "debut": "La clé peut être chiffrée,",
+  "scene": "verrou",
+  "texte": "chiffrée"
+ },
+ {
+  "debut": "Et le 32 bits est",
+  "scene": "interdit",
+  "texte": "32 bits"
+ },
+ {
+  "debut": "Distrobox passe en version 2.0",
+  "scene": "lancement",
+  "texte": "Distrobox"
+ },
+ {
+  "debut": "Cet outil permet de lancer",
+  "scene": "code",
+  "texte": "conteneur"
+ },
+ {
+  "debut": "Selon Phoronix, la version 1",
+  "scene": "correctif",
+  "texte": "scripts shell"
+ },
+ {
+  "debut": "La plupart des commandes restent",
+  "scene": "puce",
+  "texte": "NVIDIA"
+ },
+ {
+  "debut": "Pour un développeur, c'est une",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "Le site des amendes reste",
+  "scene": "interdit",
+  "texte": "reste fermé"
+ },
+ {
+  "debut": "Le paiement en ligne est",
+  "scene": "fuite",
+  "texte": "2,7 millions"
+ },
+ {
+  "debut": "Le ministère de l'Intérieur affirme",
+  "scene": "justice",
+  "texte": "enquête"
+ },
+ {
+  "debut": "Mais le site FrenchBreaches, cité",
+  "scene": "fuite",
+  "texte": "numéros de carte incomplets"
+ },
+ {
+  "debut": "De quoi rendre crédibles de",
+  "scene": "alerte",
+  "texte": "faux SMS"
+ },
+ {
+  "debut": "Pour payer, appelez le serveur",
+  "scene": "telephone",
+  "texte": "0806 20 30 40"
+ },
+ {
+  "debut": "Le chèque reste possible, mais",
+  "scene": "calendrier",
+  "texte": "45 jours"
+ },
+ {
+  "debut": "Des serveurs d'impression PaperCut sont",
+  "scene": "faille",
+  "texte": "PaperCut"
+ },
+ {
+  "debut": "L'éditeur a prévenu le 24",
+  "scene": "attaque",
+  "texte": "ciblés"
+ },
+ {
+  "debut": "Les failles n'ont pas encore",
+  "scene": "alerte",
+  "texte": "numéro officiel"
+ },
+ {
+  "debut": "Les versions corrigées, 26.0.8 et",
+  "scene": "correctif",
+  "texte": "28 décembre"
+ },
+ {
+  "debut": "Il n'y a pas de",
+  "scene": "interdit",
+  "texte": "version 24"
+ },
+ {
+  "debut": "D'ici là, bloquez au pare-feu",
+  "scene": "bouclier",
+  "texte": "pare-feu"
+ },
+ {
+  "debut": "Un skimmer caché dans les",
+  "scene": "attaque",
+  "texte": "skimmer"
+ },
+ {
+  "debut": "Le skimmer est un code",
+  "scene": "faille",
+  "texte": "code espion"
+ },
+ {
+  "debut": "D'après The Hacker News, la",
+  "scene": "chiffre",
+  "texte": "32 000"
+ },
+ {
+  "debut": "Le code est resté sur",
+  "scene": "calendrier",
+  "texte": "10 novembre"
+ },
+ {
+  "debut": "Il utilisait WebRTC, la technologie",
+  "scene": "tunnel",
+  "texte": "WebRTC"
+ },
+ {
+  "debut": "Les chercheurs de Sansec et",
+  "scene": "attaque",
+  "texte": "KghRtc"
+ },
+ {
+  "debut": "Ils parlent d'une vague d'attaques",
+  "scene": "faille",
+  "texte": "scripts tiers"
+ },
+ {
+  "debut": "Si vous avez acheté sur",
+  "scene": "alerte",
+  "texte": "relevés"
+ },
+ {
+  "debut": "Un lecteur de carte piégé",
+  "scene": "fuite",
+  "texte": "lecteur de carte piégé"
+ },
+ {
+  "debut": "Clubic raconte que des clients",
+  "scene": "attaque",
+  "texte": "Duttlenheim"
+ },
+ {
+  "debut": "En novembre, d'autres automobilistes alsaciens",
+  "scene": "argent",
+  "texte": "1 000 euros"
+ },
+ {
+  "debut": "La technique s'appelle le shimming",
+  "scene": "faille",
+  "texte": "shimming"
+ },
+ {
+  "debut": "Le signal d'alerte, d'après la",
+  "scene": "alerte",
+  "texte": "deux fois"
+ },
+ {
+  "debut": "Mieux vaut payer sans contact",
+  "scene": "verrou",
+  "texte": "sans contact"
+ },
+ {
+  "debut": "Si l'argent est parti, vous",
+  "scene": "calendrier",
+  "texte": "treize mois"
+ },
+ {
+  "debut": "Cinq minutes avec une IA",
+  "scene": "reseau",
+  "texte": "changer d'avis"
+ },
+ {
+  "debut": "Korben détaille une étude publiée",
+  "scene": "monde",
+  "texte": "PNAS Nexus"
+ },
+ {
+  "debut": "Environ 29 % ont ensuite",
+  "scene": "chiffre",
+  "texte": "29 %"
+ },
+ {
+  "debut": "Le résultat varie selon la",
+  "scene": "hausse",
+  "texte": "33 %"
+ },
+ {
+  "debut": "Une autre étude, citée par",
+  "scene": "alerte",
+  "texte": "effet inverse"
+ },
+ {
+  "debut": "L'auteur reste prudent, car il",
+  "scene": "bouclier",
+  "texte": "prudent"
+ },
+ {
+  "debut": "Des agents IA ont tenté",
+  "scene": "robot",
+  "texte": "agents IA"
+ },
+ {
+  "debut": "Le test s'appelle ProgramBench Pro,",
+  "scene": "code",
+  "texte": "ProgramBench Pro"
+ },
+ {
+  "debut": "Onze modèles avaient huit heures",
+  "scene": "chiffre",
+  "texte": "37"
+ },
+ {
+  "debut": "Ils pouvaient utiliser le logiciel",
+  "scene": "interdit",
+  "texte": "code"
+ },
+ {
+  "debut": "Claude Sonnet 5.5 arrive en",
+  "scene": "hausse",
+  "texte": "69 %"
+ },
+ {
+  "debut": "Un autre modèle, GPT-6.1 Sol,",
+  "scene": "argent",
+  "texte": "38 dollars"
+ },
+ {
+  "debut": "Tous les autres restent sous",
+  "scene": "chiffre",
+  "texte": "35 %"
+ },
+ {
+  "debut": "Les clones achoppent encore sur",
+  "scene": "reseau",
+  "texte": ""
+ },
+ {
+  "debut": "Le créateur de Claude Code",
+  "scene": "robot",
+  "texte": "Claude Code"
+ },
+ {
+  "debut": "Boris Cherny les a publiés",
+  "scene": "calendrier",
+  "texte": "23 décembre"
+ },
+ {
+  "debut": "Il fait désormais 95 %",
+  "scene": "chiffre",
+  "texte": "95 %"
+ },
+ {
+  "debut": "Il a aussi basculé dans",
+  "scene": "reseau",
+  "texte": "cloud"
+ },
+ {
+  "debut": "Il active le mode auto,",
+  "scene": "robot",
+  "texte": "mode auto"
+ },
+ {
+  "debut": "Son conseil clé : donner",
+  "scene": "bouclier",
+  "texte": "tester son propre travail"
+ },
+ {
+  "debut": "C'est tout pour ce dimanche.",
+  "scene": "lancement",
+  "texte": ""
+ },
+ {
+  "debut": "Retenez surtout deux réflexes :",
+  "scene": "bouclier",
+  "texte": "deux réflexes"
+ },
+ {
+  "debut": "À demain.",
+  "scene": "calendrier",
+  "texte": ""
+ }
+]
