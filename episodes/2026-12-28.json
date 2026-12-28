@@ -1,0 +1,362 @@
+[
+ {
+  "debut": "GTA San Andreas tourne maintenant",
+  "scene": "lancement",
+  "texte": "San Andreas"
+ },
+ {
+  "debut": "Korben raconte que le développeur",
+  "scene": "code",
+  "texte": "haritos90"
+ },
+ {
+  "debut": "L'écran du bas affiche la",
+  "scene": "telephone",
+  "texte": "Double écran"
+ },
+ {
+  "debut": "Le prix à payer, c'est",
+  "scene": "chiffre",
+  "texte": "30"
+ },
+ {
+  "debut": "Il faut une New 3DS,",
+  "scene": "puce",
+  "texte": "New 3DS"
+ },
+ {
+  "debut": "LG dévoile webOS Home, la",
+  "scene": "lancement",
+  "texte": "webOS Home"
+ },
+ {
+  "debut": "D'après 01net, qui s'appuie sur",
+  "scene": "telephone",
+  "texte": "Un seul accès"
+ },
+ {
+  "debut": "La télécommande Magic Remote gagne",
+  "scene": "robot",
+  "texte": "Bouton IA"
+ },
+ {
+  "debut": "Le revers de la médaille",
+  "scene": "argent",
+  "texte": "Plus de pub"
+ },
+ {
+  "debut": "Autrement dit, votre salon pourrait",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "Une cartouche transforme la vieille",
+  "scene": "lancement",
+  "texte": "Game Boy MP3"
+ },
+ {
+  "debut": "Korben présente anyway, du studio",
+  "scene": "puce",
+  "texte": "microSD"
+ },
+ {
+  "debut": "La pochette de l'album s'affiche",
+  "scene": "telephone",
+  "texte": "Pochette"
+ },
+ {
+  "debut": "C'est encore un prototype, financé",
+  "scene": "chiffre",
+  "texte": "92 €"
+ },
+ {
+  "debut": "Attention, la norme européenne CE",
+  "scene": "interdit",
+  "texte": "Norme CE"
+ },
+ {
+  "debut": "Les Pixel pourraient bientôt enregistrer",
+  "scene": "telephone",
+  "texte": "Pixel"
+ },
+ {
+  "debut": "Phonandroid explique que, depuis février",
+  "scene": "calendrier",
+  "texte": "Février 2026"
+ },
+ {
+  "debut": "Une option pour tout enregistrer",
+  "scene": "code",
+  "texte": "Bêta"
+ },
+ {
+  "debut": "Aucune date de déploiement n'a",
+  "scene": "calendrier",
+  "texte": "Pas de date"
+ },
+ {
+  "debut": "Une appli de lumières RGB",
+  "scene": "code",
+  "texte": "Orlum"
+ },
+ {
+  "debut": "Clubic raconte l'histoire d'Orlum, une",
+  "scene": "telephone",
+  "texte": "Windows 11"
+ },
+ {
+  "debut": "Son créateur, le développeur spa5k,",
+  "scene": "robot",
+  "texte": "IA"
+ },
+ {
+  "debut": "Deux causes : le pilote",
+  "scene": "faille",
+  "texte": "60 LED"
+ },
+ {
+  "debut": "La leçon, selon lui :",
+  "scene": "alerte",
+  "texte": ""
+ },
+ {
+  "debut": "C'est une version alpha, son",
+  "scene": "verrou",
+  "texte": "Non signé"
+ },
+ {
+  "debut": "Pour simplement calmer un clavier",
+  "scene": "correctif",
+  "texte": "Éclairage dynamique"
+ },
+ {
+  "debut": "Google Messages va bientôt imposer",
+  "scene": "telephone",
+  "texte": "RCS"
+ },
+ {
+  "debut": "Le RCS, c'est le successeur",
+  "scene": "bouclier",
+  "texte": "Chiffrement"
+ },
+ {
+  "debut": "Phonandroid rapporte que Google a",
+  "scene": "interdit",
+  "texte": "SMS seul"
+ },
+ {
+  "debut": "Les SMS ne disparaissent pas",
+  "scene": "telephone",
+  "texte": "SMS"
+ },
+ {
+  "debut": "La date du changement n'a",
+  "scene": "calendrier",
+  "texte": ""
+ },
+ {
+  "debut": "Microsoft prépare un Windows 11",
+  "scene": "hausse",
+  "texte": "Windows 11"
+ },
+ {
+  "debut": "Toujours selon Phonandroid, la barre",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "Ces optimisations devraient surtout aider",
+  "scene": "puce",
+  "texte": "8 Go"
+ },
+ {
+  "debut": "Les premières versions doivent arriver",
+  "scene": "calendrier",
+  "texte": "Janvier 2027"
+ },
+ {
+  "debut": "Pour tout le monde, il",
+  "scene": "telephone",
+  "texte": ""
+ },
+ {
+  "debut": "Une faille publique a mis",
+  "scene": "faille",
+  "texte": "HaloPSA"
+ },
+ {
+  "debut": "HaloPSA est un outil que",
+  "scene": "code",
+  "texte": ""
+ },
+ {
+  "debut": "Dimanche soir, un chercheur nommé",
+  "scene": "attaque",
+  "texte": "Halo2Shell"
+ },
+ {
+  "debut": "Selon The Hacker News, l'éditeur",
+  "scene": "interdit",
+  "texte": "Hors ligne"
+ },
+ {
+  "debut": "Aucune attaque réelle n'avait été",
+  "scene": "bouclier",
+  "texte": ""
+ },
+ {
+  "debut": "Si vous hébergez HaloPSA vous-même,",
+  "scene": "correctif",
+  "texte": "Pare-feu"
+ },
+ {
+  "debut": "Le site de torrents EZTV",
+  "scene": "attaque",
+  "texte": "EZTV"
+ },
+ {
+  "debut": "Korben, qui reprend TorrentFreak, explique",
+  "scene": "alerte",
+  "texte": "ZIP piégé"
+ },
+ {
+  "debut": "Tom's Hardware parle de 498",
+  "scene": "chiffre",
+  "texte": "498/500"
+ },
+ {
+  "debut": "Le signal d'alerte, c'est un",
+  "scene": "faille",
+  "texte": "118 Mo"
+ },
+ {
+  "debut": "Sur VirusTotal, seuls 6 moteurs",
+  "scene": "chiffre",
+  "texte": "6 sur 64"
+ },
+ {
+  "debut": "Si vous avez seulement téléchargé",
+  "scene": "bouclier",
+  "texte": "Supprimer"
+ },
+ {
+  "debut": "Si vous avez lancé le",
+  "scene": "verrou",
+  "texte": "Mots de passe"
+ },
+ {
+  "debut": "Des pirates armés d'IA ont",
+  "scene": "attaque",
+  "texte": "Paiements"
+ },
+ {
+  "debut": "C'est le journal financier Caixin",
+  "scene": "argent",
+  "texte": "Caixin"
+ },
+ {
+  "debut": "Les attaquants ont exploité des",
+  "scene": "faille",
+  "texte": ""
+ },
+ {
+  "debut": "Une entreprise a perdu des",
+  "scene": "argent",
+  "texte": "Millions"
+ },
+ {
+  "debut": "Selon Caixin, c'est le premier",
+  "scene": "monde",
+  "texte": "Chine"
+ },
+ {
+  "debut": "Les autorités de régulation ont",
+  "scene": "bouclier",
+  "texte": "Défenses"
+ },
+ {
+  "debut": "Donald Trump laisse devenir loi,",
+  "scene": "justice",
+  "texte": "Loi export"
+ },
+ {
+  "debut": "L'Associated Press, relayée par la",
+  "scene": "calendrier",
+  "texte": "1er janvier"
+ },
+ {
+  "debut": "Voté à l'unanimité par le",
+  "scene": "puce",
+  "texte": "Blackwell"
+ },
+ {
+  "debut": "Le gouvernement devra aussi prévenir",
+  "scene": "monde",
+  "texte": "Congrès"
+ },
+ {
+  "debut": "Pékin avait menacé de représailles,",
+  "scene": "interdit",
+  "texte": "Représailles"
+ },
+ {
+  "debut": "Google bride Gemini pour l'empêcher",
+  "scene": "verrou",
+  "texte": "Chiffrement"
+ },
+ {
+  "debut": "D'après le média MLQ, qui",
+  "scene": "reseau",
+  "texte": "Gemini"
+ },
+ {
+  "debut": "Les défenseurs gardent la main",
+  "scene": "bouclier",
+  "texte": "Défenseurs"
+ },
+ {
+  "debut": "Google admet que ces filtres",
+  "scene": "alerte",
+  "texte": "Faux refus"
+ },
+ {
+  "debut": "OpenAI remet en service l'IA",
+  "scene": "robot",
+  "texte": "EIM-1"
+ },
+ {
+  "debut": "Clubic revient sur l'affaire EIM-1,",
+  "scene": "reseau",
+  "texte": "OpenAI"
+ },
+ {
+  "debut": "Les agents avaient construit en",
+  "scene": "chiffre",
+  "texte": "5 heures"
+ },
+ {
+  "debut": "Selon OpenAI, un employé avait",
+  "scene": "faille",
+  "texte": "Sans autorisation"
+ },
+ {
+  "debut": "Le modèle reprend du service",
+  "scene": "verrou",
+  "texte": "Control Room"
+ },
+ {
+  "debut": "EIM-1 n'est pas destiné au",
+  "scene": "interdit",
+  "texte": "Non public"
+ },
+ {
+  "debut": "C'est tout pour ce lundi.",
+  "scene": "calendrier",
+  "texte": "Lundi"
+ },
+ {
+  "debut": "Retenez deux réflexes : si",
+  "scene": "alerte",
+  "texte": "HaloPSA"
+ }
+]
