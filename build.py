@@ -237,6 +237,29 @@ def gemini(text: str, voice: str, out: Path) -> bool:
 VOIX_DIR = Path("voix")  # voix pré-générées sur le Mac (tools/voix_mac.py), un dossier par jour
 
 
+def topics(markdown: str) -> list[dict]:
+    body = re.split(r"(?im)^\W*liens\W*$", markdown)[0]
+    section, found = None, []
+    for block in re.split(r"\n\s*\n", body):
+        block = block.strip()
+        if block.startswith("##"):
+            name = block.lstrip("# ").strip()
+            section = None if "sommaire" in name.lower() else name
+            continue
+        text = spoken_text(block)
+        # Ignore le sommaire, la conclusion et les paragraphes « rien à signaler ».
+        if not section or block.startswith(("-", "#")) or text.startswith("C'est tout") or len(text.split()) < 40:
+            continue
+        sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«])", text)
+        found.append({"section": section, "title": sentences[0], "sentences": sentences[1:]})
+    return found
+
+
+def video_voice(day: str, text: str) -> Path:
+    """Fichier de voix (généré sur le Mac) pour une phrase d'une vidéo."""
+    return VOIX_DIR / day / "v" / (hashlib.sha1(text.encode()).hexdigest()[:12] + ".ogg")
+
+
 def segments_hash(segments: list[tuple[str, str]]) -> str:
     return hashlib.sha256(repr(segments).encode()).hexdigest()[:16]
 

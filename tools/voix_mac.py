@@ -59,6 +59,44 @@ def decouper(texte: str, taille: int = 280) -> list[str]:
     return morceaux
 
 
+def synth(model, ref, voice: str, text: str) -> tuple[np.ndarray, int]:
+    """Une phrase ou un segment : voix clonée (Qwen3) si un échantillon existe, sinon Voxtral."""
+    parts, rate = [], 24000
+    if ref:
+        pause = np.zeros(int(0.12 * rate), dtype=np.float32)
+        for morceau in decouper(text):
+            for result in model.generate(text=morceau, ref_audio=str(ref[0]), ref_text=ref[1], lang_code="french"):
+                parts.append(np.array(result.audio).reshape(-1))
+                rate = getattr(result, "sample_rate", rate)
+            parts.append(pause)
+    else:
+        for result in model.generate(text=text, voice=VOIX[voice]):
+            parts.append(np.array(result.audio).reshape(-1))
+            rate = getattr(result, "sample_rate", rate)
+    return np.concatenate(parts), rate
+
+
+def faire_videos(model, ref, source: Path, day: str) -> None:
+    """Voix des vidéos verticales : titre (présentateur) et phrases (chroniqueur) de chaque sujet."""
+    todo = []
+    for topic in build.topics(source.read_text(encoding="utf-8")):
+        todo.append((build.ANCHOR, topic["title"]))
+        todo += [(build.VOICE, s) for s in topic["sentences"]]
+    manquants = [(v, t) for v, t in todo if not build.video_voice(day, t).exists()]
+    if not manquants:
+        print("Voix des vidéos déjà prêtes.")
+        return
+    if model is None:
+        from mlx_audio.tts.utils import load_model
+        model = load_model(QWEN_MODEL if ref else MODEL)
+    (Path("voix") / day / "v").mkdir(parents=True, exist_ok=True)
+    start = time.time()
+    for n, (voice, text) in enumerate(manquants, 1):
+        audio, rate = synth(model, ref, voice, text)
+        sf.write(build.video_voice(day, text), audio, rate, format="OGG", subtype="VORBIS")
+        print(f"[vidéos {n}/{len(manquants)}] {time.time() - start:.0f} s", flush=True)
+
+
 def git(*args: str) -> None:
     subprocess.run(["git", *args], check=True)
 
@@ -94,22 +132,13 @@ def main() -> None:
         folder.mkdir(parents=True)
         start = time.time()
         for i, (voice, text) in enumerate(segments):
-            parts, rate = [], 24000
-            if ref:
-                pause = np.zeros(int(0.12 * rate), dtype=np.float32)
-                for morceau in decouper(text):
-                    for result in model.generate(text=morceau, ref_audio=str(ref[0]), ref_text=ref[1], lang_code="french"):
-                        parts.append(np.array(result.audio).reshape(-1))
-                        rate = getattr(result, "sample_rate", rate)
-                    parts.append(pause)
-            else:
-                for result in model.generate(text=text, voice=VOIX[voice]):
-                    parts.append(np.array(result.audio).reshape(-1))
-                    rate = getattr(result, "sample_rate", rate)
-            sf.write(folder / f"{i:03}.ogg", np.concatenate(parts), rate, format="OGG", subtype="VORBIS")
+            audio, rate = synth(model, ref, voice, text)
+            sf.write(folder / f"{i:03}.ogg", audio, rate, format="OGG", subtype="VORBIS")
             print(f"[{i + 1}/{len(segments)}] {time.time() - start:.0f} s", flush=True)
     if not deja:
         manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": QWEN_MODEL if ref else MODEL, "voix": voix_utilisees}))
+    if os.environ.get("VOIX_VIDEOS", "1") != "0":
+        faire_videos(model if not deja else None, ref, source, day)
     if not push:
         print("Terminé (sans --push : rien n'est envoyé).")
         return

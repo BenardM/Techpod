@@ -5,27 +5,9 @@ from pathlib import Path
 import cairosvg
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-from build import ANCHOR, MUSIC, MUSIC_VOLUME, SITE, SPEED, VOICE, edge, spoken_text
+from build import ANCHOR, MUSIC, MUSIC_VOLUME, SITE, SPEED, VOICE, edge, spoken_text, topics, video_voice
 
 OUT = SITE / "videos"
-
-
-def topics(markdown: str) -> list[dict]:
-    body = re.split(r"(?im)^\W*liens\W*$", markdown)[0]
-    section, found = None, []
-    for block in re.split(r"\n\s*\n", body):
-        block = block.strip()
-        if block.startswith("##"):
-            name = block.lstrip("# ").strip()
-            section = None if "sommaire" in name.lower() else name
-            continue
-        text = spoken_text(block)
-        # Ignore le sommaire, la conclusion et les paragraphes « rien à signaler ».
-        if not section or block.startswith(("-", "#")) or text.startswith("C'est tout") or len(text.split()) < 40:
-            continue
-        sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«])", text)
-        found.append({"section": section, "title": sentences[0], "sentences": sentences[1:]})
-    return found
 
 
 def wrap(draw, text, font, width):
@@ -249,16 +231,21 @@ def levels(path: Path) -> list[float]:
     return [min(1.0, v / peak * 1.4) for v in values]
 
 
-def render(topic: dict, date: str, target: Path, storyboard: list[dict]) -> bool:
+def render(topic: dict, date: str, target: Path, storyboard: list[dict], day: str = "") -> bool:
     parts = [(ANCHOR, topic["title"], "")] + [(VOICE, s, s) for s in topic["sentences"]]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         timeline, pcm = [], []
         for i, (voice, text, caption) in enumerate(parts):
             raw, wav = tmp / f"{i}.mp3", tmp / f"{i}.wav"
-            if not edge(text, voice, raw):
-                return False
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", "apad=pad_dur=0.15",
+            mac = video_voice(day, text)
+            if mac.exists():  # voix générée sur le Mac
+                raw, af = mac, f"atempo={SPEED},apad=pad_dur=0.15"
+            else:
+                if not edge(text, voice, raw):
+                    return False
+                af = "apad=pad_dur=0.15"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", af,
                             "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)], check=True)
             with wave.open(str(wav)) as w:
                 pcm.append(w.readframes(w.getnframes()))
@@ -305,7 +292,7 @@ def main() -> None:
     except (ValueError, TypeError):
         print("::warning::storyboard illisible, scènes choisies par mots-clés", flush=True)
         storyboard = []
-    digest = hashlib.sha256((markdown + json.dumps(storyboard) + Path(__file__).read_text() + str(SPEED) + "".join(str(p.stat().st_size) for p in sorted(Path("assets").rglob("*")) if p.is_file())).encode()).hexdigest()
+    digest = hashlib.sha256((markdown + json.dumps(storyboard) + Path(__file__).read_text() + str(SPEED) + "".join(str(p.stat().st_size) for p in sorted(Path("assets").rglob("*")) if p.is_file()) + "".join(str(p.stat().st_size) for p in sorted((Path("voix") / source.stem / "v").glob("*.ogg")))).encode()).hexdigest()
     OUT.mkdir(parents=True, exist_ok=True)
     state = OUT / "state.json"
     if state.exists() and json.loads(state.read_text()) == digest:
@@ -315,7 +302,7 @@ def main() -> None:
     cards, complete = [], True
     for n, topic in enumerate(topics(markdown), 1):
         name = f"{source.stem}-{n:02}-{digest[:6]}.mp4"
-        if not render(topic, date, OUT / name, storyboard):
+        if not render(topic, date, OUT / name, storyboard, source.stem):
             print(f"::warning::vidéo {n} non générée (voix indisponible)", flush=True)
             complete = False
             continue
