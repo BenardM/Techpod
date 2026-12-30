@@ -76,7 +76,14 @@ def main() -> None:
     git("add", "-A", "voix")
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
         git("commit", "-q", "-m", f"Voix Voxtral du {day}")
-    git("push", "-q")  # pousse aussi un commit resté local lors d'un essai précédent
+    # pousse aussi un commit resté local ; si GitHub a avancé entre-temps, on se resynchronise et on réessaie
+    for essai in range(4):
+        git("pull", "--rebase", "-q")
+        if subprocess.run(["git", "push", "-q"]).returncode == 0:
+            break
+        time.sleep(5)
+    else:
+        sys.exit("Envoi impossible après 4 essais.")
     print("Voix envoyées à GitHub.")
 
 
