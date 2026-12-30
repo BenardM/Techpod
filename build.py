@@ -9,7 +9,7 @@ VOICE = "fr-FR-VivienneMultilingualNeural"  # voix en ligne de Microsoft Edge (e
 BACKUP_VOICE = "fr_FR-siwis-medium"  # Piper, hors ligne, licence CC BY 4.0
 ANCHOR = "fr-FR-RemyMultilingualNeural"  # titres et relances ; VOICE développe
 KEEP = 14
-SPEED = 1.2  # vitesse de lecture
+SPEED = 1.0  # vitesse de lecture (1.0 = normale)
 MUSIC = Path("assets/fond.mp3")  # boucle lo-fi originale
 MUSIC_VOLUME = 0.13  # environ 18 dB sous la voix
 MUSIC_DIR = Path("assets/music")  # boucles lo-fi synthétisées (tools/make_music.py)
