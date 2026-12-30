@@ -2,7 +2,7 @@ name: Podcast
 on:
   push:
     branches: [main]
-    paths: ['episodes/**', 'build.py', 'videos.py', 'assets/**', '.github/workflows/podcast.yml']
+    paths: ['episodes/**', 'voix/**', 'build.py', 'videos.py', 'assets/**', '.github/workflows/podcast.yml']
   workflow_dispatch:
 permissions:
   contents: write

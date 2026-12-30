@@ -154,7 +154,7 @@ def main() -> None:
         modern = source.stem >= NEW_MUSIC_FROM
         extra = b""
         if modern:
-            extra = b"".join(p.read_bytes() for p in sorted(SFX_DIR.glob("*.mp3"))) + (b"gemini" if gemini_key() else b"edge") + b"sans-transition"
+            extra = b"".join(p.read_bytes() for p in sorted(SFX_DIR.glob("*.mp3"))) + voice_engine(source.stem, segments).encode() + b"sans-transition"
         digest = hashlib.sha256(repr((segments, SPEED, MUSIC_VOLUME, INTRO)).encode() + b"".join(m.read_bytes() for m in music) + extra).hexdigest()
         # Le nom change avec le texte ou la voix : l'application retélécharge l'épisode.
         mp3 = SITE / f"{source.stem}-{digest[:8]}.mp3"
@@ -234,6 +234,35 @@ def gemini(text: str, voice: str, out: Path) -> bool:
     return False
 
 
+VOIX_DIR = Path("voix")  # voix pré-générées sur le Mac (tools/voix_mac.py), un dossier par jour
+
+
+def segments_hash(segments: list[tuple[str, str]]) -> str:
+    return hashlib.sha256(repr(segments).encode()).hexdigest()[:16]
+
+
+def mac_voices_ready(day: str, segments: list[tuple[str, str]]) -> list[Path] | None:
+    """Fichiers voix du Mac pour ce jour, seulement s'ils correspondent exactement au texte actuel."""
+    folder = VOIX_DIR / day
+    manifest = folder / "manifest.json"
+    if not manifest.exists():
+        return None
+    try:
+        if json.loads(manifest.read_text()).get("hash") != segments_hash(segments):
+            print(f"::warning::voix du Mac pour {day} : texte modifié depuis, ignorées", flush=True)
+            return None
+    except ValueError:
+        return None
+    files = [folder / f"{i:03}.ogg" for i in range(len(segments))]
+    return files if all(f.exists() for f in files) else None
+
+
+def voice_engine(day: str, segments: list[tuple[str, str]]) -> str:
+    if mac_voices_ready(day, segments):
+        return "voxtral"
+    return "gemini" if gemini_key() else "edge"
+
+
 def fduration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                          check=True, capture_output=True, text=True)
@@ -259,6 +288,15 @@ def synthesize_modern(segments: list[tuple[str, str]], mp3: Path, music: list[Pa
         folder = Path(tmp)
         engines = ([("gemini", gemini)] if gemini_key() else []) + [("edge", edge)]
         files: list[Path] = []
+        mac = mac_voices_ready(mp3.stem[:10], segments)
+        if mac:
+            for i, source_file in enumerate(mac):
+                target = folder / f"voxtral-{i:03}.wav"
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(source_file), "-ar", "24000", "-ac", "1",
+                                "-af", f"atempo={SPEED}", str(target)], check=True)
+                files.append(target)
+            print("Voix : voxtral", flush=True)
+            engines = []
         for name, engine in engines:
             files = []
             for i, (voice, text) in enumerate(segments):
@@ -272,7 +310,8 @@ def synthesize_modern(segments: list[tuple[str, str]], mp3: Path, music: list[Pa
                 break
             print(f"::warning::{name} indisponible, essai suivant", flush=True)
         else:
-            return synthesize(segments, mp3, music)
+            if not mac:
+                return synthesize(segments, mp3, music)
         clips = []
         for i, ((voice, text), path) in enumerate(zip(segments, files)):
             following = segments[i + 1][0] if i + 1 < len(segments) else None
