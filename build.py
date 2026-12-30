@@ -259,7 +259,11 @@ def mac_voices_ready(day: str, segments: list[tuple[str, str]]) -> list[Path] | 
 
 def voice_engine(day: str, segments: list[tuple[str, str]]) -> str:
     if mac_voices_ready(day, segments):
-        return "voxtral"
+        try:
+            voix = json.loads((VOIX_DIR / day / "manifest.json").read_text()).get("voix", [])
+        except Exception:
+            voix = []
+        return "voxtral-" + "+".join(sorted(voix))
     return "gemini" if gemini_key() else "edge"
 
 
