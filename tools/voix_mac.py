@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import build  # noqa: E402  (même découpage en segments que le serveur)
 
 MODEL = os.environ.get("VOXTRAL_MODEL", "mlx-community/Voxtral-4B-TTS-2603-mlx-4bit")
-VOIX = {build.ANCHOR: os.environ.get("VOIX_PRESENTATEUR", "fr_male"),
+VOIX = {build.ANCHOR: os.environ.get("VOIX_PRESENTATEUR", "fr_female"),
         build.VOICE: os.environ.get("VOIX_CHRONIQUEUR", "fr_female")}
 GARDER = 3  # jours de voix conservés dans le dépôt
 
@@ -47,7 +47,9 @@ def main() -> None:
     manifest_hash = build.segments_hash(segments)
     folder = Path("voix") / day
     manifest = folder / "manifest.json"
-    deja = manifest.exists() and json.loads(manifest.read_text()).get("hash") == manifest_hash
+    voix_utilisees = sorted(set(VOIX.values()))
+    ancien = json.loads(manifest.read_text()) if manifest.exists() else {}
+    deja = ancien.get("hash") == manifest_hash and ancien.get("voix") == voix_utilisees
     if deja:
         print("Voix déjà générées pour ce texte, on passe à l'envoi.")
     else:
@@ -65,7 +67,7 @@ def main() -> None:
             sf.write(folder / f"{i:03}.ogg", np.concatenate(parts), rate, format="OGG", subtype="VORBIS")
             print(f"[{i + 1}/{len(segments)}] {time.time() - start:.0f} s", flush=True)
     if not deja:
-        manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": MODEL}))
+        manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": MODEL, "voix": voix_utilisees}))
     if not push:
         print("Terminé (sans --push : rien n'est envoyé).")
         return
