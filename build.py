@@ -299,7 +299,7 @@ def synthesize_modern(segments: list[tuple[str, str]], mp3: Path, music: list[Pa
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(source_file), "-ar", "24000", "-ac", "1",
                                 "-af", f"atempo={SPEED}", str(target)], check=True)
                 files.append(target)
-            print("Voix : voxtral", flush=True)
+            print("Voix : Mac (" + voice_engine(mp3.stem[:10], segments) + ")", flush=True)
             engines = []
         for name, engine in engines:
             files = []

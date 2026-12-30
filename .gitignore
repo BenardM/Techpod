@@ -1,1 +1,5 @@
 __pycache__/
+voix.wav
+voix.txt
+voix_test/
+*.m4a

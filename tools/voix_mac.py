@@ -7,10 +7,13 @@
 
 Écrit voix/AAAA-MM-JJ/NNN.ogg (un fichier par segment) et manifest.json, puis avec --push
 les commit et pousse (seulement le dossier voix/). GitHub mixe ensuite avec la musique.
-Licence du modèle : CC BY-NC 4.0 (usage non commercial).
+Moteur : votre voix clonée avec Qwen3-TTS 0.6B (Apache 2.0) si l'échantillon existe
+(~/.techpod/voix.wav + voix.txt, ou voix.wav + voix.txt à la racine ; jamais envoyés à GitHub),
+sinon Voxtral (CC BY-NC 4.0, usage non commercial) avec la voix fr_female.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +31,32 @@ MODEL = os.environ.get("VOXTRAL_MODEL", "mlx-community/Voxtral-4B-TTS-2603-mlx-4
 VOIX = {build.ANCHOR: os.environ.get("VOIX_PRESENTATEUR", "fr_female"),
         build.VOICE: os.environ.get("VOIX_CHRONIQUEUR", "fr_female")}
 GARDER = 3  # jours de voix conservés dans le dépôt
+QWEN_MODEL = os.environ.get("QWEN_MODEL", "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16")
+QWEN_TAG = "qwen3-0.6B-clone"
+
+
+def echantillon() -> tuple[Path, str] | None:
+    """Enregistrement de référence (votre voix) et son texte, s'ils existent."""
+    for dossier in (Path.home() / ".techpod", Path(".")):
+        wav, txt = dossier / "voix.wav", dossier / "voix.txt"
+        if wav.exists() and txt.exists():
+            return wav, txt.read_text(encoding="utf-8").strip()
+    return None
+
+
+def decouper(texte: str, taille: int = 280) -> list[str]:
+    """Phrases regroupées en morceaux d'au plus ~taille caractères (Qwen dérive sur les textes longs)."""
+    phrases = re.split(r"(?<=[.!?…])\s+", texte.strip())
+    morceaux, courant = [], ""
+    for ph in phrases:
+        if courant and len(courant) + len(ph) + 1 > taille:
+            morceaux.append(courant)
+            courant = ph
+        else:
+            courant = f"{courant} {ph}".strip()
+    if courant:
+        morceaux.append(courant)
+    return morceaux
 
 
 def git(*args: str) -> None:
@@ -47,27 +76,40 @@ def main() -> None:
     manifest_hash = build.segments_hash(segments)
     folder = Path("voix") / day
     manifest = folder / "manifest.json"
-    voix_utilisees = sorted(set(VOIX.values()))
+    ref = echantillon() if os.environ.get("VOIX_MOTEUR", "qwen") == "qwen" else None
+    voix_utilisees = [QWEN_TAG] if ref else sorted(set(VOIX.values()))
     ancien = json.loads(manifest.read_text()) if manifest.exists() else {}
     deja = ancien.get("hash") == manifest_hash and ancien.get("voix") == voix_utilisees
     if deja:
         print("Voix déjà générées pour ce texte, on passe à l'envoi.")
     else:
         from mlx_audio.tts.utils import load_model
-        model = load_model(MODEL)
+        if ref:
+            print(f"Voix clonée ({ref[0]}) avec {QWEN_MODEL}")
+        else:
+            print("Pas d'échantillon de voix : repli sur Voxtral.")
+        model = load_model(QWEN_MODEL if ref else MODEL)
         if folder.exists():
             shutil.rmtree(folder)
         folder.mkdir(parents=True)
         start = time.time()
         for i, (voice, text) in enumerate(segments):
             parts, rate = [], 24000
-            for result in model.generate(text=text, voice=VOIX[voice]):
-                parts.append(np.array(result.audio).reshape(-1))
-                rate = getattr(result, "sample_rate", rate)
+            if ref:
+                pause = np.zeros(int(0.12 * rate), dtype=np.float32)
+                for morceau in decouper(text):
+                    for result in model.generate(text=morceau, ref_audio=str(ref[0]), ref_text=ref[1], lang_code="french"):
+                        parts.append(np.array(result.audio).reshape(-1))
+                        rate = getattr(result, "sample_rate", rate)
+                    parts.append(pause)
+            else:
+                for result in model.generate(text=text, voice=VOIX[voice]):
+                    parts.append(np.array(result.audio).reshape(-1))
+                    rate = getattr(result, "sample_rate", rate)
             sf.write(folder / f"{i:03}.ogg", np.concatenate(parts), rate, format="OGG", subtype="VORBIS")
             print(f"[{i + 1}/{len(segments)}] {time.time() - start:.0f} s", flush=True)
     if not deja:
-        manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": MODEL, "voix": voix_utilisees}))
+        manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": QWEN_MODEL if ref else MODEL, "voix": voix_utilisees}))
     if not push:
         print("Terminé (sans --push : rien n'est envoyé).")
         return
@@ -75,7 +117,7 @@ def main() -> None:
         shutil.rmtree(old)
     git("add", "-A", "voix")
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-        git("commit", "-q", "-m", f"Voix Voxtral du {day}")
+        git("commit", "-q", "-m", f"Voix du {day}")
     # pousse aussi un commit resté local ; si GitHub a avancé entre-temps, on se resynchronise et on réessaie
     for essai in range(4):
         git("pull", "--rebase", "-q")
