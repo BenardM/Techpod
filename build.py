@@ -201,6 +201,9 @@ def main() -> None:
 # --- Épisodes à partir de NEW_MUSIC_FROM : Gemini TTS (si clé), jingle, transitions, ducking, chapitres ---
 
 def gemini_key() -> str:
+    """Gemini TTS est désactivé par défaut (quota gratuit trop faible) : GEMINI_TTS=1 pour le réactiver."""
+    if os.environ.get("GEMINI_TTS") != "1":
+        return ""
     return os.environ.get("GEMINI_API_KEY", "").strip()
 
 
