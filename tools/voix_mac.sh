@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.." || exit 1
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 jour=$(date +%F)
 for essai in 1 2 3 4 5 6 7 8; do
-  git pull --ff-only -q 2>/dev/null
+  git pull --rebase -q 2>/dev/null
   [ -f "episodes/$jour.md" ] && break
   echo "$(date +%T) épisode du $jour pas encore publié (essai $essai), nouvel essai dans 10 min"
   sleep 600

@@ -40,7 +40,7 @@ def main() -> None:
     day = args[0] if args else date.today().isoformat()
     source = Path("episodes") / f"{day}.md"
     if push:
-        git("pull", "--ff-only", "-q")
+        git("pull", "--rebase", "-q")
     if not source.exists():
         sys.exit(f"Pas d'épisode pour {day} ({source}).")
     segments = build.script(source.read_text(encoding="utf-8"), True)
