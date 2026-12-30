@@ -72,11 +72,9 @@ def main() -> None:
     for old in sorted(p for p in Path("voix").iterdir() if p.is_dir())[:-GARDER]:
         shutil.rmtree(old)
     git("add", "-A", "voix")
-    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
-        print("Rien de nouveau à envoyer (déjà sur GitHub).")
-        return
-    git("commit", "-q", "-m", f"Voix Voxtral du {day}")
-    git("push", "-q")
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
+        git("commit", "-q", "-m", f"Voix Voxtral du {day}")
+    git("push", "-q")  # pousse aussi un commit resté local lors d'un essai précédent
     print("Voix envoyées à GitHub.")
 
 
