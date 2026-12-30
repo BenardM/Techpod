@@ -47,29 +47,34 @@ def main() -> None:
     manifest_hash = build.segments_hash(segments)
     folder = Path("voix") / day
     manifest = folder / "manifest.json"
-    if manifest.exists() and json.loads(manifest.read_text()).get("hash") == manifest_hash:
-        print("Voix déjà à jour pour ce texte.")
-        return
-    from mlx_audio.tts.utils import load_model
-    model = load_model(MODEL)
-    if folder.exists():
-        shutil.rmtree(folder)
-    folder.mkdir(parents=True)
-    start = time.time()
-    for i, (voice, text) in enumerate(segments):
-        parts, rate = [], 24000
-        for result in model.generate(text=text, voice=VOIX[voice]):
-            parts.append(np.array(result.audio).reshape(-1))
-            rate = getattr(result, "sample_rate", rate)
-        sf.write(folder / f"{i:03}.ogg", np.concatenate(parts), rate, format="OGG", subtype="VORBIS")
-        print(f"[{i + 1}/{len(segments)}] {time.time() - start:.0f} s", flush=True)
-    manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": MODEL}))
+    deja = manifest.exists() and json.loads(manifest.read_text()).get("hash") == manifest_hash
+    if deja:
+        print("Voix déjà générées pour ce texte, on passe à l'envoi.")
+    else:
+        from mlx_audio.tts.utils import load_model
+        model = load_model(MODEL)
+        if folder.exists():
+            shutil.rmtree(folder)
+        folder.mkdir(parents=True)
+        start = time.time()
+        for i, (voice, text) in enumerate(segments):
+            parts, rate = [], 24000
+            for result in model.generate(text=text, voice=VOIX[voice]):
+                parts.append(np.array(result.audio).reshape(-1))
+                rate = getattr(result, "sample_rate", rate)
+            sf.write(folder / f"{i:03}.ogg", np.concatenate(parts), rate, format="OGG", subtype="VORBIS")
+            print(f"[{i + 1}/{len(segments)}] {time.time() - start:.0f} s", flush=True)
+    if not deja:
+        manifest.write_text(json.dumps({"hash": manifest_hash, "segments": len(segments), "model": MODEL}))
     if not push:
         print("Terminé (sans --push : rien n'est envoyé).")
         return
     for old in sorted(p for p in Path("voix").iterdir() if p.is_dir())[:-GARDER]:
         shutil.rmtree(old)
     git("add", "-A", "voix")
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+        print("Rien de nouveau à envoyer (déjà sur GitHub).")
+        return
     git("commit", "-q", "-m", f"Voix Voxtral du {day}")
     git("push", "-q")
     print("Voix envoyées à GitHub.")
