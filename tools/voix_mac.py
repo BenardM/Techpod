@@ -7,7 +7,7 @@
 
 Écrit voix/AAAA-MM-JJ/NNN.ogg (un fichier par segment) et manifest.json, puis avec --push
 les commit et pousse (seulement le dossier voix/). GitHub mixe ensuite avec la musique.
-Moteur : votre voix clonée avec Qwen3-TTS 0.6B (Apache 2.0) si l'échantillon existe
+Moteur : votre voix clonée avec Qwen3-TTS (1.7B par défaut) (Apache 2.0) si l'échantillon existe
 (~/.techpod/voix.wav + voix.txt, ou voix.wav + voix.txt à la racine ; jamais envoyés à GitHub),
 sinon Voxtral (CC BY-NC 4.0, usage non commercial) avec la voix fr_female.
 """
@@ -31,8 +31,8 @@ MODEL = os.environ.get("VOXTRAL_MODEL", "mlx-community/Voxtral-4B-TTS-2603-mlx-4
 VOIX = {build.ANCHOR: os.environ.get("VOIX_PRESENTATEUR", "fr_female"),
         build.VOICE: os.environ.get("VOIX_CHRONIQUEUR", "fr_female")}
 GARDER = 3  # jours de voix conservés dans le dépôt
-QWEN_MODEL = os.environ.get("QWEN_MODEL", "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16")
-QWEN_TAG = "qwen3-0.6B-clone"
+QWEN_MODEL = os.environ.get("QWEN_MODEL", "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16")
+QWEN_TAG = "qwen3-" + ("1.7B" if "1.7B" in QWEN_MODEL else "0.6B") + "-clone"
 
 
 def echantillon() -> tuple[Path, str] | None:
@@ -42,6 +42,28 @@ def echantillon() -> tuple[Path, str] | None:
         if wav.exists() and txt.exists():
             return wav, txt.read_text(encoding="utf-8").strip()
     return None
+
+
+def en_lettres(texte: str) -> str:
+    """Écrit les nombres en toutes lettres (le modèle lit mal les chiffres). Sans num2words : texte inchangé."""
+    try:
+        from num2words import num2words
+    except ImportError:
+        return texte
+    def fr(n, **kw):
+        return num2words(n, lang="fr", **kw)
+    texte = re.sub(r"(?<=\d)[\u00a0\u202f ](?=\d{3}\b)", "", texte)  # 40 000 -> 40000
+    def decimal(m):
+        decimales = " ".join("zéro" if c == "0" else fr(int(c)) for c in m[2])
+        return f"{fr(int(m[1]))} virgule {decimales}"
+    texte = re.sub(r"\b(\d+),(\d+)\b", decimal, texte)  # avant les unités : 19,99 €
+    texte = re.sub(r"(\w+)\s?%", lambda m: m[1] + " pour cent", texte)
+    texte = re.sub(r"(\w+)\s?€", lambda m: m[1] + " euros", texte)
+    texte = re.sub(r"(\w+)\s?\$", lambda m: m[1] + " dollars", texte)
+    texte = re.sub(r"\b1er\b", "premier", texte)
+    texte = re.sub(r"\b(\d+)(?:e|ème|eme)\b", lambda m: fr(int(m[1]), to="ordinal"), texte)
+    texte = re.sub(r"\b\d+\b", lambda m: fr(int(m[0])), texte)
+    return texte
 
 
 def decouper(texte: str, taille: int = 280) -> list[str]:
@@ -64,13 +86,13 @@ def synth(model, ref, voice: str, text: str) -> tuple[np.ndarray, int]:
     parts, rate = [], 24000
     if ref:
         pause = np.zeros(int(0.12 * rate), dtype=np.float32)
-        for morceau in decouper(text):
+        for morceau in decouper(en_lettres(text)):
             for result in model.generate(text=morceau, ref_audio=str(ref[0]), ref_text=ref[1], lang_code="french"):
                 parts.append(np.array(result.audio).reshape(-1))
                 rate = getattr(result, "sample_rate", rate)
             parts.append(pause)
     else:
-        for result in model.generate(text=text, voice=VOIX[voice]):
+        for result in model.generate(text=en_lettres(text), voice=VOIX[voice]):
             parts.append(np.array(result.audio).reshape(-1))
             rate = getattr(result, "sample_rate", rate)
     return np.concatenate(parts), rate

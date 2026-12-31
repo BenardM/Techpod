@@ -10,5 +10,5 @@ for essai in 1 2 3 4 5 6 7 8; do
   sleep 600
 done
 [ -f "episodes/$jour.md" ] || { echo "Aucun épisode pour $jour"; exit 1; }
-exec uv run --python 3.12 --with "mlx-audio>=0.6.8" --with "mistral-common[audio]" --with soundfile --with numpy \
+exec uv run --python 3.12 --with "mlx-audio>=0.6.8" --with "mistral-common[audio]" --with soundfile --with numpy --with num2words \
   tools/voix_mac.py "$jour" --push
