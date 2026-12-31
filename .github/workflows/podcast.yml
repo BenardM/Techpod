@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['episodes/**', 'voix/**', 'build.py', 'videos.py', 'assets/**', '.github/workflows/podcast.yml']
+  schedule:
+    - cron: '50 6 * * *'  # filet de sécurité : si les voix du Mac ne sont pas arrivées, publie avec Edge (07 h 50 en hiver)
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +13,25 @@ permissions:
 concurrency:
   group: podcast
 jobs:
+  attente:
+    # Le matin, on laisse le Mac générer les voix : la publication attend jusqu'à 7 h 45 (Paris).
+    runs-on: ubuntu-latest
+    outputs:
+      attendre: ${{ steps.gate.outputs.attendre }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: |
+          jour=$(ls episodes/????-??-??.md | sort | tail -1 | xargs basename -s .md)
+          heure=$((10#$(TZ=Europe/Paris date +%H%M)))
+          attendre=non
+          if [ "${{ github.event_name }}" = push ] && [ "$jour" = "$(TZ=Europe/Paris date +%F)" ] \
+             && [ ! -f "voix/$jour/manifest.json" ] && [ "$heure" -lt 745 ]; then attendre=oui; fi
+          echo "Épisode $jour, heure $heure, attendre les voix du Mac : $attendre"
+          echo "attendre=$attendre" >> "$GITHUB_OUTPUT"
   publish:
+    needs: attente
+    if: needs.attente.outputs.attendre != 'oui'
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
