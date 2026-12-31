@@ -1,1 +1,1 @@
-{"hash": "813776a453290930", "segments": 34, "model": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16", "voix": ["qwen3-0.6B-clone"]}
+{"hash": "813776a453290930", "segments": 34, "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16", "voix": ["qwen3-1.7B-clone"]}
