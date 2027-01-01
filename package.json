@@ -1,0 +1,8 @@
+{
+  "name": "electropod",
+  "private": true,
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.86"
+  }
+}
