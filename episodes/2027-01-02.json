@@ -1,0 +1,190 @@
+[
+ {
+  "debut": "Anthropic reconnaît avoir transmis des",
+  "modele": "titre",
+  "ligne": "Claude et Sift",
+  "accent": "titres transmis",
+  "sous": "à un prestataire antifraude",
+  "video": 1,
+  "question": "tu utilises Claude sur le web ou sur mobile"
+ },
+ {
+  "debut": "Selon The Hacker News, le",
+  "modele": "source",
+  "media": "The Hacker News",
+  "info": "Sift sert à repérer les faux comptes"
+ },
+ {
+  "debut": "Les titres de conversations, de",
+  "modele": "avant_apres",
+  "avant": 2024,
+  "apres": 2026,
+  "intro": "par erreur, de juin 2024",
+  "sous": "à décembre 2026"
+ },
+ {
+  "debut": "Ces titres peuvent reprendre mot",
+  "modele": "alerte",
+  "ligne": "Titres mot pour mot",
+  "accent": "ce que vous écrivez"
+ },
+ {
+  "debut": "Les adresses de pages ont",
+  "modele": "liste",
+  "intro": "Aussi transmis",
+  "points": [
+   "adresses de pages",
+   "position du téléphone"
+  ]
+ },
+ {
+  "debut": "Les conversations complètes n'ont pas",
+  "modele": "valide",
+  "ligne": "Conversations complètes",
+  "accent": "non partagées"
+ },
+ {
+  "debut": "L'interface de programmation, Claude Code",
+  "modele": "noms",
+  "noms": [
+   "API",
+   "Claude Code",
+   "Bedrock"
+  ],
+  "intro": "Non concernés",
+  "sous": "Vertex aussi"
+ },
+ {
+  "debut": "Anthropic corrige le problème et",
+  "modele": "chiffre",
+  "valeur": "1.260709",
+  "intro": "appli mobile à jour",
+  "sous": "ou version plus récente"
+ },
+ {
+  "debut": "Cet aveu fait suite à",
+  "modele": "source",
+  "media": "Anthropic",
+  "info": "excuses présentées le 1er janvier"
+ },
+ {
+  "debut": "Une faille critique de HaloPSA",
+  "modele": "alerte",
+  "ligne": "HaloPSA exploitée",
+  "accent": "mettez à jour",
+  "video": 2,
+  "question": "ton outil de tickets est-il à jour"
+ },
+ {
+  "debut": "HaloPSA est un logiciel de",
+  "modele": "noms",
+  "noms": [
+   "HaloPSA"
+  ],
+  "intro": "Logiciel de tickets",
+  "sous": "prestataires informatiques"
+ },
+ {
+  "debut": "Jeudi, l'agence américaine CISA l'a",
+  "modele": "chiffre",
+  "valeur": "9,3",
+  "intro": "note de gravité",
+  "sous": "ajoutée par la CISA jeudi"
+ },
+ {
+  "debut": "Référencée CVE-2026-160777 et surnommée Halo2Shell,",
+  "modele": "source",
+  "media": "The Hacker News",
+  "info": "Halo2Shell : un inconnu crée un administrateur"
+ },
+ {
+  "debut": "Elle concerne les serveurs que",
+  "modele": "liste",
+  "intro": "Concerne",
+  "points": [
+   "serveurs auto-hébergés"
+  ]
+ },
+ {
+  "debut": "Les correctifs sont les versions",
+  "modele": "valide",
+  "ligne": "Correctifs",
+  "accent": "2.250.115"
+ },
+ {
+  "debut": "Halo a déjà corrigé ses",
+  "modele": "barre",
+  "noms": [
+   "serveurs Halo"
+  ],
+  "intro": "Déjà corrigés",
+  "sous": "le 28 décembre"
+ },
+ {
+  "debut": "Même après la mise à",
+  "modele": "alerte",
+  "ligne": "Après la mise à jour",
+  "accent": "vérifiez le serveur"
+ },
+ {
+  "debut": "Free2move quitte Paris le 31",
+  "modele": "titre",
+  "ligne": "Free2move",
+  "accent": "quitte Paris",
+  "sous": "le 31 janvier",
+  "video": 3,
+  "question": "tu utilisais l'autopartage à Paris"
+ },
+ {
+  "debut": "Selon Clubic, le service d'autopartage",
+  "modele": "source",
+  "media": "Clubic",
+  "info": "prévenus par e-mail le 31 décembre"
+ },
+ {
+  "debut": "Les dernières voitures seront retirées",
+  "modele": "alerte",
+  "ligne": "Dernières voitures",
+  "accent": "31 janvier"
+ },
+ {
+  "debut": "Les réservations restent possibles jusqu'au",
+  "modele": "valide",
+  "ligne": "Réservations",
+  "accent": "jusqu'au 20 janvier"
+ },
+ {
+  "debut": "Le site affichait encore 600",
+  "modele": "chiffre",
+  "valeur": "< 100",
+  "intro": "voitures restantes",
+  "sous": "contre 600 affichées"
+ },
+ {
+  "debut": "Vous pouvez demander le remboursement",
+  "modele": "liste",
+  "intro": "Remboursement",
+  "points": [
+   "crédits achetés",
+   "abonnements"
+  ]
+ },
+ {
+  "debut": "Paris perd la seule offre",
+  "modele": "barre",
+  "noms": [
+   "Autopartage en trace directe"
+  ],
+  "intro": "Disparaît à Paris",
+  "sous": "prendre ici, laisser ailleurs"
+ },
+ {
+  "debut": "Île-de-France Mobilités promet 500 voitures",
+  "modele": "noms",
+  "noms": [
+   "Île-de-France Mobilités"
+  ],
+  "intro": "Promet 500 voitures",
+  "sous": "d'ici fin 2027"
+ }
+]
