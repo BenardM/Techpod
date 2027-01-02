@@ -1,4 +1,4 @@
-Storyboard des ElectroPod : écris aussi episodes/AAAA-MM-JJ.json (même date), un tableau JSON avec une entrée par phrase (titre compris) des 2 ou 3 sujets les plus forts du jour, et d'eux seuls.
+Storyboard des ElectroPod : écris aussi episodes/AAAA-MM-JJ.json (même date), un tableau JSON avec une entrée par phrase (titre compris) des 2 sujets publiés seuls (voir « Vidéos à un sujet »), et d'un 3e sujet de secours classé "video": 3, et d'eux seuls. Décide d'abord des 4 actus du récap.
 
 Chaque entrée a "debut" (les 4 à 6 premiers mots de la phrase, copiés à l'identique) et "modele". La phrase de titre de chaque sujet retenu ajoute "video" (1, 2, 3 : du plus fort au moins fort) et "question" (question courte posée au spectateur, sans majuscule initiale, terminée par « ? »).
 
