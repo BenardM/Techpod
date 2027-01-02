@@ -9,6 +9,7 @@ OUT = SITE / "videos"
 MAX_VIDEOS = 3
 FPS = 30
 QUESTION, OUTRO = 2.4, 4.6  # secondes après la voix
+SINGLES = 2  # vidéos à un seul sujet les jours où il y a un récap
 GABARIT = Path("electropod/gabarit.html")
 MUSIC_VOLUME = 0.3  # comme le podcast : la voix fait baisser la musique
 SEGMENT, FONDU = 16, 2  # un autre morceau toutes les 14 s environ
@@ -140,6 +141,40 @@ def mix(tmp: Path, pcm: bytes, tracks: list[Path], total: float) -> None:
     run(*args, "-filter_complex", chain, "-t", f"{total:.3f}", "-ar", "44100", tmp / "mix.wav")
 
 
+def compose(target: Path, tmp: Path, shots: list, groups: list, pcm: bytes, voice_end: float, outro: float,
+            total: float, tracks: list[Path]) -> None:
+    """shots : (début, palette, délai du compteur, html, (rubrique, repère))."""
+    mix(tmp, pcm, tracks, total)
+    body = "".join(f'<div class="shot" id="s{i}">{s[3]}</div>' for i, s in enumerate(shots))
+    body += "".join(f'<div class="cap sans" id="c{i}">' + " ".join(
+        f'<span id="w{i}_{j}">{html.escape(w[0])}</span>' for j, w in enumerate(g)) + "</div>" for i, g in enumerate(groups))
+    head = "".join(f'<div class="head" id="h{i}"><b>{html.escape(s[4][0])}</b><span>{html.escape(s[4][1])}</span></div>'
+                   for i, s in enumerate(shots))
+    bars = "".join(f'<i class="b{" k" if i % 3 == 0 else ""}"></i>' for i in range(N_BARS))
+    data = dict(shots=[[s[0], s[1], s[2]] for s in shots], caps=[[[w[1], w[2]] for w in g] for g in groups],
+                levels=bar_levels(pcm[:int(voice_end * 44100) * 2]), pal=PALETTES, total=total, voice=voice_end, outro=outro)
+    colours = "".join(f"--{k}:{v};" for k, v in zip(("bg", "ink", "acc", "mut"), PALETTES[shots[0][1]]))
+    page = GABARIT.read_text(encoding="utf-8")
+    for key, value in (("__VARS__", colours), ("__ENTETE__", head), ("__D__", f"{total:.3f}"), ("__B__", bars),
+                       ("__J__", json.dumps(data)), ("__H__", body)):
+        page = page.replace(key, value)
+    (tmp / "index.html").write_text(page, encoding="utf-8")
+    for file in Path("assets/fonts").glob("*.woff2"):
+        shutil.copy(file, tmp / file.name)
+    shutil.copy(GSAP, tmp / "gsap.min.js")
+    run("npx", "--no-install", "hyperframes", "render", tmp, "-o", target.resolve(), "--fps", FPS,
+        "--quality", "delivery", "--crf", 23, "--quiet")
+
+
+def question_shot(question: str) -> str:
+    text = question.rstrip(" ?") + " ?"
+    for size in range(150, 72, -6):  # plusieurs lignes plutôt qu'une question illisible
+        lines = scenes.wrap(text, size)
+        if len(lines) <= 3:
+            break
+    return scenes.line("Et vous ?") + "".join(scenes.accent(part, size) for part in lines)
+
+
 def render(topic: dict, day: str, date: str, target: Path, board: list[dict], tracks: list[Path]) -> bool:
     main, alt, name = rubrique(topic["section"])
     parts = [topic["title"]] + topic["sentences"]
@@ -150,36 +185,85 @@ def render(topic: dict, day: str, date: str, target: Path, board: list[dict], tr
             return False
         times, pcm = spoken
         voice_end = times[-1][1]
-        total = voice_end + QUESTION + OUTRO
-        shots = []  # (début, palette, délai du compteur, html)
+        shots = []
         for i, (text, (start, _)) in enumerate(zip(parts, times)):
             entry = entry_for(text, board)
             body, delay = scenes.scene(entry, text)
             if i == 0:
                 body += logos(text)
-            shots.append((start, alt if entry.get("modele") == "source" else main, delay, body))
+            shots.append((start, alt if entry.get("modele") == "source" else main, delay, body, (name, date)))
         question = entry_for(topic["title"], board).get("question") or "qu'en pensez-vous"
-        shots.append((voice_end, alt, 0, scenes.line("Et vous ?") + scenes.accent(str(question).rstrip(" ?") + " ?")))
-        mix(tmp, pcm, tracks, total)
-        groups = captions(parts, times)
-        body = "".join(f'<div class="shot" id="s{i}">{s[3]}</div>' for i, s in enumerate(shots))
-        body += "".join(f'<div class="cap sans" id="c{i}">' + " ".join(
-            f'<span id="w{i}_{j}">{html.escape(w[0])}</span>' for j, w in enumerate(g)) + "</div>" for i, g in enumerate(groups))
-        bars = "".join(f'<i class="b{" k" if i % 3 == 0 else ""}"></i>' for i in range(N_BARS))
-        data = dict(shots=[[s[0], s[1], s[2]] for s in shots], caps=[[[w[1], w[2]] for w in g] for g in groups],
-                    levels=bar_levels(pcm), pal=PALETTES, total=total, voice=voice_end)
-        colours = "".join(f"--{k}:{v};" for k, v in zip(("bg", "ink", "acc", "mut"), PALETTES[main]))
-        page = GABARIT.read_text(encoding="utf-8")
-        for key, value in (("__VARS__", colours), ("__RUBRIQUE__", html.escape(name)), ("__DATE__", date),
-                           ("__D__", f"{total:.3f}"), ("__B__", bars), ("__J__", json.dumps(data)), ("__H__", body)):
-            page = page.replace(key, value)
-        (tmp / "index.html").write_text(page, encoding="utf-8")
-        for file in Path("assets/fonts").glob("*.woff2"):
-            shutil.copy(file, tmp / file.name)
-        shutil.copy(GSAP, tmp / "gsap.min.js")
-        run("npx", "--no-install", "hyperframes", "render", tmp, "-o", target.resolve(), "--fps", FPS,
-            "--quality", "delivery", "--crf", 23, "--quiet")
+        shots.append((voice_end, alt, 0, question_shot(str(question)), (name, date)))
+        compose(target, tmp, shots, captions(parts, times), pcm, voice_end, voice_end + QUESTION,
+                voice_end + QUESTION + OUTRO, tracks)
     return True
+
+
+def recap_segments(recap: dict, date: str) -> list[tuple]:
+    """(texte dit, palette, entrée de scène, en-tête) : accroche, actus, question, abonnement."""
+    news = recap["actus"]
+    last = rubrique(news[-1]["rubrique"])
+    segments = [(recap["accroche"]["texte"], last[0], recap["accroche"], ("Le récap", date))]
+    segments.append((recap["sommaire"]["texte"], last[0], recap["sommaire"], ("Le récap", date)))
+    for n, item in enumerate(news, 1):
+        main, alt, name = rubrique(item["rubrique"])
+        for phrase in item["phrases"]:
+            palette = alt if phrase.get("modele") == "source" else main
+            segments.append((phrase["texte"], palette, phrase, (name, f"{n}/{len(news)}")))
+    segments.append((recap["question"]["texte"], last[1], {"question": recap["question"]["question"]}, ("Le récap", date)))
+    segments.append((recap["abonnement"], last[1], {}, ("Le récap", date)))
+    return segments
+
+
+def recap_texts(recap: dict) -> list[str]:
+    """Toutes les phrases dites, pour la génération des voix sur le Mac."""
+    return [segment[0] for segment in recap_segments(recap, "")]
+
+
+def render_recap(recap: dict, day: str, date: str, target: Path, tracks: list[Path]) -> bool:
+    segments = recap_segments(recap, date)
+    parts = [s[0] for s in segments]
+    if not all(video_voice(day, text).exists() for text in parts):  # jamais de récap avec une autre voix
+        print("::warning::récap : voix du Mac absentes, vidéo non générée", flush=True)
+        return False
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        times, pcm = voices(parts, day, tmp)
+        voice_end = times[-2][1]  # fin de la question
+        outro = voice_end + 0.4
+        total = max(outro + OUTRO, outro + times[-1][1] - times[-1][0] + 1.5)
+        cut = times[-1][0]
+        silence = b"\0\0" * int((outro - cut) * 44100)
+        pcm = pcm[:int(cut * 44100) * 2] + silence + pcm[int(cut * 44100) * 2:]
+        shots = []
+        for (text, palette, entry, head), (start, _) in zip(segments[:-1], times):
+            if "question" in entry:
+                body, delay = question_shot(entry["question"]), 0
+            else:
+                body, delay = scenes.scene(entry, text)
+            shots.append((start, palette, delay, body, head))
+        compose(target, tmp, shots, captions(parts[:-1], times[:-1]), pcm, voice_end, outro, total, tracks)
+    return True
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    except ValueError:
+        print(f"::warning::{path.name} illisible, ignoré", flush=True)
+        return default
+
+
+def load_recap(day: str) -> dict | None:
+    recap = load_json(Path("episodes") / f"{day}.recap.json", None)
+    if recap is None:
+        return None
+    try:
+        recap_texts(recap)
+    except (KeyError, TypeError, IndexError, AttributeError):
+        print("::warning::récap incomplet, ignoré", flush=True)
+        return None
+    return recap
 
 
 def main() -> None:
@@ -187,15 +271,11 @@ def main() -> None:
     day = source.stem
     markdown = source.read_text(encoding="utf-8")
     date = f"{day[8:]}.{day[5:7]}.{day[2:4]}"
-    board_file = source.with_suffix(".json")
-    try:
-        board = json.loads(board_file.read_text(encoding="utf-8")) if board_file.exists() else []
-        board = [b for b in board if isinstance(b, dict)]
-    except (ValueError, TypeError):
-        print("::warning::storyboard illisible, phrases affichées telles quelles", flush=True)
-        board = []
+    board = load_json(source.with_suffix(".json"), [])
+    board = [b for b in board if isinstance(b, dict)] if isinstance(board, list) else []
+    recap = load_recap(day)
     inputs = [Path(__file__), GABARIT, Path("electropod/scenes.py")] + sorted((Path("voix") / day / "v").glob("*.ogg"))
-    digest = hashlib.sha256((markdown + json.dumps(board) + str(SPEED)).encode()
+    digest = hashlib.sha256((markdown + json.dumps([board, recap]) + str(SPEED)).encode()
                             + b"".join(p.read_bytes() for p in inputs)).hexdigest()
     OUT.mkdir(parents=True, exist_ok=True)
     state = OUT / "state.json"
@@ -205,19 +285,25 @@ def main() -> None:
         old.unlink()
     cards, complete = [], True
     tracks = music_files(day)
-    for n, topic in enumerate(choose(topics(markdown), board), 1):
+    jobs = []  # (titre affiché, rendu)
+    if recap:
+        title = f"Le récap du {date} : {len(recap['actus'])} actus tech"
+        jobs.append((title, lambda target, order: render_recap(recap, day, date, target, order)))
+    for topic in choose(topics(markdown), board)[:SINGLES if recap else MAX_VIDEOS]:
+        jobs.append((topic["title"], lambda target, order, t=topic: render(t, day, date, target, board, order)))
+    for n, (title, job) in enumerate(jobs, 1):
         name = f"{day}-{n:02}-{digest[:6]}.mp4"
+        first = (n - 1) * 3 % len(tracks)  # chaque vidéo commence par un autre morceau
         try:
-            first = (n - 1) * 3 % len(tracks)  # chaque vidéo commence par un autre morceau
-            done = render(topic, day, date, OUT / name, board, tracks[first:] + tracks[:first])
+            done = job(OUT / name, tracks[first:] + tracks[:first])
         except subprocess.CalledProcessError as error:
             print(f"::warning::vidéo {n} : {error}", flush=True)
             done = False
         if not done:
             complete = False
             continue
-        post = f"{topic['title']}\n\n#ElectroScope #ElectroPod #tech #actu"
-        cards.append(f"""<article><h2>{n}. {html.escape(topic['title'])}</h2>
+        post = f"{title}\n\n#ElectroScope #ElectroPod #tech #actu"
+        cards.append(f"""<article><h2>{n}. {html.escape(title)}</h2>
 <video src="{name}" controls playsinline preload="metadata"></video>
 <p><a href="{name}" download>Télécharger la vidéo</a></p>
 <textarea readonly rows="5">{html.escape(post)}</textarea></article>""")

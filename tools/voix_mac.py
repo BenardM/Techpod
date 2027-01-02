@@ -104,6 +104,16 @@ def faire_videos(model, ref, source: Path, day: str) -> None:
     for topic in build.topics(source.read_text(encoding="utf-8")):
         todo.append((build.ANCHOR, topic["title"]))
         todo += [(build.VOICE, s) for s in topic["sentences"]]
+    recap = source.with_name(f"{day}.recap.json")  # script du récap vidéo, absent du podcast
+    if recap.exists():
+        try:
+            r = json.loads(recap.read_text(encoding="utf-8"))
+            textes = [r["accroche"]["texte"], r["sommaire"]["texte"]]
+            textes += [p["texte"] for actu in r["actus"] for p in actu["phrases"]]
+            textes += [r["question"]["texte"], r["abonnement"]]
+            todo += [(build.VOICE, t) for t in textes]
+        except Exception as erreur:  # un récap mal formé ne doit pas bloquer les autres voix
+            print(f"Récap vidéo ignoré : {erreur}")
     manquants = [(v, t) for v, t in todo if not build.video_voice(day, t).exists()]
     if not manquants:
         print("Voix des vidéos déjà prêtes.")

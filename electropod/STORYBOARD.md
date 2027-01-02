@@ -15,3 +15,22 @@ Modèles (textes très courts, uniquement des faits présents dans la phrase) :
 - "valide" (bonne nouvelle) ou "alerte" (risque, limite) : "ligne", "accent"
 
 Varie les modèles : jamais deux fois de suite le même.
+
+## Récap vidéo : episodes/AAAA-MM-JJ.recap.json
+
+Écris aussi ce fichier et ajoute-le au même commit que les deux autres (c'est un troisième fichier autorisé). Il n'est lu que par les vidéos : le texte du podcast ne change pas.
+
+Format :
+{"accroche": {"texte": "...", "modele": "titre", "ligne": "...", "accent": "...", "sous": "..."},
+ "sommaire": {"texte": "On y revient à la fin. Mais d'abord, trois autres actus.", "modele": "liste", "intro": "Au sommaire", "points": ["...", "...", "..."]},
+ "actus": [{"rubrique": "IA", "phrases": [{"texte": "...", "modele": "...", ...}]}],
+ "question": {"texte": "Et vous, ... ?", "question": "... ?"},
+ "abonnement": "Abonnez-vous pour le récap de demain."}
+
+- 4 actus, 3 ou 4 phrases chacune, la plus forte en dernier. La rubrique est le titre de sa rubrique dans l'épisode.
+- "texte" est la phrase dite par la voix : écrite pour la vidéo, courte (20 mots au plus), compréhensible seule, en vouvoyant.
+- L'accroche (12 mots au plus) annonce la dernière actu sans la dévoiler entièrement. Chaque actu commence par une transition brève (« On commence avec », « Ensuite », « Puis », « Et enfin »).
+- Le sommaire fait le lien entre l'accroche et la première actu : il annonce que le sujet de l'accroche vient à la fin, puis affiche les 3 autres actus (3 ou 4 mots chacune).
+- Durée visée : 75 à 90 secondes, soit 210 à 240 mots en tout.
+- Uniquement des faits présents dans l'épisode du jour, après contrôle, avec les mêmes réserves (« selon X », rumeur).
+- Les champs "modele" sont ceux décrits plus haut.

@@ -4,7 +4,7 @@
 #stage{__VARS__position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:SG}
 .sans{font-family:SG;font-weight:700}.serif{font-family:IS;font-style:italic;font-weight:400}
 #top{position:absolute;left:0;top:0;width:1080px;height:22px;background:var(--acc);transform-origin:left}
-.head{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;font-size:46px;padding-bottom:28px;border-bottom:5px solid var(--ink)}
+.head{opacity:0;position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;font-size:46px;padding-bottom:28px;border-bottom:5px solid var(--ink)}
 .ring{position:absolute;border:3px solid var(--acc);border-radius:50%;opacity:.16}.ring:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--acc);left:50%;top:-18px}
 .shot{position:absolute;left:80px;top:290px;width:920px;height:820px;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .mask{overflow:hidden;padding:0 30px}.h1{font-size:84px;line-height:1.2}.h2{font-size:178px;line-height:1.08;color:var(--acc);white-space:nowrap}
@@ -31,7 +31,7 @@
 </style></head><body>
 <div id="stage" data-composition-id="tp" data-start="0" data-width="1080" data-height="1920" data-duration="__D__">
 <div class="ring" id="r1" style="width:900px;height:900px;left:520px;top:180px"></div><div class="ring" id="r2" style="width:620px;height:620px;left:-300px;top:1160px"></div>
-<div class="head"><b>__RUBRIQUE__</b><span>__DATE__</span></div>
+__ENTETE__
 __H__<div id="bars">__B__</div><div id="foot">ElectroPod · par ElectroScope</div>
 <div id="outro"><svg id="logo" viewBox="0 0 400 400" width="620" height="620"><circle id="lring" cx="200" cy="200" r="194" fill="none" stroke="#f3f1ec" stroke-width="4" pathLength="1"/><g id="sparks" stroke="#ff5a43" stroke-width="10" stroke-linecap="round"><path d="M146 92H120M254 92H280M160 56L142 38M240 56L258 38M200 46V22"/></g><g id="lstem" fill="#f3f1ec"><circle cx="200" cy="92" r="34"/><rect x="190" y="115" width="20" height="90"/></g><path class="leaf" id="ll" d="M200 205V339" stroke="#ff5a43" stroke-width="40"/><path class="leaf" id="lr" d="M200 205V339" stroke="#ff5a43" stroke-width="40"/><circle id="hub" cx="200" cy="208" r="20" fill="#f3f1ec"/></svg><div id="word"><span class="sans">Electro</span><span class="serif">Scope</span></div><div id="tag">Un nouvel ElectroPod chaque jour</div><div id="btn"><i id="ripple"></i><span id="b1">S'abonner</span><span id="b2">Abonné <svg viewBox="0 0 100 100" width="64" height="64" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54L40 78L88 24"/></svg></span></div></div><div id="wipe"></div><div id="top"></div>
 <audio id="au" src="mix.wav" data-start="0" data-duration="__D__" data-track-index="1"></audio>
@@ -42,7 +42,7 @@ tl.fromTo("#r1",{rotation:0},{rotation:300,duration:D.total,ease:"none"},0);
 tl.fromTo("#r2",{rotation:0},{rotation:-420,duration:D.total,ease:"none"},0);
 const vars=p=>({"--bg":D.pal[p][0],"--ink":D.pal[p][1],"--acc":D.pal[p][2],"--mut":D.pal[p][3]});
 D.shots.forEach(([st,p],i)=>{const end=i+1<D.shots.length?D.shots[i+1][0]:D.total, id="#s"+i, q=id+" ", has=c=>document.querySelector(q+c);
- tl.set(id,{opacity:1},st); if(end<D.total) tl.set(id,{opacity:0},end);
+ tl.set(id+",#h"+i,{opacity:1},st); if(end<D.total) tl.set(id+",#h"+i,{opacity:0},end);
  if(i>0 && p!==D.shots[i-1][1]){ tl.set("#wipe",{backgroundColor:D.pal[p][0]},st-.3);
    tl.fromTo("#wipe",{y:1920},{y:0,duration:.3,ease:"power3.in",immediateRender:false},st-.3);
    tl.set("#stage",vars(p),st); tl.to("#wipe",{y:-1920,duration:.35,ease:"power3.out"},st+.001); }
@@ -63,7 +63,7 @@ D.caps.forEach((g,i)=>{const st=g[0][0], end=i+1<D.caps.length?D.caps[i+1][0][0]
  tl.set("#c"+i,{opacity:1},st).set("#c"+i,{opacity:0},end);
  g.forEach(([a,b],j)=>{const w="#w"+i+"_"+j; tl.set(w,{color:"var(--acc)"},a).set(w,{color:"var(--ink)"},b);});
 });
-const E=D.voice+2.4;
+const E=D.outro;
 tl.set("#wipe",{backgroundColor:"#ff5a43"},E-.3);
 tl.fromTo("#wipe",{y:1920},{y:0,duration:.3,ease:"power3.in",immediateRender:false},E-.3);
 tl.set("#outro",{opacity:1},E).set("#top",{opacity:0},E);
