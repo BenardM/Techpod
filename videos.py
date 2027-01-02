@@ -10,7 +10,8 @@ MAX_VIDEOS = 3
 FPS = 30
 QUESTION, OUTRO = 2.4, 4.6  # secondes après la voix
 GABARIT = Path("electropod/gabarit.html")
-SFX = Path("assets/sfx/transition.mp3")
+MUSIC_VOLUME = 0.3  # comme le podcast : la voix fait baisser la musique
+SEGMENT, FONDU = 16, 2  # un autre morceau toutes les 14 s environ
 GSAP = Path("node_modules/gsap/dist/gsap.min.js")
 # fond, encre, accent, discret
 PALETTES = {1: ("#f3f1ec", "#111111", "#e0301e", "#807b73"), 2: ("#101114", "#f3f1ec", "#ff5a43", "#8b8a90"),
@@ -120,21 +121,26 @@ def voices(parts: list[str], day: str, tmp: Path) -> tuple[list, bytes] | None:
     return times, pcm
 
 
-def mix(tmp: Path, pcm: bytes, music: Path, cuts: list[float], total: float) -> None:
+def mix(tmp: Path, pcm: bytes, tracks: list[Path], total: float) -> None:
+    """Voix + musique qui enchaîne plusieurs morceaux, baissée sous la voix."""
     with wave.open(str(tmp / "v.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(pcm)
-    args = ["ffmpeg", "-v", "error", "-y", "-i", tmp / "v.wav", "-stream_loop", "-1", "-i", music]
-    chain = f"[0:a]loudnorm=I=-14:TP=-1.5,apad=pad_dur={QUESTION + OUTRO}[v];[1:a]volume=0.12[m];"
-    for j, cut in enumerate(cuts):
-        args += ["-i", SFX]
-        ms = max(0, int((cut - .25) * 1000))
-        chain += f"[{j + 2}:a]volume=0.25,adelay={ms}|{ms}[x{j}];"
-    chain += "[v][m]" + "".join(f"[x{j}]" for j in range(len(cuts)))
-    chain += f"amix=inputs={2 + len(cuts)}:duration=first:normalize=0,alimiter=limit=0.95"
+    count = math.ceil(total / (SEGMENT - FONDU)) + 1
+    args = ["ffmpeg", "-v", "error", "-y", "-i", tmp / "v.wav"]
+    for j in range(count):
+        args += ["-ss", 24, "-t", SEGMENT, "-i", tracks[j % len(tracks)]]
+    chain, last = "", "1:a"
+    for j in range(2, count + 1):
+        chain += f"[{last}][{j}:a]acrossfade=d={FONDU}[c{j}];"
+        last = f"c{j}"
+    chain += (f"[0:a]loudnorm=I=-14:TP=-1.5,aresample=44100,apad=pad_dur={QUESTION + OUTRO},asplit=2[v][sc];"
+              f"[{last}]volume={MUSIC_VOLUME},afade=t=in:d=1,afade=t=out:st={total - 2:.3f}:d=2[m0];"
+              "[m0][sc]sidechaincompress=threshold=0.03:ratio=2.5:attack=15:release=500[m];"
+              "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95")
     run(*args, "-filter_complex", chain, "-t", f"{total:.3f}", "-ar", "44100", tmp / "mix.wav")
 
 
-def render(topic: dict, day: str, date: str, target: Path, board: list[dict], music: Path) -> bool:
+def render(topic: dict, day: str, date: str, target: Path, board: list[dict], tracks: list[Path]) -> bool:
     main, alt, name = rubrique(topic["section"])
     parts = [topic["title"]] + topic["sentences"]
     with tempfile.TemporaryDirectory() as folder:
@@ -152,10 +158,9 @@ def render(topic: dict, day: str, date: str, target: Path, board: list[dict], mu
             if i == 0:
                 body += logos(text)
             shots.append((start, alt if entry.get("modele") == "source" else main, delay, body))
-        question = entry_for(topic["title"], board).get("question") or "qu'en pensez-vous ?"
-        shots.append((voice_end, alt, 0, scenes.line("Et vous ?") + scenes.accent(str(question))))
-        cuts = [shots[i][0] for i in range(1, len(shots)) if shots[i][1] != shots[i - 1][1]]
-        mix(tmp, pcm, music, cuts + [voice_end + QUESTION], total)
+        question = entry_for(topic["title"], board).get("question") or "qu'en pensez-vous"
+        shots.append((voice_end, alt, 0, scenes.line("Et vous ?") + scenes.accent(str(question).rstrip(" ?") + " ?")))
+        mix(tmp, pcm, tracks, total)
         groups = captions(parts, times)
         body = "".join(f'<div class="shot" id="s{i}">{s[3]}</div>' for i, s in enumerate(shots))
         body += "".join(f'<div class="cap sans" id="c{i}">' + " ".join(
@@ -203,7 +208,8 @@ def main() -> None:
     for n, topic in enumerate(choose(topics(markdown), board), 1):
         name = f"{day}-{n:02}-{digest[:6]}.mp4"
         try:
-            done = render(topic, day, date, OUT / name, board, tracks[(n - 1) % len(tracks)])
+            first = (n - 1) * 3 % len(tracks)  # chaque vidéo commence par un autre morceau
+            done = render(topic, day, date, OUT / name, board, tracks[first:] + tracks[:first])
         except subprocess.CalledProcessError as error:
             print(f"::warning::vidéo {n} : {error}", flush=True)
             done = False

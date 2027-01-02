@@ -6,7 +6,7 @@
   "accent": "titres transmis",
   "sous": "à un prestataire antifraude",
   "video": 1,
-  "question": "tu utilises Claude sur le web ou sur mobile"
+  "question": "utilisez-vous Claude sur le web ou sur mobile ?"
  },
  {
   "debut": "Selon The Hacker News, le",
@@ -73,7 +73,7 @@
   "ligne": "HaloPSA exploitée",
   "accent": "mettez à jour",
   "video": 2,
-  "question": "ton outil de tickets est-il à jour"
+  "question": "votre outil de tickets est-il à jour ?"
  },
  {
   "debut": "HaloPSA est un logiciel de",
@@ -133,7 +133,7 @@
   "accent": "quitte Paris",
   "sous": "le 31 janvier",
   "video": 3,
-  "question": "tu utilisais l'autopartage à Paris"
+  "question": "utilisiez-vous l'autopartage à Paris ?"
  },
  {
   "debut": "Selon Clubic, le service d'autopartage",
