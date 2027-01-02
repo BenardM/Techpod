@@ -16,6 +16,17 @@ Modèles (textes très courts, uniquement des faits présents dans la phrase) :
 
 Varie les modèles : jamais deux fois de suite le même.
 
+## Vidéos à un sujet : choix et accroche
+
+Les sujets classés "video" 1 et 2 sont publiés seuls. Choisis-les « grand public » : ils touchent la vie quotidienne (maison, famille, argent, téléphone, démarches, transports, loisirs), se comprennent sans jargon, et ne figurent pas parmi les 4 actus du récap. Écarte les sujets réservés aux informaticiens (CVE, outils d'administration, code), sauf si tu ne trouves rien d'autre.
+
+La phrase de titre de ces deux sujets utilise un modèle d'accroche animée (pas les modèles ci-dessus) :
+- "revele" : "sur" (2 à 4 mots), "mot" (un seul mot court), "cache" (1 à 3 mots, ce qu'il cache), "sous" (facultatif)
+- "choc" : "sur", "valeur" (8 caractères au plus, ex. "3 jours"), "sous"
+- "envol" : "sur", "elements" (2 à 4 choses perdues, volées, supprimées ou suspendues, 1 à 3 mots chacune), "sous"
+
+Deux accroches différentes le même jour. L'accroche ne promet rien que le sujet ne confirme.
+
 ## Récap vidéo : episodes/AAAA-MM-JJ.recap.json
 
 Écris aussi ce fichier et ajoute-le au même commit que les deux autres (c'est un troisième fichier autorisé). Il n'est lu que par les vidéos : le texte du podcast ne change pas.

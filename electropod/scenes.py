@@ -77,10 +77,33 @@ def items(values, largest=150) -> str:
     return "".join(f'<div class="pop serif bigserif" style="font-size:{size}px">{e(v)}</div>' for v in values)
 
 
+ACCROCHES = ("revele", "choc", "envol")  # écran d'ouverture animé des vidéos à un sujet
+
+
+def hook(entry: dict) -> str:
+    kind, top = entry["modele"], f'<div class="sans h1">{e(entry["sur"])}</div>'
+    bottom = f'<div class="sans sub hs">{e(entry["sous"])}</div>' if entry.get("sous") else ""
+    if kind == "revele":  # le mot s'ouvre et découvre ce qu'il cache
+        word, hidden = str(entry["mot"]), str(entry["cache"])
+        size = size_for(word, SERIF, 420)
+        half = "".join(f'<div class="half {c}"><div class="serif" style="font-size:{size}px">{e(word)}</div></div>' for c in ("ht", "hb"))
+        middle = f'<div class="rv">{half}<div class="sans hid" style="font-size:{size_for(hidden, SANS, 88, 820)}px">{e(hidden)}</div></div>'
+    elif kind == "choc":  # le chiffre frappe l'écran
+        value = str(entry["valeur"])
+        middle = f'<div class="serif slam" style="font-size:{size_for(value, SERIF, 430)}px">{e(value)}</div>'
+    else:  # envol : des éléments quittent leur place
+        values = [str(v) for v in entry["elements"]][:4]
+        middle = "".join(f'<div class="sans fly" style="font-size:{size_for(v, SANS, 56, 760)}px">{e(v)}</div>' for v in values)
+        middle = f'<div class="flies">{middle}</div>'
+    return top + middle + bottom
+
+
 def scene(entry: dict, text: str) -> tuple[str, float]:
     """HTML d'un écran et délai du compteur. Toute entrée incomplète retombe sur la phrase."""
     try:
         kind = entry.get("modele")
+        if kind in ACCROCHES:
+            return hook(entry), 0
         if kind == "titre":
             return line(entry["ligne"]) + accent(entry["accent"]) + sub(entry.get("sous")), 0
         if kind == "chiffre":

@@ -28,6 +28,12 @@
 #btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px}#b2{opacity:0}
 #ripple{position:absolute;left:250px;top:15px;width:120px;height:120px;border-radius:50%;background:#fff;opacity:0}
 #wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:translateY(1920px)}
+.rv{position:relative;width:920px;height:520px;margin-top:30px}
+.half{position:absolute;left:0;width:920px;height:260px;overflow:hidden}.half div{height:520px;line-height:520px;white-space:nowrap}
+.ht{top:0}.hb{top:260px}.hb div{margin-top:-260px}
+.hid{position:absolute;left:0;top:215px;width:920px;line-height:90px;color:var(--acc);white-space:nowrap;opacity:0}
+.slam{line-height:1.2;color:var(--acc);white-space:nowrap;padding:0 30px}
+.flies{display:flex;flex-direction:column;gap:22px;margin:50px 0}.fly{width:860px;padding:26px;border:5px solid var(--ink);border-radius:26px;white-space:nowrap}
 </style></head><body>
 <div id="stage" data-composition-id="tp" data-start="0" data-width="1080" data-height="1920" data-duration="__D__">
 <div class="ring" id="r1" style="width:900px;height:900px;left:520px;top:180px"></div><div class="ring" id="r2" style="width:620px;height:620px;left:-300px;top:1160px"></div>
@@ -82,5 +88,16 @@ tl.fromTo("#ripple",{scale:0,opacity:.7},{scale:7,opacity:0,duration:.5,immediat
 tl.set("#b1",{opacity:0},E+2.65).set("#b2",{opacity:1},E+2.65).set("#btn",{backgroundColor:"#f3f1ec"},E+2.65);
 tl.to("#ll",{rotation:18,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},E+2.8);
 tl.to("#lr",{rotation:-18,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},E+2.8);
+if(document.querySelector(".rv")){
+ tl.fromTo(".rv",{scale:1.25},{scale:1,duration:.6,ease:"expo.out"},0);
+ tl.to(".ht",{y:-105,duration:.55,ease:"expo.out"},1.1);tl.to(".hb",{y:105,duration:.55,ease:"expo.out"},1.1);
+ tl.fromTo(".hid",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},1.2);}
+if(document.querySelector(".slam")){
+ tl.fromTo(".slam",{scale:2.4},{scale:1,duration:.5,ease:"expo.out"},0);
+ tl.to(".slam",{scale:1.12,duration:.12,yoyo:true,repeat:1},1.4);}
+document.querySelectorAll(".fly").forEach((el,i)=>{
+ tl.fromTo(el,{x:i%2?60:-60},{x:0,duration:.4,ease:"expo.out"},i*.07);
+ tl.to(el,{x:i%2?-1300:1300,rotation:i%2?-14:14,duration:.6,ease:"power3.in"},1.5+i*.28);});
+if(document.querySelector(".hs")) tl.fromTo(".hs",{opacity:0,y:40},{opacity:1,y:0,duration:.4},2.2);
 window.__timelines=window.__timelines||{};window.__timelines.tp=tl;
 </script></body></html>

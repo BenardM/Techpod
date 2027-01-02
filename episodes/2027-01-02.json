@@ -4,9 +4,7 @@
   "modele": "titre",
   "ligne": "Claude et Sift",
   "accent": "titres transmis",
-  "sous": "à un prestataire antifraude",
-  "video": 1,
-  "question": "utilisez-vous Claude sur le web ou sur mobile ?"
+  "sous": "à un prestataire antifraude"
  },
  {
   "debut": "Selon The Hacker News, le",
@@ -71,9 +69,7 @@
   "debut": "Une faille critique de HaloPSA",
   "modele": "alerte",
   "ligne": "HaloPSA exploitée",
-  "accent": "mettez à jour",
-  "video": 2,
-  "question": "votre outil de tickets est-il à jour ?"
+  "accent": "mettez à jour"
  },
  {
   "debut": "HaloPSA est un logiciel de",
@@ -186,5 +182,103 @@
   ],
   "intro": "Promet 500 voitures",
   "sous": "d'ici fin 2027"
+ },
+ {
+  "debut": "Un téléphone jouet vendu sur",
+  "modele": "revele",
+  "sur": "Un téléphone",
+  "mot": "jouet",
+  "cache": "programme caché",
+  "sous": "prêt à envoyer des SMS",
+  "video": 1,
+  "question": "vérifiez-vous les jouets connectés ?"
+ },
+ {
+  "debut": "Un père américain, Aaddrick Williams,",
+  "modele": "titre",
+  "ligne": "Un père l'a fait",
+  "accent": "analyser par une IA",
+  "sous": "Aaddrick Williams, avec Claude"
+ },
+ {
+  "debut": "Il raconte avoir trouvé un",
+  "modele": "liste",
+  "intro": "Le programme devait",
+  "points": [
+   "Lire l'identifiant de la SIM",
+   "L'envoyer à un serveur",
+   "Envoyer des SMS sur ordre"
+  ]
+ },
+ {
+  "debut": "Mais il n'a trouvé ni",
+  "modele": "barre",
+  "intro": "Dans le jouet",
+  "noms": [
+   "carte SIM",
+   "antenne"
+  ],
+  "sous": "Il ne peut probablement pas s'en servir"
+ },
+ {
+  "debut": "Le programme attend aussi 20",
+  "modele": "chiffre",
+  "intro": "Il patiente",
+  "valeur": "20 j",
+  "sous": "d'utilisation avant le premier contact"
+ },
+ {
+  "debut": "Le même programme figure dans",
+  "modele": "chiffre",
+  "intro": "On le retrouve dans",
+  "valeur": "5",
+  "sous": "autres téléphones"
+ },
+ {
+  "debut": "Le billet, publié le 31",
+  "modele": "titre",
+  "ligne": "Le réflexe à retenir",
+  "accent": "faire vérifier",
+  "sous": "ce que l'on branche chez soi"
+ },
+ {
+  "debut": "Les démarches en ligne pour",
+  "modele": "envol",
+  "sur": "En ligne, suspendus",
+  "elements": [
+   "Permis",
+   "Carte grise",
+   "Passeport"
+  ],
+  "sous": "pendant trois jours",
+  "video": 2,
+  "question": "aviez-vous une démarche en cours ?"
+ },
+ {
+  "debut": "Selon Clubic, plusieurs sites du",
+  "modele": "source",
+  "media": "Clubic",
+  "info": "Sites du ministère fermés depuis jeudi"
+ },
+ {
+  "debut": "Cela comprend le paiement des",
+  "modele": "liste",
+  "intro": "Sont concernés",
+  "points": [
+   "Le paiement des amendes",
+   "Les demandes de permis"
+  ]
+ },
+ {
+  "debut": "Vous pouvez encore vous adresser",
+  "modele": "valide",
+  "ligne": "Toujours possible",
+  "accent": "en mairie"
+ },
+ {
+  "debut": "Comme hier, méfiez-vous des messages",
+  "modele": "alerte",
+  "ligne": "Faux messages",
+  "accent": "tapez l'adresse"
  }
 ]

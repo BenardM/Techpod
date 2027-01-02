@@ -189,7 +189,7 @@ def render(topic: dict, day: str, date: str, target: Path, board: list[dict], tr
         for i, (text, (start, _)) in enumerate(zip(parts, times)):
             entry = entry_for(text, board)
             body, delay = scenes.scene(entry, text)
-            if i == 0:
+            if i == 0 and entry.get("modele") not in scenes.ACCROCHES:
                 body += logos(text)
             shots.append((start, alt if entry.get("modele") == "source" else main, delay, body, (name, date)))
         question = entry_for(topic["title"], board).get("question") or "qu'en pensez-vous"
