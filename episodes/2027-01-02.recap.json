@@ -1,0 +1,170 @@
+{
+ "accroche": {
+  "texte": "Vos conversations avec Claude : leurs titres sont partis chez un prestataire.",
+  "modele": "titre",
+  "ligne": "Vos titres",
+  "accent": "sont partis",
+  "sous": "restez jusqu'à la dernière actu"
+ },
+ "actus": [
+  {
+   "rubrique": "Tech grand public",
+   "phrases": [
+    {
+     "texte": "On commence avec la Renault Zoé d'occasion, qui devient introuvable.",
+     "modele": "titre",
+     "ligne": "Renault Zoé",
+     "accent": "introuvable",
+     "sous": "sur le marché de l'occasion"
+    },
+    {
+     "texte": "Selon La Centrale, les annonces sont passées de 4500 à 335 en un an.",
+     "modele": "avant_apres",
+     "avant": 4500,
+     "apres": 335,
+     "intro": "Annonces en un an",
+     "sous": "selon La Centrale"
+    },
+    {
+     "texte": "Et son prix moyen a grimpé de 29 %.",
+     "modele": "chiffre",
+     "valeur": "+29 %",
+     "intro": "Prix moyen",
+     "sous": "en un an"
+    },
+    {
+     "texte": "En moyenne, il faut désormais compter 15 500 euros, contre 12 000 auparavant.",
+     "modele": "avant_apres",
+     "avant": 12000,
+     "apres": 15500,
+     "intro": "Prix moyen en euros",
+     "sous": "selon La Centrale"
+    },
+    {
+     "texte": "La raison, selon La Centrale : le prix élevé des carburants.",
+     "modele": "titre",
+     "ligne": "La raison",
+     "accent": "les carburants",
+     "sous": "gazole au-dessus de 2,40 € au plus haut"
+    }
+   ]
+  },
+  {
+   "rubrique": "Tech grand public",
+   "phrases": [
+    {
+     "texte": "Ensuite, Free2move quitte Paris.",
+     "modele": "titre",
+     "ligne": "Free2move",
+     "accent": "quitte Paris"
+    },
+    {
+     "texte": "Les dernières voitures en libre-service seront retirées le 31 janvier.",
+     "modele": "chiffre",
+     "valeur": "31.01",
+     "intro": "Dernier jour",
+     "sous": "selon Clubic"
+    },
+    {
+     "texte": "La ville perd ainsi son seul service permettant de laisser la voiture dans une autre rue.",
+     "modele": "barre",
+     "intro": "Fin du libre-service",
+     "noms": [
+      "Free2move"
+     ]
+    },
+    {
+     "texte": "Vous pouvez réserver jusqu'au 20, et demander le remboursement des crédits achetés.",
+     "modele": "liste",
+     "intro": "À savoir",
+     "points": [
+      "Réservations jusqu'au 20",
+      "Crédits achetés remboursables"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Cybersécurité",
+   "phrases": [
+    {
+     "texte": "Puis, si vous utilisez un enregistreur Plaud, attention.",
+     "modele": "alerte",
+     "ligne": "Enregistreurs Plaud",
+     "accent": "attention"
+    },
+    {
+     "texte": "Cette marque fabrique des appareils qui enregistrent, retranscrivent et résument vos conversations.",
+     "modele": "noms",
+     "intro": "Plaud",
+     "noms": [
+      "Enregistrer",
+      "Retranscrire",
+      "Résumer"
+     ]
+    },
+    {
+     "texte": "Un pirate a consulté des enregistrements et des transcriptions de certains clients.",
+     "modele": "chiffre",
+     "valeur": "15.12",
+     "intro": "Activité suspecte repérée",
+     "sous": "selon ITdaily"
+    },
+    {
+     "texte": "Activez la vérification en deux étapes, et méfiez-vous des faux messages.",
+     "modele": "valide",
+     "ligne": "Activez la",
+     "accent": "double vérification"
+    }
+   ]
+  },
+  {
+   "rubrique": "IA",
+   "phrases": [
+    {
+     "texte": "Enfin, Anthropic reconnaît avoir envoyé par erreur des titres de conversations Claude à Sift.",
+     "modele": "titre",
+     "ligne": "Titres Claude",
+     "accent": "envoyés à Sift",
+     "sous": "un prestataire antifraude"
+    },
+    {
+     "texte": "Cela a duré de juin 2024 à décembre 2026.",
+     "modele": "avant_apres",
+     "avant": 2024,
+     "apres": 2026,
+     "intro": "De juin 2024",
+     "sous": "à décembre 2026"
+    },
+    {
+     "texte": "Or ces titres peuvent reprendre mot pour mot ce que vous avez écrit.",
+     "modele": "titre",
+     "ligne": "Vos titres",
+     "accent": "vos mots",
+     "sous": "parfois repris à l'identique"
+    },
+    {
+     "texte": "Les conversations complètes n'ont pas été partagées, précise Anthropic.",
+     "modele": "valide",
+     "ligne": "Conversations complètes",
+     "accent": "non partagées"
+    }
+   ]
+  }
+ ],
+ "question": {
+  "texte": "Et vous, relisez-vous les réglages de confidentialité de vos applications ?",
+  "question": "relisez-vous vos réglages de confidentialité ?"
+ },
+ "abonnement": "Abonnez-vous pour le récap de demain.",
+ "sommaire": {
+  "texte": "On y revient à la fin. Mais d'abord, trois autres actus.",
+  "modele": "liste",
+  "intro": "Au sommaire",
+  "points": [
+   "La Renault Zoé d'occasion",
+   "Free2move à Paris",
+   "Les enregistreurs Plaud"
+  ]
+ }
+}
